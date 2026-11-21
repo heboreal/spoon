@@ -27,13 +27,19 @@ async function run(source) {
       location.origin,
     );
   } catch (error) {
+    // Spoon preserves host exceptions as Native values. String(error) alone
+    // displays that wrapper as [object Object], hiding network diagnostics.
+    const native =
+      error.name === "NativeError" ? error.value?.[1]?.value : null;
+    const nativeDetails =
+      native instanceof Error ? `\n${native.name}: ${native.message}` : "";
     const locations = error.locations?.length
       ? "\n" + error.locations.join("\n")
       : "";
     parent.postMessage(
       {
         type: "spoon-result",
-        output: output + String(error) + locations,
+        output: output + String(error) + nativeDetails + locations,
         error: true,
       },
       location.origin,
