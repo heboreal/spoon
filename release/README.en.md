@@ -100,7 +100,9 @@ await vm.drain();
 
 To use Spoon from JavaScript, use an HTML script with `type="module"` or an ES Module `import`. No globals are added and no npm dependencies are needed at runtime.
 
-Both implementations export `Interpreter`, `loads`, `SpoonError`, and `JSON5DecodeError`. JavaScript additionally exports `dumps`, `BrowserHost`, `MemoryStream`, `cli`.
+Both implementations export `Interpreter`, `loads`, `SpoonError`, and `JSON5DecodeError`. JavaScript additionally exports `dumps`, `display`, `BrowserHost`, `MemoryStream`, `cli`.
+
+`display(value)` returns a string in the same format used for browser execution results. Use it to display the value returned by `exec()`.
 
 ## Modules
 

@@ -59,7 +59,8 @@ await vm.drain();
 &lt;/script&gt;
 </code></pre></div>
 <p>To use Spoon from JavaScript, use an HTML script with <code>type="module"</code> or an ES Module <code>import</code>. No globals are added and no npm dependencies are needed at runtime.</p>
-<p>Both implementations export <code>Interpreter</code>, <code>loads</code>, <code>SpoonError</code>, and <code>JSON5DecodeError</code>. JavaScript additionally exports <code>dumps</code>, <code>BrowserHost</code>, <code>MemoryStream</code>, <code>cli</code>.</p>
+<p>Both implementations export <code>Interpreter</code>, <code>loads</code>, <code>SpoonError</code>, and <code>JSON5DecodeError</code>. JavaScript additionally exports <code>dumps</code>, <code>display</code>, <code>BrowserHost</code>, <code>MemoryStream</code>, <code>cli</code>.</p>
+<p><code>display(value)</code> returns a string in the same format used for browser execution results. Use it to display the value returned by <code>exec()</code>.</p>
 <h2 id="モジュール"> Modules </h2>
 <p>The same code works in both implementations.</p>
 <div class="code-sample"><div class="code-label">Spoon</div><pre tabindex="0" aria-label="Code example"><code>spoon;

@@ -100,7 +100,9 @@ await vm.drain();
 
 JavaScript から利用するときも、HTML の `type="module"` または ES Module の `import` を使います。グローバル変数は追加しません。実行時に npm の依存パッケージは不要です。
 
-両版の公開名は `Interpreter`、`loads`、`SpoonError`、`JSON5DecodeError` です。JavaScript 版では追加で `dumps`、`BrowserHost`、`MemoryStream`、`cli` を公開します。
+両版の公開名は `Interpreter`、`loads`、`SpoonError`、`JSON5DecodeError` です。JavaScript 版では追加で `dumps`、`display`、`BrowserHost`、`MemoryStream`、`cli` を公開します。
+
+`display(value)` は Browser JavaScript の実行結果表示と同じ形式の文字列を返します。`exec()` の返値を表示する場合に使用できます。
 
 ## モジュール
 

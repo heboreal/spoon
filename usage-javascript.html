@@ -59,7 +59,8 @@ await vm.drain();
 &lt;/script&gt;
 </code></pre></div>
 <p>JavaScript から利用するときも、HTML の <code>type=&quot;module&quot;</code> または ES Module の <code>import</code> を使います。グローバル変数は追加しません。実行時に npm の依存パッケージは不要です。</p>
-<p>両版の公開名は <code>Interpreter</code>、<code>loads</code>、<code>SpoonError</code>、<code>JSON5DecodeError</code> です。JavaScript 版では追加で <code>dumps</code>、<code>BrowserHost</code>、<code>MemoryStream</code>、<code>cli</code> を公開します。</p>
+<p>両版の公開名は <code>Interpreter</code>、<code>loads</code>、<code>SpoonError</code>、<code>JSON5DecodeError</code> です。JavaScript 版では追加で <code>dumps</code>、<code>display</code>、<code>BrowserHost</code>、<code>MemoryStream</code>、<code>cli</code> を公開します。</p>
+<p><code>display(value)</code> は Browser JavaScript の実行結果表示と同じ形式の文字列を返します。<code>exec()</code> の返値を表示する場合に使用できます。</p>
 <h2 id="モジュール">モジュール</h2>
 <p>両版で同じコードを使います。</p>
 <div class="code-sample"><div class="code-label">Spoon</div><pre tabindex="0" aria-label="コード例"><code>spoon;

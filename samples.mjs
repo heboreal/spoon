@@ -8,7 +8,7 @@ export const samples = [
         ["print", "Hello, Spoon!"]
     ]]
 ]`,
-    expected: "Hello, Spoon!",
+    expected: "Hello, Spoon!\n→ null",
   },
   {
     title: "JSON の繰り返し",
@@ -19,7 +19,7 @@ export const samples = [
         ["print",["i"]]
     ]]
 ]`,
-    expected: "1\n2\n3",
+    expected: "1\n2\n3\n→ 2",
   },
   {
     title: "変数と合計の計算",
@@ -32,7 +32,7 @@ export const samples = [
     ]],
     ["print", ["total"]]
 ]`,
-    expected: "15",
+    expected: "15\n→ 15",
   },
   {
     title: "関数定義と呼び出し",
@@ -46,7 +46,7 @@ export const samples = [
         ["print", ["square", "@", ["i"]]]
     ]]
 ]`,
-    expected: "1\n4\n9",
+    expected: "1\n4\n9\n→ 2",
   },
   {
     title: "ユークリッドの互除法",
@@ -63,7 +63,7 @@ export const samples = [
     ["num2", "=", 24],
     ["print", "Greatest common divisor:", ["gdc", [["num1"], ["num2"]]]]
 ]`,
-    expected: "Greatest common divisor: 12",
+    expected: "Greatest common divisor: 12\n→ 24",
   },
   {
     title: "Spoon の拡張記法",
@@ -79,7 +79,7 @@ gdc = def (a, b) {
 num1 = 60;
 num2 = 24;
 print "Greatest common divisor:", [gdc([num1], [num2])];`,
-    expected: "Greatest common divisor: 12",
+    expected: "Greatest common divisor: 12\n→ 24",
   },
   {
     title: "JSON データの読み取り",
@@ -89,7 +89,7 @@ print "Greatest common divisor:", [gdc([num1], [num2])];`,
 item = [json_parse '{"name":"Spoon","year":2026}'];
 print [item name];
 print [item year];`,
-    expected: "Spoon\n2026",
+    expected: "Spoon\n2026\n→ {\"name\":\"Spoon\",\"year\":2026}",
   },
   {
     title: "ファイルの読み書き",
@@ -99,7 +99,7 @@ print [item year];`,
 file_write "hello.txt", {}, "Hello from a file!";
 text = [file_read "hello.txt", {}];
 print [text];`,
-    expected: "Hello from a file!",
+    expected: "Hello from a file!\n→ Hello from a file!",
   },
   {
     title: "正規表現モジュール",
@@ -109,7 +109,7 @@ print [text];`,
 import "regexp" * => [rx];
 pattern = [rx regexp @ \`[0-9]+\`];
 print [pattern.match @ "Spoon 2026"];`,
-    expected: "2026",
+    expected: "2026\n→ {\"pattern\":\"[0-9]+\",\"flags\":\"\",\"last\":10,\"subject\":\"Spoon 2026\",\"done\":false}",
   },
   {
     title: "jQuery との連携",
@@ -119,7 +119,7 @@ print [pattern.match @ "Spoon 2026"];`,
 $ = [native_eval "jQuery"];
 $("#message").text("Hello from Spoon + jQuery!").css("color", "#d7ff70");
 print "画面を更新しました。";`,
-    expected: "画面を更新しました。",
+    expected: "画面を更新しました。\n→ `[object Object]`",
     jquery: true,
   },
 ];

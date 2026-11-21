@@ -5046,6 +5046,7 @@ export {
   MemoryStream,
   SpoonError,
   cli,
+  display,
   dumps,
   loads
 };

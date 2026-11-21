@@ -1,4 +1,4 @@
-import { Interpreter } from "./release/javascript/spoon.js";
+import { Interpreter, display } from "./release/javascript/spoon.js";
 import { samples } from "./samples.mjs";
 
 const index = Number(new URL(location.href).searchParams.get("sample"));
@@ -20,7 +20,8 @@ async function run(source) {
       },
       storage: { "LocalStorage:": storage },
     });
-    await vm.exec(source, "<homepage-demo>");
+    const result = await vm.exec(source, "<homepage-demo>");
+    output += "→ " + display(result) + "\n";
     await vm.drain();
     parent.postMessage(
       { type: "spoon-result", output, error: false },
