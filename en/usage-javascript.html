@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- Generated from the public README by tools/build_website_guides.py. -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title> Browser JavaScript Usage Guide — Spoon </title>
+    <meta name="author" content="Gensou Heboreal">
+    <meta name="description" content="Spoon 0.0.0 browser JavaScript guide: installation, execution, embedding, and regexp module layout.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../reference.css">
+    <link rel="icon" type="image/png" href="../assets/logos/spoon.png">
+</head>
+<body class="manual-page">
+    <a class="skip-link" href="#reference-body">Skip to content</a>
+    <header class="shell">
+        <a class="brand" href="index.html"><img src="../assets/logos/spoon-cream.svg" width="48" height="48" alt="">spoon</a>
+        <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="reference.html">Reference</a><a href="index.html#download">Download</a></nav>
+    <nav class="language-switch" aria-label="Language"><a href="../usage-javascript.html" lang="ja" hreflang="ja" data-language="ja">日本語</a><a href="usage-javascript.html" lang="en" hreflang="en" data-language="en" aria-current="page">English</a></nav></header>
+    <div class="manual-heading shell">
+        <span class="section-number">GUIDE / 0.0.0</span>
+        <h1> Browser JavaScript Usage Guide </h1>
+        <nav class="guide-switch" aria-label="Usage guides"><a href="usage-python.html">Python</a>
+<a href="usage-javascript.html" aria-current="page">Browser JavaScript</a>
+<a href="usage-nodejs.html">Node.js</a>
+<a href="usage-ruby.html">Ruby</a>
+<a href="usage-php.html">PHP</a></nav>
+        <a href="../release/README.en.md" download>Download the README (English)</a>
+        <p class="manual-scroll-hint"> Scroll horizontally to read wide code blocks and tables. </p>
+    </div>
+    <main class="manual-layout shell">
+        <aside class="manual-toc"><details open><summary> Contents </summary><nav aria-label="Guide contents"><ul>
+            <li><a href="#install">Installation</a></li>
+<li><a href="#ブラウザー-javascript">Browser JavaScript</a></li>
+<li><a href="#モジュール">Modules</a></li>
+        </ul></nav></details></aside>
+        <article class="manual-content" id="reference-body" aria-label="Guide content" tabindex="-1">
+            <section class="guide-install" aria-labelledby="install">
+                <h2 id="install"> Installation </h2>
+                <ol>
+                    <li> Install the runtime version specified below. </li>
+                    <li><a href="../downloads/spoon-0.0.0.zip" download>Download the ZIP</a> and extract it. </li>
+                    <li> Run the following commands with the extracted <code>spoon/</code> as the working directory. </li>
+                </ol>
+                <p> Place the regexp module at <a href="../release/javascript/modules/regexp.mjs" download><code>javascript/modules/regexp.mjs</code></a> relative to <code>spoon/</code> in the ZIP. The ZIP already includes it. Load it with <code>import "regexp" * =&gt; [rx];</code>. </p>
+            </section>
+            <div class="guide-source">
+<h2 id="ブラウザー-javascript"> Browser JavaScript </h2>
+<p>Use a modern ES2022 browser. This implementation does not include Node.js file/terminal adapters. To try it locally, start an HTTP server in this directory.</p>
+<div class="code-sample"><div class="code-label"> Command </div><pre tabindex="0" aria-label="Code example"><code>python -m http.server 8000 --bind 127.0.0.1
+</code></pre></div>
+<p>Open <code>http://127.0.0.1:8000/javascript/examples/demo.html</code>. The same files can be hosted on GitHub Pages. <code>file://</code> is not supported.</p>
+<div class="code-sample"><div class="code-label">html</div><pre tabindex="0" aria-label="Code example"><code>&lt;script type="module"&gt;
+import { Interpreter, loads } from './javascript/spoon.js';
+
+const vm = new Interpreter({ stdout: text =&gt; console.log(text) });
+await vm.exec('spoon; print "Hello, Spoon!";', 'example.spoon');
+await vm.drain();
+&lt;/script&gt;
+</code></pre></div>
+<p>To use Spoon from JavaScript, use an HTML script with <code>type="module"</code> or an ES Module <code>import</code>. No globals are added and no npm dependencies are needed at runtime.</p>
+<p>Both implementations export <code>Interpreter</code>, <code>loads</code>, <code>SpoonError</code>, and <code>JSON5DecodeError</code>. JavaScript additionally exports <code>dumps</code>, <code>BrowserHost</code>, <code>MemoryStream</code>, <code>cli</code>.</p>
+<h2 id="モジュール"> Modules </h2>
+<p>The same code works in both implementations.</p>
+<div class="code-sample"><div class="code-label">Spoon</div><pre tabindex="0" aria-label="Code example"><code>spoon;
+import "regexp" * =&gt; [rx];
+pattern = [rx regexp @ `[0-9]+`];
+print [pattern.match @ "Spoon 2026"];
+</code></pre></div>
+<p><code>2026</code> is printed. Regular expression syntax follows the host. Use patterns supported by both engines for portability.</p>
+<p><code>modules/regexp.*</code> is also a reference extension using only the public <code>spoon_setup</code> registration API.</p>
+
+            </div>
+            <a class="back-to-top" href="#">Back to top ↑</a>
+        </article>
+    </main>
+    <footer class="shell"><a class="brand" href="index.html"><img src="../assets/logos/spoon.png" width="32" height="32" alt="">spoon</a><a href="index.html#download">Download the five implementations</a></footer>
+<script type="module" src="../language-switch.mjs"></script>
+</body>
+</html>

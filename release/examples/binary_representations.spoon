@@ -1,0 +1,9 @@
+spoon;
+raw = [binary @ "Spoon\\x00\\xff"];
+for (: ["", "base16", "base32", "base64", "percent_encode"]) => [encoding] {
+    text = [raw.to_string([encoding])];
+    restored = [binary @ [text], [encoding]];
+    print [encoding], [text], (: [restored] == [raw]);
+};
+
+: null;

@@ -1,0 +1,15 @@
+spoon;
+text = "<匙 & Spoon>";
+formats = ["", "unicode_escape", "html_escape", "percent_encode"];
+for (formats) => [fmt] {
+    encoded = [text.encode @ [fmt]];
+    print [fmt], [encoded];
+    print [encoded.decode @ [fmt]];
+};
+// 未対応の変換形式は ValueError。
+try {
+    text.encode(unknown_format);
+} catch {
+    print [<!>];
+};
+: null;

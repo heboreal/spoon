@@ -1,0 +1,114 @@
+<!doctype html>
+<!-- Generated from the public README by tools/build_website_guides.py. -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title> PHP Usage Guide — Spoon </title>
+    <meta name="author" content="Gensou Heboreal">
+    <meta name="description" content="Spoon 0.0.0 PHP guide: installation, execution, embedding, and regexp module layout.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../reference.css">
+    <link rel="icon" type="image/png" href="../assets/logos/spoon.png">
+</head>
+<body class="manual-page">
+    <a class="skip-link" href="#reference-body">Skip to content</a>
+    <header class="shell">
+        <a class="brand" href="index.html"><img src="../assets/logos/spoon-cream.svg" width="48" height="48" alt="">spoon</a>
+        <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="reference.html">Reference</a><a href="index.html#download">Download</a></nav>
+    <nav class="language-switch" aria-label="Language"><a href="../usage-php.html" lang="ja" hreflang="ja" data-language="ja">日本語</a><a href="usage-php.html" lang="en" hreflang="en" data-language="en" aria-current="page">English</a></nav></header>
+    <div class="manual-heading shell">
+        <span class="section-number">GUIDE / 0.0.0</span>
+        <h1> PHP Usage Guide </h1>
+        <nav class="guide-switch" aria-label="Usage guides"><a href="usage-python.html">Python</a>
+<a href="usage-javascript.html">Browser JavaScript</a>
+<a href="usage-nodejs.html">Node.js</a>
+<a href="usage-ruby.html">Ruby</a>
+<a href="usage-php.html" aria-current="page">PHP</a></nav>
+        <a href="../release/php/README.en.md" download>Download the README (English)</a>
+        <p class="manual-scroll-hint"> Scroll horizontally to read wide code blocks and tables. </p>
+    </div>
+    <main class="manual-layout shell">
+        <aside class="manual-toc"><details open><summary> Contents </summary><nav aria-label="Guide contents"><ul>
+            <li><a href="#install">Installation</a></li>
+<li><a href="#導入と実行">Installation and execution</a></li>
+<li><a href="#実行環境">Runtime requirements</a></li>
+<li><a href="#php-から使う">Embedding in PHP</a></li>
+<li><a href="#同期-i-o-とコールバック">Synchronous I/O and callbacks</a></li>
+<li><a href="#モジュール">Modules</a></li>
+<li><a href="#ネイティブ値の境界">Native value boundaries</a></li>
+<li><a href="#正規表現と文字コード">Regular expressions and encodings</a></li>
+        </ul></nav></details></aside>
+        <article class="manual-content" id="reference-body" aria-label="Guide content" tabindex="-1">
+            <section class="guide-install" aria-labelledby="install">
+                <h2 id="install"> Installation </h2>
+                <ol>
+                    <li> Install the runtime version specified below. </li>
+                    <li><a href="../downloads/spoon-0.0.0.zip" download>Download the ZIP</a> and extract it. </li>
+                    <li> Run the following commands with the extracted <code>spoon/php/</code> as the working directory. </li>
+                </ol>
+                <p> Place the regexp module at <a href="../release/php/modules/regexp.php" download><code>php/modules/regexp.php</code></a> relative to <code>spoon/</code> in the ZIP. The ZIP already includes it. Load it with <code>import "regexp" * =&gt; [rx];</code>. </p>
+            </section>
+            <div class="guide-source">
+<h2 id="導入と実行"> Installation and execution </h2>
+<p> Japanese · <a href="../release/php/README.en.md">English</a></p>
+<p>The interpreter is provided as a single file, <code>spoon.php</code>. The regexp reference implementation is <code>modules/regexp.php</code>. Version <strong>0.0.0</strong>; licensed under <a href="../release/LICENSE">MIT</a>.</p>
+<h2 id="実行環境"> Runtime requirements </h2>
+<p>PHP 8.4+. Uses mbstring, intl, and iconv. HTTPS follows PHP OpenSSL/CA configuration. No Composer or external packages are required.</p>
+<div class="code-sample"><div class="code-label"> Command </div><pre tabindex="0" aria-label="Code example"><code>php spoon.php ../examples/standalone.spoon
+php spoon.php -c 'spoon; print "Hello, Spoon!";'
+php spoon.php --parse ../examples/standalone.spoon
+php spoon.php -i
+php spoon.php --version
+</code></pre></div>
+<p><code>--parse</code> shows the decoded structure without execution. <code>--indent N</code> sets indentation width. Without a filename or <code>-c</code>, input is read from stdin. A terminal enters interactive mode.</p>
+<h2 id="php-から使う"> Embedding in PHP </h2>
+<div class="code-sample"><div class="code-label">php</div><pre tabindex="0" aria-label="Code example"><code>require 'spoon.php';
+$vm = new \Spoon\Interpreter();
+$result = $vm-&gt;exec('spoon; : 2 + 3;');
+echo $result; // 5
+</code></pre></div>
+<p><code>exec</code> evaluates a document; <code>exec_code</code> performs one normal evaluation; and <code>command</code> accepts command input while preserving the previous value. <code>eval</code> / <code>run</code> evaluate values/code, and <code>dumps</code> returns a restorable Spoon JSON document. <code>stdin</code> / <code>stdout</code> / <code>stderr</code> accept PHP stream resources.</p>
+<p>Spoon arrays/objects use <code>Spoon\ArrayValue</code> / <code>Spoon\ObjectValue</code> to preserve references and keys against PHP value copying and integer conversion of numeric-string keys. <code>[]</code>, foreach, and count are available.</p>
+<p>number uses PHP int/float. Integer operations are limited to PHP_INT_MIN…PHP_INT_MAX.</p>
+<h2 id="同期-i-o-とコールバック"> Synchronous I/O and callbacks </h2>
+<p>Even with success/failure, I/O and handlers complete synchronously and return null. catch/finally follow the shared rules. Completion handlers cannot return to the calling function or break/continue an outer loop.</p>
+<p><code>native_callback</code> supports sync only. Async raises UnsupportedOperation before evaluating the target expression. A host function’s async_function argument raises the same error after normal argument evaluation, without invoking the host function body. Neither <code>drain</code> nor <code>host.shutdown</code> waits for asynchronous work.</p>
+<h2 id="モジュール"> Modules </h2>
+<div class="code-sample"><div class="code-label">Spoon</div><pre tabindex="0" aria-label="Code example"><code>spoon;
+import "regexp" * =&gt; [rx];
+pattern = [rx regexp @ `[0-9]+`];
+print [pattern.match @ "Spoon 2026"];
+</code></pre></div>
+<p><code>import "name"</code> searches in the interpreter’s directory in this order: <code>modules/name.spoon</code>, <code>modules/name.php</code>, <code>modules/name/index.php</code>. Failure in an existing candidate does not try the next. If none exists, pass the original request to require-style Spoon source loading.</p>
+<p>A Spoon PHP module returns an object implementing spoon_setup from its file.</p>
+<div class="code-sample"><div class="code-label">php</div><pre tabindex="0" aria-label="Code example"><code>&lt;?php
+return new class {
+    public function spoon_setup(\Spoon\NativeInterface $api): void {
+        $api-&gt;export_function('answer', [], function: static fn($api) =&gt; 42);
+    }
+};
+</code></pre></div>
+<p><code>native_import</code> loads PHP files directly without prioritizing the official modules/. Explicit relative paths resolve from Spoon source; short filenames follow PHP include_path. Extensions are not appended. Ordinary PHP files expose functions/classes/constants by fully qualified name. Ambiguous names across kinds raise ImportError. Select explicitly with native_eval and <code>Closure::fromCallable(...)</code> / <code>ClassName::class</code> / <code>constant(...)</code>.</p>
+<p>For non-Spoon modules, default bindings and <code>* =&gt; [name]</code> raise UnsupportedOperation because PHP has no unified module namespace. Spoon modules support the shared import forms: <code>$default</code>, named exports, and namespace bindings.</p>
+<p><code>native_eval</code> evaluates expressions in the global PHP namespace. Local variables do not persist across VM calls. Use <code>$GLOBALS</code> for shared variables; native_global references that same table.</p>
+<h2 id="ネイティブ値の境界"> Native value boundaries </h2>
+<ul>
+<li>PHP strings are treated as UTF-8 text. Invalid UTF-8 raises ValueError. Extensions returning bytes must explicitly use <code>$api-&gt;to_binary($bytes)</code>.</li>
+<li>List arrays normalize to Spoon array; associative arrays/stdClass normalize to object. Empty PHP arrays are lists. Use to_object explicitly for empty objects or numeric-key objects.</li>
+<li>Automatic conversion of PHP array elements held by reference (<code>&amp;</code>) raises TypeError. Build Spoon value objects explicitly for sharing/cycles. Conversion to normal PHP arrays copies values; automatically exporting cyclic Spoon arrays is rejected. stdClass sharing/cycles are preserved.</li>
+<li>Exporting an object key beginning with NUL, which PHP properties cannot represent, raises ValueError. Spoon objects can hold such keys internally.</li>
+<li><code>$api-&gt;environ</code> is read-only. Calling conversion APIs without arguments returns the corresponding empty value; explicit values are type-checked.</li>
+</ul>
+<h2 id="正規表現と文字コード"> Regular expressions and encodings </h2>
+<p>regexp uses PHP PCRE2 in UTF-8 mode with public i/m flags. Positions count code points; unmatched captures are null. Detailed syntax/flag behavior follows the host engine.</p>
+<p>Unicode normalization/case mapping uses intl/mbstring; encoding conversion uses iconv. Invalid or unrepresentable input is not silently replaced. HTML decoding supports nine named character references and numeric character references. string.encode/decode support unicode_escape, html_escape, and percent_encode. No extra data files are needed at runtime.</p>
+
+            </div>
+            <a class="back-to-top" href="#">Back to top ↑</a>
+        </article>
+    </main>
+    <footer class="shell"><a class="brand" href="index.html"><img src="../assets/logos/spoon.png" width="32" height="32" alt="">spoon</a><a href="index.html#download">Download the five implementations</a></footer>
+<script type="module" src="../language-switch.mjs"></script>
+</body>
+</html>

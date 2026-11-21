@@ -1,0 +1,3092 @@
+[
+  {
+    "key": "syntax-00",
+    "group": "Syntax functions",
+    "title": "Empty string",
+    "arguments": "value… (zero or more). Evaluate each value and create an array.",
+    "returns": "array",
+    "description": "Evaluate every argument once to create an array. Also useful for creating data arrays whose first element is a string.",
+    "source": "spoon;\nprint [\"\", \"red\", \"blue\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-01",
+    "group": "Syntax functions",
+    "title": "//",
+    "arguments": "Any unevaluated elements. Ignore all arguments and return the previous value. Quote the name in source.",
+    "returns": "Previous value",
+    "description": "Ignore arguments without evaluating them. Supports both source-level // comments and the quoted syntax-function name.",
+    "source": "spoon;\n: 42;\n[\"//\", [throw \"Ignored\"]];\nprint;\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-02",
+    "group": "Syntax functions",
+    "title": "!!",
+    "arguments": "command, handler…. command is a code array. Interpret the unevaluated handler only on failure; see the shorthand try forms.",
+    "returns": "The command result or selected handler result",
+    "description": "Shorthand for try: run command and invoke the handler only if command throws an exception.",
+    "source": "spoon;\nprint [!! [throw \"ExampleError\"] [\":\", \"caught\"]];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-03",
+    "group": "Syntax functions",
+    "title": "%%",
+    "arguments": "template, value…. template is string. Translate through gettext, then apply % formatting.",
+    "returns": "string",
+    "description": "Translate the template with gettext, then apply % formatting. The default gettext returns its input unchanged.",
+    "source": "spoon;\nprint [%% \"Hello, %s!\", \"Spoon\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-04",
+    "group": "Syntax functions",
+    "title": ":",
+    "arguments": "Whole expression. Begin evaluation with normal operator precedence.",
+    "returns": "Expression result",
+    "description": "Evaluate the remaining elements as one expression. Use for expressions beginning with a value or explicit grouping.",
+    "source": "spoon;\nprint [: 2 + 3 * 4];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-05",
+    "group": "Syntax functions",
+    "title": "::",
+    "arguments": "Unevaluated first value, optional remaining expression. Quote/copy the first value, then evaluate the continuation.",
+    "returns": "Quoted value or continuation result",
+    "description": "Copy the first value without executing it as code; evaluate any continuation as an expression.",
+    "source": "spoon;\ndata = [:: [print \"not executed\"]];\nprint [data];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-06",
+    "group": "Syntax functions",
+    "title": "abs",
+    "arguments": "Optional whole expression (defaults to previous value). Return the number’s absolute value.",
+    "returns": "number",
+    "description": "Return a number’s absolute value; use the previous value if omitted.",
+    "source": "spoon;\nprint [abs 3 - 8];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-07",
+    "group": "Syntax functions",
+    "title": "pos",
+    "arguments": "Optional whole expression (previous value). Apply unary plus to a number.",
+    "returns": "number",
+    "description": "Apply unary plus. Use the previous value if omitted.",
+    "source": "spoon;\nprint [pos -3];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-08",
+    "group": "Syntax functions",
+    "title": "neg",
+    "arguments": "Optional whole expression (previous value). Negate a number.",
+    "returns": "number",
+    "description": "Negate a number. Use the previous value if omitted.",
+    "source": "spoon;\nprint [neg 3];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-09",
+    "group": "Syntax functions",
+    "title": "not",
+    "arguments": "Optional whole expression (previous value). Negate a boolean.",
+    "returns": "boolean",
+    "description": "Negate a boolean without implicit numeric truth conversion.",
+    "source": "spoon;\nprint [not false];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-10",
+    "group": "Syntax functions",
+    "title": "inv",
+    "arguments": "Optional whole expression (previous value). Invert an integer number’s bits.",
+    "returns": "number",
+    "description": "Invert the bits of an integer.",
+    "source": "spoon;\nprint [inv 3];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-11",
+    "group": "Syntax functions",
+    "title": "int",
+    "arguments": "Optional whole expression (previous value). Truncate a number toward zero.",
+    "returns": "number",
+    "description": "Truncate the fractional part of a finite number toward zero. NaN/Infinity raise ValueError.",
+    "source": "spoon;\nprint [int -3.8];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-12",
+    "group": "Syntax functions",
+    "title": "alert",
+    "arguments": "message (string). Display and return the same message.",
+    "returns": "Displayed message (string)",
+    "description": "Use the host’s interactive display: browser dialog or CLI host facilities.",
+    "source": "spoon;\nprint [alert \"Hello, Spoon!\"];\n",
+    "environment": "Displays an interactive message."
+  },
+  {
+    "key": "syntax-13",
+    "group": "Syntax functions",
+    "title": "confirm",
+    "arguments": "message (string). Return boolean.",
+    "returns": "boolean",
+    "description": "Read a confirmation from the host.",
+    "source": "spoon;\nprint [confirm \"Continue?\"];\n",
+    "environment": "Requires interactive input."
+  },
+  {
+    "key": "syntax-14",
+    "group": "Syntax functions",
+    "title": "input",
+    "arguments": "message (string). Return the input string.",
+    "returns": "string",
+    "description": "Read interactive host input. Cancellation and interruption follow host rules.",
+    "source": "spoon;\nprint [input \"Your name?\"];\n",
+    "environment": "Requires interactive input."
+  },
+  {
+    "key": "syntax-15",
+    "group": "Syntax functions",
+    "title": "bind",
+    "arguments": "function_value, value… (zero or more). Fix positional arguments; a container is one value. Also binds receivers for host call hooks.",
+    "returns": "function",
+    "description": "Create a partially applied Spoon function by fixing its leading positional arguments. Leave the original function unchanged.",
+    "source": "spoon;\nadd = def (first, second) {\n    return [first] + [second];\n};\nadd10 = [bind [add], 10];\nprint [add10 @ 5];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-16",
+    "group": "Syntax functions",
+    "title": "bind_apply",
+    "arguments": "function_value, container… (zero or more). Expand arrays into positional arguments and objects into named arguments, then fix them. Arrays precede objects. Later objects overwrite duplicate keys.",
+    "returns": "function",
+    "description": "Expand array positional arguments and object named arguments to fix parameters. Arrays must precede objects.",
+    "source": "spoon;\nadd = def (first, second) {\n    return [first] + [second];\n};\nadd10 = [bind_apply [add], {first: 10}];\nprint [add10 @ 5];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-17",
+    "group": "Syntax functions",
+    "title": "binder",
+    "arguments": "function_value, parameter_declaration… (zero or more). Evaluate only the target; leave declarations unevaluated. Declarations may include types/defaults; defaults are evaluated at creation. Variadic parameters cannot be fixed.",
+    "returns": "function that creates partially applied functions",
+    "description": "Use unevaluated declarations to select parameters to fix. Defaults are evaluated when the factory is created. Variadic parameters themselves cannot be fixed.",
+    "source": "spoon;\nadd = def (first, second) {\n    return [first] + [second];\n};\nmake_add = [binder [add], first];\nadd10 = [make_add @ 10];\nprint [add10 @ 5];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-18",
+    "group": "Syntax functions",
+    "title": "unbind_receiver",
+    "arguments": "function_value (Spoon function). Remove receiver binding and retain fixed partial arguments.",
+    "returns": "function",
+    "description": "Remove only a bound receiver, keeping fixed partial arguments.",
+    "source": "spoon;\nmultiply = def (self, item) {\n    return [self factor] * [item];\n};\nobject_value = {factor: 10, multiply: [multiply]};\nbound = [object_value multiply];\nplain = [unbind_receiver [bound]];\nprint [plain @ [object_value], 3];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-19",
+    "group": "Syntax functions",
+    "title": "compile",
+    "arguments": "function_value. Compile a Spoon function.",
+    "returns": "Compiled function",
+    "description": "Compile and return a Spoon function. Language-level results match interpreted execution.",
+    "source": "spoon;\nsquare = def (value) {\n    return [value] ** 2;\n};\ncompiled = [compile [square]];\nprint [compiled @ 4];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-20",
+    "group": "Syntax functions",
+    "title": "callable",
+    "arguments": "Optional whole expression (previous value). Return whether it is callable without invoking it.",
+    "returns": "boolean",
+    "description": "Check whether an expression result is callable, without calling it.",
+    "source": "spoon;\nprint [callable [number]];\nprint [callable 42];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-21",
+    "group": "Syntax functions",
+    "title": "break",
+    "arguments": "Optional whole expression (previous value). End the loop; evaluate once. Cannot cross a function boundary.",
+    "returns": "Loop result (control transfers immediately)",
+    "description": "End the current loop. Cannot be used outside a loop or across function boundaries.",
+    "source": "spoon;\nfor (range 5) => [i] {\n    if ([i] == 2) {\n        break [i];\n    };\n    print [i];\n};\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-22",
+    "group": "Syntax functions",
+    "title": "continue",
+    "arguments": "Optional whole expression (previous value). Continue the loop; while uses the value for the next condition’s previous value; for does not adopt it as its result.",
+    "returns": "Continuation value (control transfers to the next iteration)",
+    "description": "Skip the rest of the body. while uses the continuation value for the next condition’s previous value; for does not adopt it as its result.",
+    "source": "spoon;\nfor (range 4) => [i] {\n    if ([i] == 1) {\n        continue;\n    };\n    print [i];\n};\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-23",
+    "group": "Syntax functions",
+    "title": "return",
+    "arguments": "Optional whole expression (previous value). Return from the function, evaluating once. Using it outside a function raises SyntaxError.",
+    "returns": "Function return value (ends the function)",
+    "description": "Return the following expression and exit the function. Defaults to the previous value. Using it outside a function raises SyntaxError.",
+    "source": "spoon;\nanswer = def () {\n    return 42;\n};\nprint [answer @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-24",
+    "group": "Syntax functions",
+    "title": "deepcopy",
+    "arguments": "value, optional callback. The callback accepts one value and performs the shallow copy.",
+    "returns": "Deep-copied value",
+    "description": "Recursively copy arrays/objects while preserving sharing and cycles. The callback performs shallow copying and is called for every primitive occurrence. Content constraints are validated.",
+    "source": "spoon;\noriginal = [[1, 2], [3]];\ncloned = [deepcopy [original]];\nprint [cloned];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-25",
+    "group": "Syntax functions",
+    "title": "delete",
+    "arguments": "Unevaluated variable reference. local/outer/global are allowed; subscripts are not.",
+    "returns": "Previous value",
+    "description": "Delete an unevaluated variable reference. Supports local/outer/global, but not subscripts.",
+    "source": "spoon;\ntemporary = 3;\ndelete [temporary];\nprint \"deleted\";\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-26",
+    "group": "Syntax functions",
+    "title": "environ",
+    "arguments": "No arguments. Return environment information.",
+    "returns": "object",
+    "description": "Return version, system, platform, language, source location, and other environment information. Values and additional fields vary by host.",
+    "source": "spoon;\nenvironment = [environ];\nprint [environment version];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-27",
+    "group": "Syntax functions",
+    "title": "eval",
+    "arguments": "code… (zero or more). Execute unevaluated code sequentially in a child namespace.",
+    "returns": "Last code result",
+    "description": "Evaluate code in a child namespace without adding its local variables outside.",
+    "source": "spoon;\nprint [eval {\n    temporary = 5;\n    : [temporary] * 2;\n}];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-28",
+    "group": "Syntax functions",
+    "title": "exec",
+    "arguments": "document… (zero or more). Evaluate unevaluated JSON documents sequentially in a child namespace.",
+    "returns": "Last document result",
+    "description": "Evaluate JSON documents in a child namespace, executing arrays beginning with spoon or :.",
+    "source": "spoon;\nprint [exec [spoon, [\":\", 2, \"+\", 3]]];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-29",
+    "group": "Syntax functions",
+    "title": "run",
+    "arguments": "code… (zero or more). Execute unevaluated code sequentially in the current namespace.",
+    "returns": "Last code result",
+    "description": "Execute unevaluated code sequentially in the current namespace.",
+    "source": "spoon;\nrun {\n    answer = 42;\n};\nprint [answer];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-30",
+    "group": "Syntax functions",
+    "title": "spoon",
+    "arguments": "code… (zero or more). Execute in the current namespace; also the document entry point.",
+    "returns": "Last code result",
+    "description": "The document entry point for executing code in the current namespace.",
+    "source": "spoon;\nanswer = 42;\nprint [answer];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-31",
+    "group": "Syntax functions",
+    "title": "for",
+    "arguments": "iterable, => reference / =>> declarations, code. Evaluate iterable once; leave targets and code unevaluated. Wrap an iterator expression in its own command.",
+    "returns": "Last loop value (or the value supplied to break)",
+    "description": "Evaluate iterable once and iterate it. => receives one value; =>> unpacks it.",
+    "source": "spoon;\nfor (range 1, 4) => [i] {\n    print [i];\n};\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-32",
+    "group": "Syntax functions",
+    "title": "while",
+    "arguments": "condition, code. Evaluate condition each iteration; leave code unevaluated.",
+    "returns": "Last body value, or break value",
+    "description": "Run the body while the condition is true. Reevaluate it each iteration; a boolean is required.",
+    "source": "spoon;\ncount = 0;\nwhile ([count] < 3) {\n    print [count];\n    count = [count] + 1;\n};\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-33",
+    "group": "Syntax functions",
+    "title": "if",
+    "arguments": "condition, code, (elif, condition, code)…?, (else, code)? Conditions inside parentheses are expressions. Execute only the first true branch.",
+    "returns": "Last value of the selected branch, or previous value if none matches",
+    "description": "Evaluate if/elif conditions in order and run only the first true branch. else is optional.",
+    "source": "spoon;\nif (3 > 2) {\n    print \"yes\";\n} else {\n    print \"no\";\n};\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-34",
+    "group": "Syntax functions",
+    "title": "format",
+    "arguments": "template, value…. Evaluate Spoon code inside the template’s {…}. Store values in $1 / $2 and subsequent numbered variables.",
+    "returns": "string",
+    "description": "Evaluate {…} in a template as Spoon code. Subsequent arguments are available as $1, $2, and so on.",
+    "source": "spoon;\nprint [format \"answer={$1 + 1}\", 41];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-35",
+    "group": "Syntax functions",
+    "title": "import",
+    "arguments": "module_path, optional declarations. Evaluate the path only; declarations are unevaluated. Prefer modules/ Spoon sources and native extensions, then fall back to require-style Spoon source loading.",
+    "returns": "namespace (loaded module)",
+    "description": "Prefer Spoon source in modules/, then a Spoon native extension. If neither exists, resolve Spoon source as require does. Bind declared public exports in the current scope.",
+    "source": "spoon;\nimport \"regexp\" * => [rx];\npattern = [rx regexp @ `[0-9]+`];\nprint [pattern.match @ \"Spoon 2026\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-36",
+    "group": "Syntax functions",
+    "title": "require",
+    "arguments": "path, optional options (empty object). Evaluate values and load the module.",
+    "returns": "namespace",
+    "description": "Load Spoon source only. Supports cache, name, and drive options; native modules are excluded.",
+    "source": "spoon;\nmodule = [require \"./reference-helper.spoon\", {}];\nprint [module answer];\n",
+    "environment": "Place reference-helper.spoon in the same directory before running."
+  },
+  {
+    "key": "syntax-37",
+    "group": "Syntax functions",
+    "title": "json_parse",
+    "arguments": "text (string), optional options (object). Parse and evaluate restoration code.",
+    "returns": "Parsed/restored Spoon value",
+    "description": "Parse with the dedicated JSON5 reader and evaluate restoration code. This does not isolate untrusted code.",
+    "source": "spoon;\nitem = [json_parse `{\"name\":\"Spoon\"}`];\nprint [item name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-38",
+    "group": "Syntax functions",
+    "title": "json_stringify",
+    "arguments": "value, optional options (object). Return a JSON string.",
+    "returns": "string",
+    "description": "Convert a value to JSON text. Options include indent.",
+    "source": "spoon;\nprint [json_stringify {name: \"Spoon\"}];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-39",
+    "group": "Syntax functions",
+    "title": "json_serialize",
+    "arguments": "value, optional options (object). Return JSON text containing executable restoration code.",
+    "returns": "string (JSON restoration text)",
+    "description": "Wrap to_json_code(true) in [spoon, code] and serialize it to text. json_parse restores it. to_json_code itself returns a JSON value structure.",
+    "source": "spoon;\nencoded = [json_serialize [binary @ \"abc\"]];\nrestored = [json_parse [encoded]];\nprint [restored];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-40",
+    "group": "Syntax functions",
+    "title": "native_eval",
+    "arguments": "source (string). Evaluate a host-language expression.",
+    "returns": "native",
+    "description": "Evaluate an expression written in the host language. Source is host-specific.",
+    "source": "spoon;\nresult = [native_eval \"1 + 2\"];\nprint [native to_spoon @ [result]];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-41",
+    "group": "Syntax functions",
+    "title": "native_import",
+    "arguments": "module_name, optional declarations. Evaluate only module_name; declarations are unevaluated. Use host loading rules.",
+    "returns": "native (host module)",
+    "description": "Load a module using host rules, without prioritizing modules/. Supports named, default, and namespace forms; unsupported forms raise errors.",
+    "source": "spoon;\nnative_import \"math\" [sqrt];\nprint [sqrt @ 9];\n",
+    "environment": "Python example. JavaScript, Node.js, Ruby, and PHP require their own host module names and export names."
+  },
+  {
+    "key": "syntax-42",
+    "group": "Syntax functions",
+    "title": "native_callback",
+    "arguments": "mode?, function_value, (catch, code)?, (finally, code)? mode is unevaluated sync (default) or async. Evaluate the function value. Clauses are unevaluated; finally must be last.",
+    "returns": "native (host-callable function)",
+    "description": "Convert a Spoon function to a host callback. Default mode is sync. PHP rejects async with UnsupportedOperation. Normal JavaScript callbacks retain the rule that prepends this.",
+    "source": "spoon;\nidentity = def (value) {\n    return [value];\n};\ncallback = [native_callback sync [identity]];\nprint [native is_callable @ [callback]];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-43",
+    "group": "Syntax functions",
+    "title": "print",
+    "arguments": "value… (defaults to the previous value when empty). Evaluate elements individually as values, not as one expression.",
+    "returns": "Previous value",
+    "description": "Print space-separated values followed by a newline. With no arguments, print the previous value.",
+    "source": "spoon;\nprint \"Spoon\", 2026;\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-44",
+    "group": "Syntax functions",
+    "title": "printf",
+    "arguments": "template, value…. Evaluate values, apply % formatting, and print a newline. Return the previous value.",
+    "returns": "Previous value",
+    "description": "Print the % formatted result followed by a newline.",
+    "source": "spoon;\nprintf \"%s: %d\", \"answer\", 42;\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-45",
+    "group": "Syntax functions",
+    "title": "sprintf",
+    "arguments": "template, value…. Evaluate values and return a % formatted string.",
+    "returns": "string",
+    "description": "Return the % formatted string without printing.",
+    "source": "spoon;\nprint [sprintf \"%s: %d\", \"answer\", 42];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-46",
+    "group": "Syntax functions",
+    "title": "product",
+    "arguments": "iterable… (zero or more). Evaluate each input. Inputs after the first must be reiterable.",
+    "returns": "iterator",
+    "description": "Return the Cartesian product. Inputs after the first must be reiterable. With no inputs, the iterator yields a single empty array.",
+    "source": "spoon;\npairs = [product [1, 2], [3, 4]];\nprint [pairs.to_array @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-47",
+    "group": "Syntax functions",
+    "title": "range",
+    "arguments": "stop / start, stop / start, stop, step. Integers; default start=0 and step=1. Zero step is invalid.",
+    "returns": "Reiterable iterator",
+    "description": "Generate an integer sequence with an exclusive stop bound. With one argument, start=0 and step=1. A zero step raises ValueError.",
+    "source": "spoon;\nvalues = [range 1, 6, 2];\nprint [values.to_array @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-48",
+    "group": "Syntax functions",
+    "title": "zip",
+    "arguments": "iterable… (zero or more). Evaluate each input and return an array of groups up to the shortest input.",
+    "returns": "array",
+    "description": "Combine iterables up to the shortest input length. Zero arguments return an empty array.",
+    "source": "spoon;\nprint [zip [1, 2], [3, 4]];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-49",
+    "group": "Syntax functions",
+    "title": "throw",
+    "arguments": "error_name, payload…. Evaluate each value. error_name must be string.",
+    "returns": "No normal return (throws)",
+    "description": "Throw a string error name with optional payload values. catch can access <!> and <!!>.",
+    "source": "spoon;\ntry {\n    throw \"ExampleError\", \"details\";\n} catch {\n    print [<!>];\n};\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-50",
+    "group": "Syntax functions",
+    "title": "try",
+    "arguments": "code, (catch, code)?, (finally, code)? All clauses are unevaluated. At least one catch/finally is required; finally must be last.",
+    "returns": "Body or catch result",
+    "description": "Handle exceptions and cleanup. At least one of catch/finally is required; finally must be last.",
+    "source": "spoon;\ntry {\n    throw \"ExampleError\";\n} catch {\n    print [<!>];\n} finally {\n    print \"finished\";\n};\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-51",
+    "group": "Syntax functions",
+    "title": "type",
+    "arguments": "value / name, base, definition_code. One argument returns the evaluated value’s type. Three arguments evaluate name/base: name is string, base is a type object or type-name string. Unevaluated definition code returns an object.",
+    "returns": "type",
+    "description": "One argument returns a value’s type. Three define a named user type. Definition code returns the member object and initially receives a copy of base members as the previous value.",
+    "source": "spoon;\ntype \"Score\", [number], {;};\nvalue = [Score @ 42];\nprint [[type [value]] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-52",
+    "group": "Syntax functions",
+    "title": "file_open",
+    "arguments": "path, options, optional clauses. Evaluate path/options; options must be object. Return stream.",
+    "returns": "stream; null with handlers",
+    "description": "Open a stream using mode, encoding, and newline options. A null path creates an in-memory temporary stream.",
+    "source": "spoon;\nhandle = [file_open null, {mode: \"w+\"}];\nhandle.write(\"Spoon\");\nhandle.seek(0);\nprint [handle.read @];\nfile_close [handle];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-53",
+    "group": "Syntax functions",
+    "title": "file_close",
+    "arguments": "stream, optional clauses. Evaluate the stream; I/O clauses are supported.",
+    "returns": "null",
+    "description": "Close a stream. Reading/writing after close raises ValueError.",
+    "source": "spoon;\nhandle = [file_open null, {mode: \"w+\"}];\nfile_close [handle];\nprint [handle.is_closed @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "syntax-54",
+    "group": "Syntax functions",
+    "title": "file_read",
+    "arguments": "path, options, optional clauses. Evaluate path/options; options must be object.",
+    "returns": "string or binary; null with handlers",
+    "description": "Read a whole file. A b in mode selects binary; the default is text.",
+    "source": "spoon;\nfile_write \"reference-demo.txt\", {}, \"Spoon\";\nprint [file_read \"reference-demo.txt\", {}];\n",
+    "environment": "CLI path example. In the browser, replace the path with LocalStorage:reference-demo.txt."
+  },
+  {
+    "key": "syntax-55",
+    "group": "Syntax functions",
+    "title": "file_write",
+    "arguments": "path, options, data, optional clauses. Evaluate in that order. options must be object.",
+    "returns": "Written string or binary; null with handlers",
+    "description": "Write data to a file. Options specify mode, encoding, and newline.",
+    "source": "spoon;\nfile_write \"reference-demo.txt\", {}, \"Spoon\";\nprint [file_read \"reference-demo.txt\", {}];\n",
+    "environment": "CLI path example. In the browser, replace the path with LocalStorage:reference-demo.txt."
+  },
+  {
+    "key": "syntax-56",
+    "group": "Syntax functions",
+    "title": "file_request",
+    "arguments": "path, options, optional clauses. Evaluate path/options; options must be object.",
+    "returns": "string or binary; null with handlers",
+    "description": "Retrieve an HTTP resource. Supports method, headers, data, contentType, and other options. Browser CORS and related restrictions apply.",
+    "source": "spoon;\nresponse = [file_request \"http://127.0.0.1:8766/reference-data.txt\", {}];\nprint [response];\n",
+    "environment": "Serve reference-data.txt containing Spoon on a local HTTP server before running."
+  },
+  {
+    "key": "constructor-null",
+    "group": "Type constructors",
+    "title": "null()",
+    "arguments": "Optional value (null)",
+    "returns": "null",
+    "description": "Convert to null.",
+    "source": "spoon;\nprint [null @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "constructor-boolean",
+    "group": "Type constructors",
+    "title": "boolean()",
+    "arguments": "Optional value (false)",
+    "returns": "boolean",
+    "description": "Convert a value to boolean.",
+    "source": "spoon;\nprint [boolean @ 1];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "constructor-number",
+    "group": "Type constructors",
+    "title": "number()",
+    "arguments": "Optional value (0), optional fmt",
+    "returns": "number",
+    "description": "Convert a value to number.",
+    "source": "spoon;\nprint [number @ \"42\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "constructor-string",
+    "group": "Type constructors",
+    "title": "string()",
+    "arguments": "Optional value (empty string), optional fmt",
+    "returns": "string",
+    "description": "Convert a value to string.",
+    "source": "spoon;\nprint [string @ 42];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "constructor-binary",
+    "group": "Type constructors",
+    "title": "binary()",
+    "arguments": "Optional value (empty binary), optional encoding/numeric conversion options",
+    "returns": "binary",
+    "description": "Convert text, a number, or bytes to binary.",
+    "source": "spoon;\nprint [binary @ \"Spoon\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "constructor-array",
+    "group": "Type constructors",
+    "title": "array()",
+    "arguments": "Optional value (empty array), optional types",
+    "returns": "array",
+    "description": "Convert an iterable to an array. Copying an array preserves its constraints; conversion from another container kind creates a mutable value with the any content-type constraint.",
+    "source": "spoon;\nprint [array @ \"Spoon\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "constructor-object",
+    "group": "Type constructors",
+    "title": "object()",
+    "arguments": "Optional value (empty object), optional types",
+    "returns": "object",
+    "description": "Create an object from pairs. Same-kind copying retains constraints.",
+    "source": "spoon;\nprint [object @ [[\"\", \"name\", \"Spoon\"]]];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "constructor-namespace",
+    "group": "Type constructors",
+    "title": "namespace()",
+    "arguments": "parent_or_values=null, constraints (optional)",
+    "returns": "namespace",
+    "description": "Create a namespace from a parent namespace or an object of initial values.",
+    "source": "spoon;\nspace = [namespace @ {answer: 42}];\nprint [space answer];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "constructor-function",
+    "group": "Type constructors",
+    "title": "function()",
+    "arguments": "function_value (required)",
+    "returns": "function",
+    "description": "Treat an existing function as function. Use def to define a new function.",
+    "source": "spoon;\nidentity = def (item) {\n    return [item];\n};\ncall = [function @ [identity]];\nprint [call @ 42];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "constructor-type",
+    "group": "Type constructors",
+    "title": "type()",
+    "arguments": "value (required)",
+    "returns": "type",
+    "description": "Return the value’s type object. Define a new type with the type syntax function.",
+    "source": "spoon;\nmeta = [type [number]];\nprint [[meta @ 42] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "constructor-native",
+    "group": "Type constructors",
+    "title": "native()",
+    "arguments": "value (required)",
+    "returns": "native",
+    "description": "Wrap a Spoon value as a host value. Functions become host-callable callbacks.",
+    "source": "spoon;\nvalue = [native @ [1, 2]];\nprint [native to_spoon @ [value]];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "constructor-iterator",
+    "group": "Type constructors",
+    "title": "iterator()",
+    "arguments": "iterator_value (required)",
+    "returns": "iterator",
+    "description": "Accept an existing iterator. Use to_iterator to iterate arrays and other values.",
+    "source": "spoon;\nvalues = [iterator @ [range 1, 3]];\nprint [values.next @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "constructor-stream",
+    "group": "Type constructors",
+    "title": "stream()",
+    "arguments": "stream_value (required)",
+    "returns": "stream",
+    "description": "Accept an existing stream. Use file_open to open a new file.",
+    "source": "spoon;\nhandle = [file_open null, {mode: \"w+\"}];\ncopy = [stream @ [handle]];\nprint [copy.is_readable @];\nfile_close [handle];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "definition-def",
+    "group": "Function definitions and standard functions",
+    "title": "def",
+    "arguments": "parameters (unevaluated declarations), optional return_type, code (unevaluated)",
+    "returns": "function",
+    "description": "An operator defining parameters, return types, defaults, and variadic arguments. Each call creates a new local scope.",
+    "source": "spoon;\nsquare = def (value :number) :number {\n    return [value] ** 2;\n};\nprint [square @ 4];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "function-gettext",
+    "group": "Function definitions and standard functions",
+    "title": "gettext",
+    "arguments": "message（string）",
+    "returns": "string",
+    "description": "Standard translation function. Defaults to returning message unchanged. %% uses it to translate templates.",
+    "source": "spoon;\nprint [gettext @ \"Hello, Spoon!\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-null-to_string",
+    "group": "null methods",
+    "title": "null.to_string",
+    "arguments": "…options (positional only)",
+    "returns": "string",
+    "description": "Convert to display text or a specified format. Binary uses encoding; number uses fmt. Other types reject unsupported conversion options. Native conversion failures fall back to a generic display.",
+    "source": "spoon;\nvalue = null;\nprint [value.to_string @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-null-copy",
+    "group": "null methods",
+    "title": "null.copy",
+    "arguments": "No arguments",
+    "returns": "Shallow copy of the same type as self",
+    "description": "Create a shallow copy. Container elements remain shared; copies of the same kind retain their content-type constraints and frozen flag.",
+    "source": "spoon;\nvalue = null;\nprint [value.copy @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-null-init",
+    "group": "null methods",
+    "title": "null.init",
+    "arguments": "…values (positional only)",
+    "returns": "The initialized receiver (self)",
+    "description": "Initialization hook called automatically within a constructor’s initialization frame. Cannot reinitialize an existing value; calling outside a frame or twice raises TypeError. The example constructs a copy type to run its inherited hook.",
+    "source": "spoon;\nvalue = null;\ntype \"Example\", \"null\", {;};\nitem = [Example @ null];\nprint [[type [item]] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-null-init_type",
+    "group": "null methods",
+    "title": "null.init_type",
+    "arguments": "No arguments",
+    "returns": "Initialized type object",
+    "description": "Initialization hook called once during type definition. It cannot be called directly on an ordinary value. The example defines a type to run its inherited hook.",
+    "source": "spoon;\ntype \"Example\", \"null\", {;};\nprint [[Example] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-null-to_json_code",
+    "group": "null methods",
+    "title": "null.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON-compatible value",
+    "description": "serialize=true returns restoration code; false returns JSON output code. function/type/iterator/stream/native become display strings and cannot restore their original values. Cyclic containers raise ValueError.",
+    "source": "spoon;\nvalue = null;\nprint [value.to_json_code @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-boolean-to_string",
+    "group": "boolean methods",
+    "title": "boolean.to_string",
+    "arguments": "…options (positional only)",
+    "returns": "string",
+    "description": "Convert to display text or a specified format. Binary uses encoding; number uses fmt. Other types reject unsupported conversion options. Native conversion failures fall back to a generic display.",
+    "source": "spoon;\nvalue = true;\nprint [value.to_string @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-boolean-copy",
+    "group": "boolean methods",
+    "title": "boolean.copy",
+    "arguments": "No arguments",
+    "returns": "Shallow copy of the same type as self",
+    "description": "Create a shallow copy. Container elements remain shared; copies of the same kind retain their content-type constraints and frozen flag.",
+    "source": "spoon;\nvalue = true;\nprint [value.copy @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-boolean-init",
+    "group": "boolean methods",
+    "title": "boolean.init",
+    "arguments": "…values (positional only)",
+    "returns": "The initialized receiver (self)",
+    "description": "Initialization hook called automatically within a constructor’s initialization frame. Cannot reinitialize an existing value; calling outside a frame or twice raises TypeError. The example constructs a copy type to run its inherited hook.",
+    "source": "spoon;\nvalue = true;\ntype \"Example\", \"boolean\", {;};\nitem = [Example @ true];\nprint [[type [item]] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-boolean-init_type",
+    "group": "boolean methods",
+    "title": "boolean.init_type",
+    "arguments": "No arguments",
+    "returns": "Initialized type object",
+    "description": "Initialization hook called once during type definition. It cannot be called directly on an ordinary value. The example defines a type to run its inherited hook.",
+    "source": "spoon;\ntype \"Example\", \"boolean\", {;};\nprint [[Example] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-boolean-to_json_code",
+    "group": "boolean methods",
+    "title": "boolean.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON-compatible value",
+    "description": "serialize=true returns restoration code; false returns JSON output code. function/type/iterator/stream/native become display strings and cannot restore their original values. Cyclic containers raise ValueError.",
+    "source": "spoon;\nvalue = true;\nprint [value.to_json_code @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-boolean-to_number",
+    "group": "boolean methods",
+    "title": "boolean.to_number",
+    "arguments": "No arguments",
+    "returns": "number",
+    "description": "Convert boolean to 0/1, string using the specified/default numeric format, or up to eight binary bytes to a number. Invalid format/value raises ValueError; invalid types raise TypeError.",
+    "source": "spoon;\nvalue = true;\nprint [value.to_number @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-number-to_string",
+    "group": "number methods",
+    "title": "number.to_string",
+    "arguments": "fmt (optional)",
+    "returns": "string",
+    "description": "Convert to display text or a specified format. Binary uses encoding; number uses fmt. Other types reject unsupported conversion options. Native conversion failures fall back to a generic display.",
+    "source": "spoon;\nvalue = -12.5;\nprint [value.to_string @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-number-copy",
+    "group": "number methods",
+    "title": "number.copy",
+    "arguments": "No arguments",
+    "returns": "Shallow copy of the same type as self",
+    "description": "Create a shallow copy. Container elements remain shared; copies of the same kind retain their content-type constraints and frozen flag.",
+    "source": "spoon;\nvalue = -12.5;\nprint [value.copy @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-number-init",
+    "group": "number methods",
+    "title": "number.init",
+    "arguments": "…values (positional only)",
+    "returns": "The initialized receiver (self)",
+    "description": "Initialization hook called automatically within a constructor’s initialization frame. Cannot reinitialize an existing value; calling outside a frame or twice raises TypeError. The example constructs a copy type to run its inherited hook.",
+    "source": "spoon;\nvalue = -12.5;\ntype \"Example\", \"number\", {;};\nitem = [Example @ 42];\nprint [[type [item]] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-number-init_type",
+    "group": "number methods",
+    "title": "number.init_type",
+    "arguments": "No arguments",
+    "returns": "Initialized type object",
+    "description": "Initialization hook called once during type definition. It cannot be called directly on an ordinary value. The example defines a type to run its inherited hook.",
+    "source": "spoon;\ntype \"Example\", \"number\", {;};\nprint [[Example] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-number-to_json_code",
+    "group": "number methods",
+    "title": "number.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON-compatible value",
+    "description": "serialize=true returns restoration code; false returns JSON output code. function/type/iterator/stream/native become display strings and cannot restore their original values. Cyclic containers raise ValueError.",
+    "source": "spoon;\nvalue = -12.5;\nprint [value.to_json_code @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-number-round",
+    "group": "number methods",
+    "title": "number.round",
+    "arguments": "precision=0, mode=\"half_away_from_zero\"",
+    "returns": "number",
+    "description": "Round to precision decimal places; a negative precision rounds integer digits. Modes: half_away_from_zero, half_towards_zero, half_even. NaN/Infinity pass through unchanged.",
+    "source": "spoon;\nvalue = -12.5;\nprint [value.round @ 0];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-number-int",
+    "group": "number methods",
+    "title": "number.int",
+    "arguments": "No arguments",
+    "returns": "number",
+    "description": "Truncate toward zero. NaN/Infinity raise ValueError.",
+    "source": "spoon;\nvalue = -12.5;\nprint [value.int @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-number-abs",
+    "group": "number methods",
+    "title": "number.abs",
+    "arguments": "No arguments",
+    "returns": "number",
+    "description": "Return the absolute value.",
+    "source": "spoon;\nvalue = -12.5;\nprint [value.abs @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-number-to_binary",
+    "group": "number methods",
+    "title": "number.to_binary",
+    "arguments": "…options (positional only)",
+    "returns": "binary",
+    "description": "Convert number or string to binary. Numbers accept signed and big/little or big16/little16/big32/little32/big64/little64 option strings. Default: minimum-width unsigned/little. Strings accept a character encoding name.",
+    "source": "spoon;\nvalue = 42;\nprint [value.to_binary @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-to_string",
+    "group": "string methods",
+    "title": "string.to_string",
+    "arguments": "…options (positional only)",
+    "returns": "string",
+    "description": "Convert to display text or a specified format. Binary uses encoding; number uses fmt. Other types reject unsupported conversion options. Native conversion failures fall back to a generic display.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.to_string @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-copy",
+    "group": "string methods",
+    "title": "string.copy",
+    "arguments": "No arguments",
+    "returns": "Shallow copy of the same type as self",
+    "description": "Create a shallow copy. Container elements remain shared; copies of the same kind retain their content-type constraints and frozen flag.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.copy @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-length",
+    "group": "string methods",
+    "title": "string.length",
+    "arguments": "No arguments",
+    "returns": "number (integer)",
+    "description": "Return the element count. String counts Unicode code points; binary counts bytes; object/namespace count public items.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.length @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-is_empty",
+    "group": "string methods",
+    "title": "string.is_empty",
+    "arguments": "No arguments",
+    "returns": "boolean",
+    "description": "Return true if the element count is zero.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.is_empty @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-init",
+    "group": "string methods",
+    "title": "string.init",
+    "arguments": "…values (positional only)",
+    "returns": "The initialized receiver (self)",
+    "description": "Initialization hook called automatically within a constructor’s initialization frame. Cannot reinitialize an existing value; calling outside a frame or twice raises TypeError. The example constructs a copy type to run its inherited hook.",
+    "source": "spoon;\nvalue = \"Spoon\";\ntype \"Example\", \"string\", {;};\nitem = [Example @ \"Spoon\"];\nprint [[type [item]] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-init_type",
+    "group": "string methods",
+    "title": "string.init_type",
+    "arguments": "No arguments",
+    "returns": "Initialized type object",
+    "description": "Initialization hook called once during type definition. It cannot be called directly on an ordinary value. The example defines a type to run its inherited hook.",
+    "source": "spoon;\ntype \"Example\", \"string\", {;};\nprint [[Example] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-to_json_code",
+    "group": "string methods",
+    "title": "string.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON-compatible value",
+    "description": "serialize=true returns restoration code; false returns JSON output code. function/type/iterator/stream/native become display strings and cannot restore their original values. Cyclic containers raise ValueError.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.to_json_code @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-to_iterator",
+    "group": "string methods",
+    "title": "string.to_iterator",
+    "arguments": "No arguments",
+    "returns": "iterator",
+    "description": "Return an iterator over values. object/namespace iterate [key,value] pairs; streams iterate lines. This does not make a one-shot input reiterable.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [[value.to_iterator @].to_array @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-is_reiterable",
+    "group": "string methods",
+    "title": "string.is_reiterable",
+    "arguments": "No arguments",
+    "returns": "boolean",
+    "description": "Return whether iteration can restart. range is true; one-shot iterators are false.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.is_reiterable @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-to_array",
+    "group": "string methods",
+    "title": "string.to_array",
+    "arguments": "No arguments",
+    "returns": "New array",
+    "description": "Convert strings to characters, binary to bytes, and object/namespace to [key,value] pairs. Iterators consume remaining items; streams read remaining lines. Conversion from another container kind creates a mutable array with the any content-type constraint.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.to_array @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-to_binary",
+    "group": "string methods",
+    "title": "string.to_binary",
+    "arguments": "…options (positional only)",
+    "returns": "binary",
+    "description": "Convert number or string to binary. Numbers accept signed and big/little or big16/little16/big32/little32/big64/little64 option strings. Default: minimum-width unsigned/little. Strings accept a character encoding name.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.to_binary @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-to_number",
+    "group": "string methods",
+    "title": "string.to_number",
+    "arguments": "fmt (optional)",
+    "returns": "number",
+    "description": "Convert boolean to 0/1, string using the specified/default numeric format, or up to eight binary bytes to a number. Invalid format/value raises ValueError; invalid types raise TypeError.",
+    "source": "spoon;\nvalue = \"42\";\nprint [value.to_number @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-normalize",
+    "group": "string methods",
+    "title": "string.normalize",
+    "arguments": "form=\"NFC\"",
+    "returns": "string",
+    "description": "Normalize Unicode with NFC/NFD/NFKC/NFKD. Only omission defaults to NFC. Validate form even for empty strings: nonstrings raise TypeError; unknown forms raise ValueError.",
+    "source": "spoon;\nvalue = \"e\\u0301\";\nprint [value.normalize @ \"NFC\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-encode",
+    "group": "string methods",
+    "title": "string.encode",
+    "arguments": "encoding=\"unicode_escape\"",
+    "returns": "string",
+    "description": "Encode text with unicode_escape, html_escape, or percent_encode. HTML escaping writes syntax characters and non-ASCII characters as numeric references.",
+    "source": "spoon;\nvalue = \"<Spoon>\";\nprint [value.encode @ \"html_escape\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-decode",
+    "group": "string methods",
+    "title": "string.decode",
+    "arguments": "encoding=\"unicode_escape\"",
+    "returns": "string",
+    "description": "Decode unicode_escape, html_escape, or percent_encode. HTML supports nine named references and numeric references. Unknown names remain; invalid numeric references become U+FFFD.",
+    "source": "spoon;\nvalue = \"&lt;Spoon&gt;\";\nprint [value.decode @ \"html_escape\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-get",
+    "group": "string methods",
+    "title": "string.get",
+    "arguments": "index (required), default=null",
+    "returns": "Element value or default",
+    "description": "Get an element. Negative array/string/binary indices are relative to the end. Out-of-range indices and missing keys return default; an existing null remains null. Binary elements are one-byte binary values.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.get @ 1];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-index",
+    "group": "string methods",
+    "title": "string.index",
+    "arguments": "sub (required), position=0",
+    "returns": "number (position, or -1)",
+    "description": "Search forward from position. Arrays use deep equality; strings/binary use substring matching. Null position means the end.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.index @ \"o\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-index_last",
+    "group": "string methods",
+    "title": "string.index_last",
+    "arguments": "sub (required), position=null",
+    "returns": "number (position, or -1)",
+    "description": "Find the final match whose start is at or before position. Null means the end. Positions count string code points or binary bytes.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.index_last @ \"o\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-find",
+    "group": "string methods",
+    "title": "string.find",
+    "arguments": "sub (required), position=0",
+    "returns": "boolean",
+    "description": "Return whether there is a match at or after position. Arrays use deep equality; strings/binary use substring matching.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.find @ \"o\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-count",
+    "group": "string methods",
+    "title": "string.count",
+    "arguments": "sub (required)",
+    "returns": "number (integer)",
+    "description": "Count matches. String/binary matches do not overlap; an empty search value has count length+1.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.count @ \"o\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-slice",
+    "group": "string methods",
+    "title": "string.slice",
+    "arguments": "start=null, end=null, step=1",
+    "returns": "New value of the same kind",
+    "description": "Extract start-inclusive, end-exclusive items using step. Negative bounds and steps are supported; bounds are clamped. A zero step raises ValueError.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.slice @ 1, 4];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-reverse",
+    "group": "string methods",
+    "title": "string.reverse",
+    "arguments": "No arguments",
+    "returns": "New value of the same kind",
+    "description": "Reverse elements, characters, or bytes into a new value without modifying the original.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.reverse @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-repeat",
+    "group": "string methods",
+    "title": "string.repeat",
+    "arguments": "count (required)",
+    "returns": "New value of the same kind",
+    "description": "Repeat an integer count times; nonpositive counts return empty. Array elements remain shared.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.repeat @ 2];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-chunk",
+    "group": "string methods",
+    "title": "string.chunk",
+    "arguments": "size (required), padding (optional)",
+    "returns": "array",
+    "description": "Split into positive-integer size chunks. Retain the final partial chunk and optionally pad it. String padding is one character; binary padding is one byte; arrays accept any padding value.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.chunk @ 2];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-chunk_exact",
+    "group": "string methods",
+    "title": "string.chunk_exact",
+    "arguments": "size (required)",
+    "returns": "array",
+    "description": "Split into positive-integer size chunks, discarding the final partial chunk.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.chunk_exact @ 2];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-starts_with",
+    "group": "string methods",
+    "title": "string.starts_with",
+    "arguments": "prefix (required), position=0",
+    "returns": "boolean",
+    "description": "Return whether prefix matches starting at position. Requires a finite integer; explicit null raises TypeError.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.starts_with @ \"Sp\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-ends_with",
+    "group": "string methods",
+    "title": "string.ends_with",
+    "arguments": "suffix (required), end_position=null",
+    "returns": "boolean",
+    "description": "Return whether suffix matches just before end_position. Null means the full length.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.ends_with @ \"on\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-trim",
+    "group": "string methods",
+    "title": "string.trim",
+    "arguments": "chars=null",
+    "returns": "New value of the same kind",
+    "description": "Remove characters from the chars set at both ends. Null selects the default whitespace set.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.trim @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-trim_start",
+    "group": "string methods",
+    "title": "string.trim_start",
+    "arguments": "chars=null",
+    "returns": "New value of the same kind",
+    "description": "Remove characters from the chars set at the beginning. Null selects default whitespace.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.trim_start @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-trim_end",
+    "group": "string methods",
+    "title": "string.trim_end",
+    "arguments": "chars=null",
+    "returns": "New value of the same kind",
+    "description": "Remove characters from the chars set at the end. Null selects default whitespace.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.trim_end @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-remove_prefix",
+    "group": "string methods",
+    "title": "string.remove_prefix",
+    "arguments": "prefix (required)",
+    "returns": "New value of the same kind",
+    "description": "Remove one fully matching prefix. If it does not match, preserve the content.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.remove_prefix @ \"Sp\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-remove_suffix",
+    "group": "string methods",
+    "title": "string.remove_suffix",
+    "arguments": "suffix (required)",
+    "returns": "New value of the same kind",
+    "description": "Remove one fully matching suffix. If it does not match, preserve the content.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.remove_suffix @ \"on\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-replace",
+    "group": "string methods",
+    "title": "string.replace",
+    "arguments": "old (required), new (required), count=null",
+    "returns": "New value of the same kind",
+    "description": "Replace literal old with new. Null count means all, zero means unchanged, otherwise a nonnegative integer. Does not use regular expressions.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.replace @ \"o\", \"0\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-split",
+    "group": "string methods",
+    "title": "string.split",
+    "arguments": "separator (required), maxsplit=null",
+    "returns": "array",
+    "description": "Split from the left on a nonempty separator. Null maxsplit is unlimited; zero returns a one-element array of the original value.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.split @ \"o\", 1];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-split_last",
+    "group": "string methods",
+    "title": "string.split_last",
+    "arguments": "separator (required), maxsplit=null",
+    "returns": "array",
+    "description": "Split from the right on a nonempty separator, returning parts in original order. maxsplit limits the number of splits.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.split_last @ \"o\", 1];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-partition",
+    "group": "string methods",
+    "title": "string.partition",
+    "arguments": "separator (required)",
+    "returns": "array (three elements)",
+    "description": "Split at the first separator into [before, separator, after]. If absent, return [original, empty, empty].",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.partition @ \"o\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-partition_last",
+    "group": "string methods",
+    "title": "string.partition_last",
+    "arguments": "separator (required)",
+    "returns": "array (three elements)",
+    "description": "Split at the last separator into [before, separator, after]. If absent, return [empty, empty, original].",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.partition_last @ \"o\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-pad_start",
+    "group": "string methods",
+    "title": "string.pad_start",
+    "arguments": "width (required), fillchar=null",
+    "returns": "New value of the same kind",
+    "description": "Pad the beginning to width using fillchar. Null means a space. fillchar must be one character/byte.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.pad_start @ 8, \".\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-pad_end",
+    "group": "string methods",
+    "title": "string.pad_end",
+    "arguments": "width (required), fillchar=null",
+    "returns": "New value of the same kind",
+    "description": "Pad the end to width using fillchar. A smaller width does not truncate the original.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.pad_end @ 8, \".\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-center",
+    "group": "string methods",
+    "title": "string.center",
+    "arguments": "width (required), fillchar=null",
+    "returns": "New value of the same kind",
+    "description": "Center within width. For odd padding and odd width, place the extra unit on the left; otherwise on the right.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.center @ 8, \".\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-lower",
+    "group": "string methods",
+    "title": "string.lower",
+    "arguments": "No arguments",
+    "returns": "New value of the same kind",
+    "description": "Convert to lowercase. Strings use Unicode; binary changes ASCII A–Z only.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.lower @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-string-upper",
+    "group": "string methods",
+    "title": "string.upper",
+    "arguments": "No arguments",
+    "returns": "New value of the same kind",
+    "description": "Convert to uppercase. Strings use Unicode; binary changes ASCII a–z only.",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.upper @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-to_string",
+    "group": "binary methods",
+    "title": "binary.to_string",
+    "arguments": "encoding=\"byte_escape\"",
+    "returns": "string",
+    "description": "Convert to display text or a specified format. Binary uses encoding; number uses fmt. Other types reject unsupported conversion options. Native conversion failures fall back to a generic display.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.to_string @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-copy",
+    "group": "binary methods",
+    "title": "binary.copy",
+    "arguments": "No arguments",
+    "returns": "Shallow copy of the same type as self",
+    "description": "Create a shallow copy. Container elements remain shared; copies of the same kind retain their content-type constraints and frozen flag.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.copy @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-length",
+    "group": "binary methods",
+    "title": "binary.length",
+    "arguments": "No arguments",
+    "returns": "number (integer)",
+    "description": "Return the element count. String counts Unicode code points; binary counts bytes; object/namespace count public items.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.length @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-is_empty",
+    "group": "binary methods",
+    "title": "binary.is_empty",
+    "arguments": "No arguments",
+    "returns": "boolean",
+    "description": "Return true if the element count is zero.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.is_empty @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-init",
+    "group": "binary methods",
+    "title": "binary.init",
+    "arguments": "…values (positional only)",
+    "returns": "The initialized receiver (self)",
+    "description": "Initialization hook called automatically within a constructor’s initialization frame. Cannot reinitialize an existing value; calling outside a frame or twice raises TypeError. The example constructs a copy type to run its inherited hook.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\ntype \"Example\", \"binary\", {;};\nitem = [Example @ \"abc\"];\nprint [[type [item]] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-init_type",
+    "group": "binary methods",
+    "title": "binary.init_type",
+    "arguments": "No arguments",
+    "returns": "Initialized type object",
+    "description": "Initialization hook called once during type definition. It cannot be called directly on an ordinary value. The example defines a type to run its inherited hook.",
+    "source": "spoon;\ntype \"Example\", \"binary\", {;};\nprint [[Example] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-to_json_code",
+    "group": "binary methods",
+    "title": "binary.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON-compatible value",
+    "description": "serialize=true returns restoration code; false returns JSON output code. function/type/iterator/stream/native become display strings and cannot restore their original values. Cyclic containers raise ValueError.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.to_json_code @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-to_iterator",
+    "group": "binary methods",
+    "title": "binary.to_iterator",
+    "arguments": "No arguments",
+    "returns": "iterator",
+    "description": "Return an iterator over values. object/namespace iterate [key,value] pairs; streams iterate lines. This does not make a one-shot input reiterable.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [[value.to_iterator @].to_array @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-is_reiterable",
+    "group": "binary methods",
+    "title": "binary.is_reiterable",
+    "arguments": "No arguments",
+    "returns": "boolean",
+    "description": "Return whether iteration can restart. range is true; one-shot iterators are false.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.is_reiterable @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-to_array",
+    "group": "binary methods",
+    "title": "binary.to_array",
+    "arguments": "No arguments",
+    "returns": "New array",
+    "description": "Convert strings to characters, binary to bytes, and object/namespace to [key,value] pairs. Iterators consume remaining items; streams read remaining lines. Conversion from another container kind creates a mutable array with the any content-type constraint.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.to_array @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-to_number",
+    "group": "binary methods",
+    "title": "binary.to_number",
+    "arguments": "…options (positional only)",
+    "returns": "number",
+    "description": "Convert boolean to 0/1, string using the specified/default numeric format, or up to eight binary bytes to a number. Invalid format/value raises ValueError; invalid types raise TypeError.",
+    "source": "spoon;\nvalue = [binary @ \"\\x2a\"];\nprint [value.to_number @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-get",
+    "group": "binary methods",
+    "title": "binary.get",
+    "arguments": "index (required), default=null",
+    "returns": "Element value or default",
+    "description": "Get an element. Negative array/string/binary indices are relative to the end. Out-of-range indices and missing keys return default; an existing null remains null. Binary elements are one-byte binary values.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.get @ 1];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-index",
+    "group": "binary methods",
+    "title": "binary.index",
+    "arguments": "sub (required), position=0",
+    "returns": "number (position, or -1)",
+    "description": "Search forward from position. Arrays use deep equality; strings/binary use substring matching. Null position means the end.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.index @ \"o\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-index_last",
+    "group": "binary methods",
+    "title": "binary.index_last",
+    "arguments": "sub (required), position=null",
+    "returns": "number (position, or -1)",
+    "description": "Find the final match whose start is at or before position. Null means the end. Positions count string code points or binary bytes.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.index_last @ \"o\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-find",
+    "group": "binary methods",
+    "title": "binary.find",
+    "arguments": "sub (required), position=0",
+    "returns": "boolean",
+    "description": "Return whether there is a match at or after position. Arrays use deep equality; strings/binary use substring matching.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.find @ \"o\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-count",
+    "group": "binary methods",
+    "title": "binary.count",
+    "arguments": "sub (required)",
+    "returns": "number (integer)",
+    "description": "Count matches. String/binary matches do not overlap; an empty search value has count length+1.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.count @ \"o\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-slice",
+    "group": "binary methods",
+    "title": "binary.slice",
+    "arguments": "start=null, end=null, step=1",
+    "returns": "New value of the same kind",
+    "description": "Extract start-inclusive, end-exclusive items using step. Negative bounds and steps are supported; bounds are clamped. A zero step raises ValueError.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.slice @ 1, 4];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-reverse",
+    "group": "binary methods",
+    "title": "binary.reverse",
+    "arguments": "No arguments",
+    "returns": "New value of the same kind",
+    "description": "Reverse elements, characters, or bytes into a new value without modifying the original.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.reverse @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-repeat",
+    "group": "binary methods",
+    "title": "binary.repeat",
+    "arguments": "count (required)",
+    "returns": "New value of the same kind",
+    "description": "Repeat an integer count times; nonpositive counts return empty. Array elements remain shared.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.repeat @ 2];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-chunk",
+    "group": "binary methods",
+    "title": "binary.chunk",
+    "arguments": "size (required), padding (optional)",
+    "returns": "array",
+    "description": "Split into positive-integer size chunks. Retain the final partial chunk and optionally pad it. String padding is one character; binary padding is one byte; arrays accept any padding value.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.chunk @ 2];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-chunk_exact",
+    "group": "binary methods",
+    "title": "binary.chunk_exact",
+    "arguments": "size (required)",
+    "returns": "array",
+    "description": "Split into positive-integer size chunks, discarding the final partial chunk.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.chunk_exact @ 2];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-starts_with",
+    "group": "binary methods",
+    "title": "binary.starts_with",
+    "arguments": "prefix (required), position=0",
+    "returns": "boolean",
+    "description": "Return whether prefix matches starting at position. Requires a finite integer; explicit null raises TypeError.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.starts_with @ \"Sp\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-ends_with",
+    "group": "binary methods",
+    "title": "binary.ends_with",
+    "arguments": "suffix (required), end_position=null",
+    "returns": "boolean",
+    "description": "Return whether suffix matches just before end_position. Null means the full length.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.ends_with @ \"on\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-trim",
+    "group": "binary methods",
+    "title": "binary.trim",
+    "arguments": "chars=null",
+    "returns": "New value of the same kind",
+    "description": "Remove characters from the chars set at both ends. Null selects the default whitespace set.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.trim @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-trim_start",
+    "group": "binary methods",
+    "title": "binary.trim_start",
+    "arguments": "chars=null",
+    "returns": "New value of the same kind",
+    "description": "Remove characters from the chars set at the beginning. Null selects default whitespace.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.trim_start @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-trim_end",
+    "group": "binary methods",
+    "title": "binary.trim_end",
+    "arguments": "chars=null",
+    "returns": "New value of the same kind",
+    "description": "Remove characters from the chars set at the end. Null selects default whitespace.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.trim_end @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-remove_prefix",
+    "group": "binary methods",
+    "title": "binary.remove_prefix",
+    "arguments": "prefix (required)",
+    "returns": "New value of the same kind",
+    "description": "Remove one fully matching prefix. If it does not match, preserve the content.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.remove_prefix @ \"Sp\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-remove_suffix",
+    "group": "binary methods",
+    "title": "binary.remove_suffix",
+    "arguments": "suffix (required)",
+    "returns": "New value of the same kind",
+    "description": "Remove one fully matching suffix. If it does not match, preserve the content.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.remove_suffix @ \"on\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-replace",
+    "group": "binary methods",
+    "title": "binary.replace",
+    "arguments": "old (required), new (required), count=null",
+    "returns": "New value of the same kind",
+    "description": "Replace literal old with new. Null count means all, zero means unchanged, otherwise a nonnegative integer. Does not use regular expressions.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.replace @ \"o\", \"0\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-split",
+    "group": "binary methods",
+    "title": "binary.split",
+    "arguments": "separator (required), maxsplit=null",
+    "returns": "array",
+    "description": "Split from the left on a nonempty separator. Null maxsplit is unlimited; zero returns a one-element array of the original value.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.split @ \"o\", 1];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-split_last",
+    "group": "binary methods",
+    "title": "binary.split_last",
+    "arguments": "separator (required), maxsplit=null",
+    "returns": "array",
+    "description": "Split from the right on a nonempty separator, returning parts in original order. maxsplit limits the number of splits.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.split_last @ \"o\", 1];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-partition",
+    "group": "binary methods",
+    "title": "binary.partition",
+    "arguments": "separator (required)",
+    "returns": "array (three elements)",
+    "description": "Split at the first separator into [before, separator, after]. If absent, return [original, empty, empty].",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.partition @ \"o\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-partition_last",
+    "group": "binary methods",
+    "title": "binary.partition_last",
+    "arguments": "separator (required)",
+    "returns": "array (three elements)",
+    "description": "Split at the last separator into [before, separator, after]. If absent, return [empty, empty, original].",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.partition_last @ \"o\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-pad_start",
+    "group": "binary methods",
+    "title": "binary.pad_start",
+    "arguments": "width (required), fillchar=null",
+    "returns": "New value of the same kind",
+    "description": "Pad the beginning to width using fillchar. Null means a space. fillchar must be one character/byte.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.pad_start @ 8, \".\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-pad_end",
+    "group": "binary methods",
+    "title": "binary.pad_end",
+    "arguments": "width (required), fillchar=null",
+    "returns": "New value of the same kind",
+    "description": "Pad the end to width using fillchar. A smaller width does not truncate the original.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.pad_end @ 8, \".\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-center",
+    "group": "binary methods",
+    "title": "binary.center",
+    "arguments": "width (required), fillchar=null",
+    "returns": "New value of the same kind",
+    "description": "Center within width. For odd padding and odd width, place the extra unit on the left; otherwise on the right.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.center @ 8, \".\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-lower",
+    "group": "binary methods",
+    "title": "binary.lower",
+    "arguments": "No arguments",
+    "returns": "New value of the same kind",
+    "description": "Convert to lowercase. Strings use Unicode; binary changes ASCII A–Z only.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.lower @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-binary-upper",
+    "group": "binary methods",
+    "title": "binary.upper",
+    "arguments": "No arguments",
+    "returns": "New value of the same kind",
+    "description": "Convert to uppercase. Strings use Unicode; binary changes ASCII a–z only.",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.upper @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-to_string",
+    "group": "array methods",
+    "title": "array.to_string",
+    "arguments": "…options (positional only)",
+    "returns": "string",
+    "description": "Convert to display text or a specified format. Binary uses encoding; number uses fmt. Other types reject unsupported conversion options. Native conversion failures fall back to a generic display.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.to_string @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-copy",
+    "group": "array methods",
+    "title": "array.copy",
+    "arguments": "No arguments",
+    "returns": "Shallow copy of the same type as self",
+    "description": "Create a shallow copy. Container elements remain shared; copies of the same kind retain their content-type constraints and frozen flag.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.copy @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-length",
+    "group": "array methods",
+    "title": "array.length",
+    "arguments": "No arguments",
+    "returns": "number (integer)",
+    "description": "Return the element count. String counts Unicode code points; binary counts bytes; object/namespace count public items.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.length @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-is_empty",
+    "group": "array methods",
+    "title": "array.is_empty",
+    "arguments": "No arguments",
+    "returns": "boolean",
+    "description": "Return true if the element count is zero.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.is_empty @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-set_type",
+    "group": "array methods",
+    "title": "array.set_type",
+    "arguments": "…types (positional only)",
+    "returns": "self",
+    "description": "Set array/object content constraints or frozen, namespace per-variable constraints, or user-type frozen. Validate existing content; failure preserves old constraints and contents.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nvalue.set_type(\"number\");\nprint \"constraint set\";\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-init",
+    "group": "array methods",
+    "title": "array.init",
+    "arguments": "…values (positional only)",
+    "returns": "The initialized receiver (self)",
+    "description": "Initialization hook called automatically within a constructor’s initialization frame. Cannot reinitialize an existing value; calling outside a frame or twice raises TypeError. The example constructs a copy type to run its inherited hook.",
+    "source": "spoon;\nvalue = [3, 1, 2];\ntype \"Example\", \"array\", {;};\nitem = [Example @ [1, 2]];\nprint [[type [item]] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-init_type",
+    "group": "array methods",
+    "title": "array.init_type",
+    "arguments": "No arguments",
+    "returns": "Initialized type object",
+    "description": "Initialization hook called once during type definition. It cannot be called directly on an ordinary value. The example defines a type to run its inherited hook.",
+    "source": "spoon;\ntype \"Example\", \"array\", {;};\nprint [[Example] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-to_json_code",
+    "group": "array methods",
+    "title": "array.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON-compatible value",
+    "description": "serialize=true returns restoration code; false returns JSON output code. function/type/iterator/stream/native become display strings and cannot restore their original values. Cyclic containers raise ValueError.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.to_json_code @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-to_iterator",
+    "group": "array methods",
+    "title": "array.to_iterator",
+    "arguments": "No arguments",
+    "returns": "iterator",
+    "description": "Return an iterator over values. object/namespace iterate [key,value] pairs; streams iterate lines. This does not make a one-shot input reiterable.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [[value.to_iterator @].to_array @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-is_reiterable",
+    "group": "array methods",
+    "title": "array.is_reiterable",
+    "arguments": "No arguments",
+    "returns": "boolean",
+    "description": "Return whether iteration can restart. range is true; one-shot iterators are false.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.is_reiterable @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-to_object",
+    "group": "array methods",
+    "title": "array.to_object",
+    "arguments": "No arguments",
+    "returns": "New object",
+    "description": "Convert [key,value] pairs to an object. Namespaces copy their values. Conversion from another container kind creates a mutable object with the any content-type constraint.",
+    "source": "spoon;\nvalue = [[\"\", \"a\", 1], [\"\", \"b\", 2]];\nprint [value.to_object @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-get",
+    "group": "array methods",
+    "title": "array.get",
+    "arguments": "index (required), default=null",
+    "returns": "Element value or default",
+    "description": "Get an element. Negative array/string/binary indices are relative to the end. Out-of-range indices and missing keys return default; an existing null remains null. Binary elements are one-byte binary values.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.get @ 1];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-index",
+    "group": "array methods",
+    "title": "array.index",
+    "arguments": "value (required), position=0",
+    "returns": "number (position, or -1)",
+    "description": "Search forward from position. Arrays use deep equality; strings/binary use substring matching. Null position means the end.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.index @ 1];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-index_last",
+    "group": "array methods",
+    "title": "array.index_last",
+    "arguments": "value (required), position=null",
+    "returns": "number (position, or -1)",
+    "description": "Find the final match whose start is at or before position. Null means the end. Positions count string code points or binary bytes.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.index_last @ 1];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-find",
+    "group": "array methods",
+    "title": "array.find",
+    "arguments": "value (required), position=0",
+    "returns": "boolean",
+    "description": "Return whether there is a match at or after position. Arrays use deep equality; strings/binary use substring matching.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.find @ 1];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-count",
+    "group": "array methods",
+    "title": "array.count",
+    "arguments": "value (required)",
+    "returns": "number (integer)",
+    "description": "Count matches. String/binary matches do not overlap; an empty search value has count length+1.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.count @ 1];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-slice",
+    "group": "array methods",
+    "title": "array.slice",
+    "arguments": "start=null, end=null, step=1",
+    "returns": "New value of the same kind",
+    "description": "Extract start-inclusive, end-exclusive items using step. Negative bounds and steps are supported; bounds are clamped. A zero step raises ValueError.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.slice @ 1, 4];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-reverse",
+    "group": "array methods",
+    "title": "array.reverse",
+    "arguments": "No arguments",
+    "returns": "New value of the same kind",
+    "description": "Reverse elements, characters, or bytes into a new value without modifying the original.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.reverse @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-repeat",
+    "group": "array methods",
+    "title": "array.repeat",
+    "arguments": "count (required)",
+    "returns": "New value of the same kind",
+    "description": "Repeat an integer count times; nonpositive counts return empty. Array elements remain shared.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.repeat @ 2];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-chunk",
+    "group": "array methods",
+    "title": "array.chunk",
+    "arguments": "size (required), padding (optional)",
+    "returns": "array",
+    "description": "Split into positive-integer size chunks. Retain the final partial chunk and optionally pad it. String padding is one character; binary padding is one byte; arrays accept any padding value.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.chunk @ 2];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-chunk_exact",
+    "group": "array methods",
+    "title": "array.chunk_exact",
+    "arguments": "size (required)",
+    "returns": "array",
+    "description": "Split into positive-integer size chunks, discarding the final partial chunk.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.chunk_exact @ 2];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-sort",
+    "group": "array methods",
+    "title": "array.sort",
+    "arguments": "compare (optional)",
+    "returns": "New array",
+    "description": "Return a stable sorted array. compare takes two arguments and returns a negative/zero/positive number defining a consistent order. Defaults to <=>. Does not modify the original.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.sort @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-map",
+    "group": "array methods",
+    "title": "array.map",
+    "arguments": "callback (required)",
+    "returns": "New array",
+    "description": "Call callback once per element and collect its return values.",
+    "source": "spoon;\nvalue = [3, 1, 2];\ncallback = def (item) {\n    return [item] * 2;\n};\nprint [value.map @ [callback]];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-filter",
+    "group": "array methods",
+    "title": "array.filter",
+    "arguments": "callback (required)",
+    "returns": "New array",
+    "description": "Keep elements whose callback returns boolean true.",
+    "source": "spoon;\nvalue = [3, 1, 2];\ncallback = def (item) {\n    return [item] > 1;\n};\nprint [value.filter @ [callback]];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-each",
+    "group": "array methods",
+    "title": "array.each",
+    "arguments": "callback (required)",
+    "returns": "Last callback result, or null for empty input",
+    "description": "Call callback for each element without updating the array itself.",
+    "source": "spoon;\nvalue = [3, 1, 2];\ncallback = def (item) {\n    print [item];\n};\nprint [value.each @ [callback]];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-join",
+    "group": "array methods",
+    "title": "array.join",
+    "arguments": "separator=\"\"",
+    "returns": "string",
+    "description": "Join display strings of elements using separator. It must be string; only omission selects an empty string.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.join @ \",\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-push",
+    "group": "array methods",
+    "title": "array.push",
+    "arguments": "value (required)",
+    "returns": "self",
+    "description": "Append value, validating constraints and frozen state.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.push @ 4];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-insert",
+    "group": "array methods",
+    "title": "array.insert",
+    "arguments": "value (required), index=0",
+    "returns": "self",
+    "description": "Insert value at index. index=length appends; default index is zero.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.insert @ 9, 1];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-remove",
+    "group": "array methods",
+    "title": "array.remove",
+    "arguments": "index=0",
+    "returns": "Removed value; default for a missing object key",
+    "description": "Remove and return the array item at index or object value at key. Check frozen first; failure leaves contents unchanged.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.remove @ 1];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-extend",
+    "group": "array methods",
+    "title": "array.extend",
+    "arguments": "other (required), index=null",
+    "returns": "self",
+    "description": "Insert other’s elements at index; null appends. Validate all adopted elements before committing.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.extend @ [4, 5]];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-delete",
+    "group": "array methods",
+    "title": "array.delete",
+    "arguments": "start=null, end=null",
+    "returns": "self",
+    "description": "Delete array items from start up to end, or an object key. A missing object key raises KeyError. Frozen objects raise TypeError before checking key existence.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.delete @ 0, 1];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-pop",
+    "group": "array methods",
+    "title": "array.pop",
+    "arguments": "No arguments",
+    "returns": "Removed final value",
+    "description": "Remove and return the final element. Frozen raises TypeError; an empty mutable array raises IndexError.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.pop @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-clear",
+    "group": "array methods",
+    "title": "array.clear",
+    "arguments": "No arguments",
+    "returns": "self",
+    "description": "Remove all items. Frozen values raise TypeError.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.clear @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-sum",
+    "group": "array methods",
+    "title": "array.sum",
+    "arguments": "No arguments",
+    "returns": "number",
+    "description": "Sum the numeric elements; an empty array returns zero.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.sum @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-min",
+    "group": "array methods",
+    "title": "array.min",
+    "arguments": "No arguments",
+    "returns": "number",
+    "description": "Smallest numeric element; an empty array raises ValueError.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.min @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-array-max",
+    "group": "array methods",
+    "title": "array.max",
+    "arguments": "No arguments",
+    "returns": "number",
+    "description": "Largest numeric element; an empty array raises ValueError.",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.max @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-to_string",
+    "group": "object methods",
+    "title": "object.to_string",
+    "arguments": "…options (positional only)",
+    "returns": "string",
+    "description": "Convert to display text or a specified format. Binary uses encoding; number uses fmt. Other types reject unsupported conversion options. Native conversion failures fall back to a generic display.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.to_string @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-copy",
+    "group": "object methods",
+    "title": "object.copy",
+    "arguments": "No arguments",
+    "returns": "Shallow copy of the same type as self",
+    "description": "Create a shallow copy. Container elements remain shared; copies of the same kind retain their content-type constraints and frozen flag.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.copy @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-length",
+    "group": "object methods",
+    "title": "object.length",
+    "arguments": "No arguments",
+    "returns": "number (integer)",
+    "description": "Return the element count. String counts Unicode code points; binary counts bytes; object/namespace count public items.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.length @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-is_empty",
+    "group": "object methods",
+    "title": "object.is_empty",
+    "arguments": "No arguments",
+    "returns": "boolean",
+    "description": "Return true if the element count is zero.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.is_empty @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-set_type",
+    "group": "object methods",
+    "title": "object.set_type",
+    "arguments": "…types (positional only)",
+    "returns": "self",
+    "description": "Set array/object content constraints or frozen, namespace per-variable constraints, or user-type frozen. Validate existing content; failure preserves old constraints and contents.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nvalue.set_type([\"\", \"string\", \"number\"]);\nprint \"constraint set\";\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-init",
+    "group": "object methods",
+    "title": "object.init",
+    "arguments": "…values (positional only)",
+    "returns": "The initialized receiver (self)",
+    "description": "Initialization hook called automatically within a constructor’s initialization frame. Cannot reinitialize an existing value; calling outside a frame or twice raises TypeError. The example constructs a copy type to run its inherited hook.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\ntype \"Example\", \"object\", {;};\nitem = [Example @ {a: 1}];\nprint [[type [item]] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-init_type",
+    "group": "object methods",
+    "title": "object.init_type",
+    "arguments": "No arguments",
+    "returns": "Initialized type object",
+    "description": "Initialization hook called once during type definition. It cannot be called directly on an ordinary value. The example defines a type to run its inherited hook.",
+    "source": "spoon;\ntype \"Example\", \"object\", {;};\nprint [[Example] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-to_json_code",
+    "group": "object methods",
+    "title": "object.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON-compatible value",
+    "description": "serialize=true returns restoration code; false returns JSON output code. function/type/iterator/stream/native become display strings and cannot restore their original values. Cyclic containers raise ValueError.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.to_json_code @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-to_iterator",
+    "group": "object methods",
+    "title": "object.to_iterator",
+    "arguments": "No arguments",
+    "returns": "iterator",
+    "description": "Return an iterator over values. object/namespace iterate [key,value] pairs; streams iterate lines. This does not make a one-shot input reiterable.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [[value.to_iterator @].to_array @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-is_reiterable",
+    "group": "object methods",
+    "title": "object.is_reiterable",
+    "arguments": "No arguments",
+    "returns": "boolean",
+    "description": "Return whether iteration can restart. range is true; one-shot iterators are false.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.is_reiterable @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-to_array",
+    "group": "object methods",
+    "title": "object.to_array",
+    "arguments": "No arguments",
+    "returns": "New array",
+    "description": "Convert strings to characters, binary to bytes, and object/namespace to [key,value] pairs. Iterators consume remaining items; streams read remaining lines. Conversion from another container kind creates a mutable array with the any content-type constraint.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.to_array @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-get",
+    "group": "object methods",
+    "title": "object.get",
+    "arguments": "key (required), default=null",
+    "returns": "Element value or default",
+    "description": "Get an element. Negative array/string/binary indices are relative to the end. Out-of-range indices and missing keys return default; an existing null remains null. Binary elements are one-byte binary values.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.get @ \"name\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-has_key",
+    "group": "object methods",
+    "title": "object.has_key",
+    "arguments": "key (required)",
+    "returns": "boolean",
+    "description": "Return whether the string key exists.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.has_key @ \"name\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-set_default",
+    "group": "object methods",
+    "title": "object.set_default",
+    "arguments": "key (required), value (required)",
+    "returns": "Existing value or the inserted value",
+    "description": "Store value only when key is absent. Existing null counts as defined. Existing keys skip validation and writing of the new value, but the value expression is always evaluated.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.set_default @ \"language\", \"JSON\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-remove",
+    "group": "object methods",
+    "title": "object.remove",
+    "arguments": "key (required), default=null",
+    "returns": "Removed value; default for a missing object key",
+    "description": "Remove and return the array item at index or object value at key. Check frozen first; failure leaves contents unchanged.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.remove @ \"name\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-delete",
+    "group": "object methods",
+    "title": "object.delete",
+    "arguments": "key (required)",
+    "returns": "self",
+    "description": "Delete array items from start up to end, or an object key. A missing object key raises KeyError. Frozen objects raise TypeError before checking key existence.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.delete @ \"name\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-update",
+    "group": "object methods",
+    "title": "object.update",
+    "arguments": "iterable (required)",
+    "returns": "self",
+    "description": "Update from an iterable of pairs or string keys. Bare keys get null; later values win. Validate before committing. Consumed input and side effects are not rolled back.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.update @ {year: 2027}];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-keys_equal",
+    "group": "object methods",
+    "title": "object.keys_equal",
+    "arguments": "other (required)",
+    "returns": "boolean",
+    "description": "Compare key sets while ignoring values and order.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.keys_equal @ {name: null, year: null}];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-is_subset",
+    "group": "object methods",
+    "title": "object.is_subset",
+    "arguments": "other (required)",
+    "returns": "boolean",
+    "description": "Return whether all self keys occur in other.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.is_subset @ {name: null, year: null, other: null}];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-is_superset",
+    "group": "object methods",
+    "title": "object.is_superset",
+    "arguments": "other (required)",
+    "returns": "boolean",
+    "description": "Return whether all other keys occur in self.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.is_superset @ {name: null}];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-is_disjoint",
+    "group": "object methods",
+    "title": "object.is_disjoint",
+    "arguments": "other (required)",
+    "returns": "boolean",
+    "description": "Return whether there are no shared keys.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.is_disjoint @ {other: null}];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-union",
+    "group": "object methods",
+    "title": "object.union",
+    "arguments": "…others (positional only)",
+    "returns": "New object",
+    "description": "Return the key union. Left values win for duplicate keys.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.union @ {other: 1}];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-union_update",
+    "group": "object methods",
+    "title": "object.union_update",
+    "arguments": "…others (positional only)",
+    "returns": "self",
+    "description": "Update with the union, preferring existing values. Validate adopted values before committing.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.union_update @ {other: 1}];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-intersection",
+    "group": "object methods",
+    "title": "object.intersection",
+    "arguments": "…others (positional only)",
+    "returns": "New object",
+    "description": "Return keys common to all inputs, retaining self values.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.intersection @ {name: null}];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-intersection_update",
+    "group": "object methods",
+    "title": "object.intersection_update",
+    "arguments": "…others (positional only)",
+    "returns": "self",
+    "description": "Retain only keys common to all inputs.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.intersection_update @ {name: null}];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-difference",
+    "group": "object methods",
+    "title": "object.difference",
+    "arguments": "…others (positional only)",
+    "returns": "New object",
+    "description": "Return values excluding keys in the other inputs.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.difference @ {name: null}];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-difference_update",
+    "group": "object methods",
+    "title": "object.difference_update",
+    "arguments": "…others (positional only)",
+    "returns": "self",
+    "description": "Remove keys present in the other inputs.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.difference_update @ {name: null}];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-symmetric_difference",
+    "group": "object methods",
+    "title": "object.symmetric_difference",
+    "arguments": "other (required)",
+    "returns": "New object",
+    "description": "Return keys present in exactly one side.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.symmetric_difference @ {year: null, other: 1}];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-symmetric_difference_update",
+    "group": "object methods",
+    "title": "object.symmetric_difference_update",
+    "arguments": "other (required)",
+    "returns": "self",
+    "description": "Update to retain keys present in exactly one side.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.symmetric_difference_update @ {year: null, other: 1}];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-keys",
+    "group": "object methods",
+    "title": "object.keys",
+    "arguments": "No arguments",
+    "returns": "New array",
+    "description": "Return a new array of keys, not a live view.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.keys @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-values",
+    "group": "object methods",
+    "title": "object.values",
+    "arguments": "No arguments",
+    "returns": "New array",
+    "description": "Return a new array of values, not a live view.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.values @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-items",
+    "group": "object methods",
+    "title": "object.items",
+    "arguments": "No arguments",
+    "returns": "New array",
+    "description": "Return a new array of [key,value] pairs, not a live view.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.items @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-object-clear",
+    "group": "object methods",
+    "title": "object.clear",
+    "arguments": "No arguments",
+    "returns": "self",
+    "description": "Remove all items. Frozen values raise TypeError.",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.clear @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-namespace-to_string",
+    "group": "namespace methods",
+    "title": "namespace.to_string",
+    "arguments": "…options (positional only)",
+    "returns": "string",
+    "description": "Convert to display text or a specified format. Binary uses encoding; number uses fmt. Other types reject unsupported conversion options. Native conversion failures fall back to a generic display.",
+    "source": "spoon;\nvalue = [namespace @ {name: \"Spoon\"}];\nprint [value.to_string @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-namespace-copy",
+    "group": "namespace methods",
+    "title": "namespace.copy",
+    "arguments": "No arguments",
+    "returns": "Shallow copy of the same type as self",
+    "description": "Create a shallow copy. Container elements remain shared; copies of the same kind retain their content-type constraints and frozen flag.",
+    "source": "spoon;\nvalue = [namespace @ {name: \"Spoon\"}];\nprint [value.copy @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-namespace-length",
+    "group": "namespace methods",
+    "title": "namespace.length",
+    "arguments": "No arguments",
+    "returns": "number (integer)",
+    "description": "Return the element count. String counts Unicode code points; binary counts bytes; object/namespace count public items.",
+    "source": "spoon;\nvalue = [namespace @ {name: \"Spoon\"}];\nprint [value.length @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-namespace-set_type",
+    "group": "namespace methods",
+    "title": "namespace.set_type",
+    "arguments": "…types (positional only)",
+    "returns": "self",
+    "description": "Set array/object content constraints or frozen, namespace per-variable constraints, or user-type frozen. Validate existing content; failure preserves old constraints and contents.",
+    "source": "spoon;\nvalue = [namespace @ {name: \"Spoon\"}];\nvalue.set_type({name: \"string\"});\nprint \"constraint set\";\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-namespace-init",
+    "group": "namespace methods",
+    "title": "namespace.init",
+    "arguments": "…values (positional only)",
+    "returns": "The initialized receiver (self)",
+    "description": "Initialization hook called automatically within a constructor’s initialization frame. Cannot reinitialize an existing value; calling outside a frame or twice raises TypeError. The example constructs a copy type to run its inherited hook.",
+    "source": "spoon;\nvalue = [namespace @ {name: \"Spoon\"}];\ntype \"Example\", \"namespace\", {;};\nitem = [Example @ {a: 1}];\nprint [[type [item]] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-namespace-init_type",
+    "group": "namespace methods",
+    "title": "namespace.init_type",
+    "arguments": "No arguments",
+    "returns": "Initialized type object",
+    "description": "Initialization hook called once during type definition. It cannot be called directly on an ordinary value. The example defines a type to run its inherited hook.",
+    "source": "spoon;\ntype \"Example\", \"namespace\", {;};\nprint [[Example] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-namespace-to_json_code",
+    "group": "namespace methods",
+    "title": "namespace.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON-compatible value",
+    "description": "serialize=true returns restoration code; false returns JSON output code. function/type/iterator/stream/native become display strings and cannot restore their original values. Cyclic containers raise ValueError.",
+    "source": "spoon;\nvalue = [namespace @ {name: \"Spoon\"}];\nprint [value.to_json_code @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-namespace-to_iterator",
+    "group": "namespace methods",
+    "title": "namespace.to_iterator",
+    "arguments": "No arguments",
+    "returns": "iterator",
+    "description": "Return an iterator over values. object/namespace iterate [key,value] pairs; streams iterate lines. This does not make a one-shot input reiterable.",
+    "source": "spoon;\nvalue = [namespace @ {name: \"Spoon\"}];\nprint [[value.to_iterator @].to_array @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-namespace-is_reiterable",
+    "group": "namespace methods",
+    "title": "namespace.is_reiterable",
+    "arguments": "No arguments",
+    "returns": "boolean",
+    "description": "Return whether iteration can restart. range is true; one-shot iterators are false.",
+    "source": "spoon;\nvalue = [namespace @ {name: \"Spoon\"}];\nprint [value.is_reiterable @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-namespace-to_array",
+    "group": "namespace methods",
+    "title": "namespace.to_array",
+    "arguments": "No arguments",
+    "returns": "New array",
+    "description": "Convert strings to characters, binary to bytes, and object/namespace to [key,value] pairs. Iterators consume remaining items; streams read remaining lines. Conversion from another container kind creates a mutable array with the any content-type constraint.",
+    "source": "spoon;\nvalue = [namespace @ {name: \"Spoon\"}];\nprint [value.to_array @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-namespace-to_object",
+    "group": "namespace methods",
+    "title": "namespace.to_object",
+    "arguments": "No arguments",
+    "returns": "New object",
+    "description": "Convert [key,value] pairs to an object. Namespaces copy their values. Conversion from another container kind creates a mutable object with the any content-type constraint.",
+    "source": "spoon;\nvalue = [namespace @ {name: \"Spoon\"}];\nprint [value.to_object @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-function-to_string",
+    "group": "function methods",
+    "title": "function.to_string",
+    "arguments": "…options (positional only)",
+    "returns": "string",
+    "description": "Convert to display text or a specified format. Binary uses encoding; number uses fmt. Other types reject unsupported conversion options. Native conversion failures fall back to a generic display.",
+    "source": "spoon;\nvalue = def (item) {\n    return [item];\n};\nprint [value.to_string @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-function-init",
+    "group": "function methods",
+    "title": "function.init",
+    "arguments": "…values (positional only)",
+    "returns": "The initialized receiver (self)",
+    "description": "Initialization hook called automatically within a constructor’s initialization frame. Cannot reinitialize an existing value; calling outside a frame or twice raises TypeError. The example constructs a copy type to run its inherited hook.",
+    "source": "spoon;\nvalue = def (item) {\n    return [item];\n};\ntype \"Example\", \"function\", {;};\nitem = [Example @ [value]];\nprint [[type [item]] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-function-init_type",
+    "group": "function methods",
+    "title": "function.init_type",
+    "arguments": "No arguments",
+    "returns": "Initialized type object",
+    "description": "Initialization hook called once during type definition. It cannot be called directly on an ordinary value. The example defines a type to run its inherited hook.",
+    "source": "spoon;\ntype \"Example\", \"function\", {;};\nprint [[Example] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-function-to_json_code",
+    "group": "function methods",
+    "title": "function.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON-compatible value",
+    "description": "serialize=true returns restoration code; false returns JSON output code. function/type/iterator/stream/native become display strings and cannot restore their original values. Cyclic containers raise ValueError.",
+    "source": "spoon;\nvalue = def (item) {\n    return [item];\n};\nprint [value.to_json_code @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-type-to_string",
+    "group": "type methods",
+    "title": "type.to_string",
+    "arguments": "…options (positional only)",
+    "returns": "string",
+    "description": "Convert to display text or a specified format. Binary uses encoding; number uses fmt. Other types reject unsupported conversion options. Native conversion failures fall back to a generic display.",
+    "source": "spoon;\ntype \"Score\", [number], {;};\nvalue = [Score];\nprint [value.to_string @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-type-copy",
+    "group": "type methods",
+    "title": "type.copy",
+    "arguments": "No arguments",
+    "returns": "Shallow copy of the same type as self",
+    "description": "Create a shallow copy. Container elements remain shared; copies of the same kind retain their content-type constraints and frozen flag.",
+    "source": "spoon;\ntype \"Score\", [number], {;};\nvalue = [Score];\nprint [value.copy @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-type-set_type",
+    "group": "type methods",
+    "title": "type.set_type",
+    "arguments": "type_spec (required)",
+    "returns": "self",
+    "description": "Set array/object content constraints or frozen, namespace per-variable constraints, or user-type frozen. Validate existing content; failure preserves old constraints and contents.",
+    "source": "spoon;\ntype \"Score\", [number], {;};\nvalue = [Score];\nvalue.set_type(\"frozen\");\nprint \"constraint set\";\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-type-init",
+    "group": "type methods",
+    "title": "type.init",
+    "arguments": "…values (positional only)",
+    "returns": "The initialized receiver (self)",
+    "description": "Initialization hook called automatically within a constructor’s initialization frame. Cannot reinitialize an existing value; calling outside a frame or twice raises TypeError. The example constructs a copy type to run its inherited hook.",
+    "source": "spoon;\ntype \"Score\", [number], {;};\nvalue = [Score];\ntype \"Example\", \"type\", {;};\nitem = [Example @ [number]];\nprint [[type [item]] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-type-init_type",
+    "group": "type methods",
+    "title": "type.init_type",
+    "arguments": "No arguments",
+    "returns": "Initialized type object",
+    "description": "Initialization hook called once during type definition. It cannot be called directly on an ordinary value. The example defines a type to run its inherited hook.",
+    "source": "spoon;\ntype \"Example\", \"type\", {;};\nprint [[Example] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-type-to_json_code",
+    "group": "type methods",
+    "title": "type.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON-compatible value",
+    "description": "serialize=true returns restoration code; false returns JSON output code. function/type/iterator/stream/native become display strings and cannot restore their original values. Cyclic containers raise ValueError.",
+    "source": "spoon;\ntype \"Score\", [number], {;};\nvalue = [Score];\nprint [value.to_json_code @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-native-to_string",
+    "group": "native methods",
+    "title": "native.to_string",
+    "arguments": "…options (positional only)",
+    "returns": "string",
+    "description": "Convert to display text or a specified format. Binary uses encoding; number uses fmt. Other types reject unsupported conversion options. Native conversion failures fall back to a generic display.",
+    "source": "spoon;\nvalue = [native @ [1, 2, 3]];\nprint [native to_string @ [value]];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-native-init",
+    "group": "native methods",
+    "title": "native.init",
+    "arguments": "…values (positional only)",
+    "returns": "The initialized receiver (self)",
+    "description": "Initialization hook called automatically within a constructor’s initialization frame. Cannot reinitialize an existing value; calling outside a frame or twice raises TypeError. The example constructs a copy type to run its inherited hook.",
+    "source": "spoon;\nvalue = [native @ [1, 2, 3]];\ntype \"Example\", \"native\", {;};\nitem = [Example @ [value]];\nprint [[type [item]] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-native-init_type",
+    "group": "native methods",
+    "title": "native.init_type",
+    "arguments": "No arguments",
+    "returns": "Initialized type object",
+    "description": "Initialization hook called once during type definition. It cannot be called directly on an ordinary value. The example defines a type to run its inherited hook.",
+    "source": "spoon;\ntype \"Example\", \"native\", {;};\nprint [[Example] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-native-to_json_code",
+    "group": "native methods",
+    "title": "native.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON-compatible value",
+    "description": "serialize=true returns restoration code; false returns JSON output code. function/type/iterator/stream/native become display strings and cannot restore their original values. Cyclic containers raise ValueError.",
+    "source": "spoon;\nvalue = [native @ [1, 2, 3]];\nprint [native to_json_code @ [value]];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-native-can_convert",
+    "group": "native methods",
+    "title": "native.can_convert",
+    "arguments": "…types (positional only)",
+    "returns": "boolean",
+    "description": "Check whether the native value can convert to the specified Spoon types. Supply types positionally.",
+    "source": "spoon;\nvalue = [native @ [1, 2, 3]];\nprint [native can_convert @ [value], \"array\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-native-is_array",
+    "group": "native methods",
+    "title": "native.is_array",
+    "arguments": "No arguments",
+    "returns": "boolean",
+    "description": "Return whether the wrapped host value is an array.",
+    "source": "spoon;\nvalue = [native @ [1, 2, 3]];\nprint [native is_array @ [value]];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-native-is_object",
+    "group": "native methods",
+    "title": "native.is_object",
+    "arguments": "No arguments",
+    "returns": "boolean",
+    "description": "Return whether the wrapped host value is object-like.",
+    "source": "spoon;\nvalue = [native @ [1, 2, 3]];\nprint [native is_object @ [value]];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-native-is_callable",
+    "group": "native methods",
+    "title": "native.is_callable",
+    "arguments": "No arguments",
+    "returns": "boolean",
+    "description": "Return whether the wrapped host value is callable.",
+    "source": "spoon;\nvalue = [native @ [1, 2, 3]];\nprint [native is_callable @ [value]];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-native-to_spoon",
+    "group": "native methods",
+    "title": "native.to_spoon",
+    "arguments": "No arguments",
+    "returns": "Converted Spoon value",
+    "description": "Convert a host value to its corresponding Spoon value. Unsupported values raise an error. See each host guide for text and array-reference restrictions.",
+    "source": "spoon;\nvalue = [native @ [1, 2, 3]];\nprint [native to_spoon @ [value]];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-native-to_iterator",
+    "group": "native methods",
+    "title": "native.to_iterator",
+    "arguments": "No arguments",
+    "returns": "iterator",
+    "description": "Return an iterator over values. object/namespace iterate [key,value] pairs; streams iterate lines. This does not make a one-shot input reiterable.",
+    "source": "spoon;\nvalue = [native @ [1, 2, 3]];\nprint [[native to_iterator @ [value]].to_array @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-iterator-to_string",
+    "group": "iterator methods",
+    "title": "iterator.to_string",
+    "arguments": "…options (positional only)",
+    "returns": "string",
+    "description": "Convert to display text or a specified format. Binary uses encoding; number uses fmt. Other types reject unsupported conversion options. Native conversion failures fall back to a generic display.",
+    "source": "spoon;\nvalue = [range 1, 4];\nprint [value.to_string @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-iterator-init",
+    "group": "iterator methods",
+    "title": "iterator.init",
+    "arguments": "…values (positional only)",
+    "returns": "The initialized receiver (self)",
+    "description": "Initialization hook called automatically within a constructor’s initialization frame. Cannot reinitialize an existing value; calling outside a frame or twice raises TypeError. The example constructs a copy type to run its inherited hook.",
+    "source": "spoon;\nvalue = [range 1, 4];\ntype \"Example\", \"iterator\", {;};\nitem = [Example @ [value]];\nprint [[type [item]] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-iterator-init_type",
+    "group": "iterator methods",
+    "title": "iterator.init_type",
+    "arguments": "No arguments",
+    "returns": "Initialized type object",
+    "description": "Initialization hook called once during type definition. It cannot be called directly on an ordinary value. The example defines a type to run its inherited hook.",
+    "source": "spoon;\ntype \"Example\", \"iterator\", {;};\nprint [[Example] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-iterator-to_json_code",
+    "group": "iterator methods",
+    "title": "iterator.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON-compatible value",
+    "description": "serialize=true returns restoration code; false returns JSON output code. function/type/iterator/stream/native become display strings and cannot restore their original values. Cyclic containers raise ValueError.",
+    "source": "spoon;\nvalue = [range 1, 4];\nprint [value.to_json_code @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-iterator-to_iterator",
+    "group": "iterator methods",
+    "title": "iterator.to_iterator",
+    "arguments": "No arguments",
+    "returns": "iterator",
+    "description": "Return an iterator over values. object/namespace iterate [key,value] pairs; streams iterate lines. This does not make a one-shot input reiterable.",
+    "source": "spoon;\nvalue = [range 1, 4];\nprint [[value.to_iterator @].to_array @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-iterator-is_reiterable",
+    "group": "iterator methods",
+    "title": "iterator.is_reiterable",
+    "arguments": "No arguments",
+    "returns": "boolean",
+    "description": "Return whether iteration can restart. range is true; one-shot iterators are false.",
+    "source": "spoon;\nvalue = [range 1, 4];\nprint [value.is_reiterable @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-iterator-to_array",
+    "group": "iterator methods",
+    "title": "iterator.to_array",
+    "arguments": "No arguments",
+    "returns": "New array",
+    "description": "Convert strings to characters, binary to bytes, and object/namespace to [key,value] pairs. Iterators consume remaining items; streams read remaining lines. Conversion from another container kind creates a mutable array with the any content-type constraint.",
+    "source": "spoon;\nvalue = [range 1, 4];\nprint [value.to_array @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-iterator-to_object",
+    "group": "iterator methods",
+    "title": "iterator.to_object",
+    "arguments": "No arguments",
+    "returns": "New object",
+    "description": "Convert [key,value] pairs to an object. Namespaces copy their values. Conversion from another container kind creates a mutable object with the any content-type constraint.",
+    "source": "spoon;\nvalue = [[\"\", \"a\", 1], [\"\", \"b\", 2]].to_iterator();\nprint [value.to_object @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-iterator-next",
+    "group": "iterator methods",
+    "title": "iterator.next",
+    "arguments": "No arguments",
+    "returns": "Next value",
+    "description": "Get the next item; exhaustion raises StopIteration. Consumption is not rolled back.",
+    "source": "spoon;\nvalue = [range 1, 4];\nprint [value.next @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-stream-to_string",
+    "group": "stream methods",
+    "title": "stream.to_string",
+    "arguments": "…options (positional only)",
+    "returns": "string",
+    "description": "Convert to display text or a specified format. Binary uses encoding; number uses fmt. Other types reject unsupported conversion options. Native conversion failures fall back to a generic display.",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.to_string @];\nfile_close [value];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-stream-init",
+    "group": "stream methods",
+    "title": "stream.init",
+    "arguments": "…values (positional only)",
+    "returns": "The initialized receiver (self)",
+    "description": "Initialization hook called automatically within a constructor’s initialization frame. Cannot reinitialize an existing value; calling outside a frame or twice raises TypeError. The example constructs a copy type to run its inherited hook.",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\ntype \"Example\", \"stream\", {;};\nitem = [Example @ [value]];\nprint [[type [item]] type_name];\nfile_close [value];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-stream-init_type",
+    "group": "stream methods",
+    "title": "stream.init_type",
+    "arguments": "No arguments",
+    "returns": "Initialized type object",
+    "description": "Initialization hook called once during type definition. It cannot be called directly on an ordinary value. The example defines a type to run its inherited hook.",
+    "source": "spoon;\ntype \"Example\", \"stream\", {;};\nprint [[Example] type_name];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-stream-to_json_code",
+    "group": "stream methods",
+    "title": "stream.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON-compatible value",
+    "description": "serialize=true returns restoration code; false returns JSON output code. function/type/iterator/stream/native become display strings and cannot restore their original values. Cyclic containers raise ValueError.",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.to_json_code @];\nfile_close [value];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-stream-to_iterator",
+    "group": "stream methods",
+    "title": "stream.to_iterator",
+    "arguments": "No arguments",
+    "returns": "iterator",
+    "description": "Return an iterator over values. object/namespace iterate [key,value] pairs; streams iterate lines. This does not make a one-shot input reiterable.",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [[value.to_iterator @].to_array @];\nfile_close [value];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-stream-to_array",
+    "group": "stream methods",
+    "title": "stream.to_array",
+    "arguments": "No arguments",
+    "returns": "New array",
+    "description": "Convert strings to characters, binary to bytes, and object/namespace to [key,value] pairs. Iterators consume remaining items; streams read remaining lines. Conversion from another container kind creates a mutable array with the any content-type constraint.",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.to_array @];\nfile_close [value];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-stream-read",
+    "group": "stream methods",
+    "title": "stream.read",
+    "arguments": "size=-1",
+    "returns": "string or binary",
+    "description": "Read size units from the current position and advance. -1 reads the remainder. Text counts characters; binary counts bytes.",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.read @ 5];\nfile_close [value];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-stream-read_line",
+    "group": "stream methods",
+    "title": "stream.read_line",
+    "arguments": "size=-1",
+    "returns": "string",
+    "description": "Read one line, including its newline. size=-1 has no limit. Binary streams also decode to text using encoding.",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.read_line @];\nfile_close [value];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-stream-write",
+    "group": "stream methods",
+    "title": "stream.write",
+    "arguments": "data (required)",
+    "returns": "number (characters or bytes written)",
+    "description": "Write data at the current position and advance. Read-only streams raise UnsupportedOperation.",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.write @ \"Hello\"];\nfile_close [value];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-stream-write_all",
+    "group": "stream methods",
+    "title": "stream.write_all",
+    "arguments": "data (required)",
+    "returns": "number (characters or bytes written)",
+    "description": "Replace all contents with data and reset position to zero. Not supported in append mode.",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.write_all @ \"Hello\"];\nfile_close [value];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-stream-seek",
+    "group": "stream methods",
+    "title": "stream.seek",
+    "arguments": "offset (required)",
+    "returns": "number (new position)",
+    "description": "Move to offset from the beginning. Negative offsets raise ValueError.",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.seek @ 2];\nfile_close [value];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-stream-truncate",
+    "group": "stream methods",
+    "title": "stream.truncate",
+    "arguments": "size (required)",
+    "returns": "number (resulting length)",
+    "description": "Resize the contents to size. Requires a writable stream.",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.truncate @ 5];\nfile_close [value];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-stream-read_all",
+    "group": "stream methods",
+    "title": "stream.read_all",
+    "arguments": "No arguments",
+    "returns": "string or binary",
+    "description": "Read the entire stream from the beginning, preserving the current position.",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.read_all @];\nfile_close [value];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-stream-flush",
+    "group": "stream methods",
+    "title": "stream.flush",
+    "arguments": "No arguments",
+    "returns": "null",
+    "description": "Flush the host buffer. A closed stream raises ValueError.",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.flush @];\nfile_close [value];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-stream-tell",
+    "group": "stream methods",
+    "title": "stream.tell",
+    "arguments": "No arguments",
+    "returns": "number (current position)",
+    "description": "Return the current character or byte position.",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.tell @];\nfile_close [value];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-stream-is_closed",
+    "group": "stream methods",
+    "title": "stream.is_closed",
+    "arguments": "No arguments",
+    "returns": "boolean",
+    "description": "Return whether the stream is closed. This check remains available after closing.",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.is_closed @];\nfile_close [value];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-stream-is_readable",
+    "group": "stream methods",
+    "title": "stream.is_readable",
+    "arguments": "No arguments",
+    "returns": "boolean",
+    "description": "Return whether reading is supported. A closed stream raises ValueError.",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.is_readable @];\nfile_close [value];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-stream-is_writable",
+    "group": "stream methods",
+    "title": "stream.is_writable",
+    "arguments": "No arguments",
+    "returns": "boolean",
+    "description": "Return whether writing is supported. A closed stream raises ValueError.",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.is_writable @];\nfile_close [value];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "method-stream-is_seekable",
+    "group": "stream methods",
+    "title": "stream.is_seekable",
+    "arguments": "No arguments",
+    "returns": "boolean",
+    "description": "Return whether seeking is supported. A closed stream raises ValueError.",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.is_seekable @];\nfile_close [value];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "regexp-init",
+    "group": "regexp module",
+    "title": "regexp.init",
+    "arguments": "pattern（string）, flags=\"\"（i/m）",
+    "returns": "self",
+    "description": "Construct a regular expression. Flags: i for case-insensitive matching, m for multiline behavior. Pattern syntax follows the host.",
+    "source": "spoon;\nimport \"regexp\" * => [rx];\npattern = [rx regexp @ `[0-9]+`];\nprint [pattern.test @ \"Spoon 2026\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "regexp-match",
+    "group": "regexp module",
+    "title": "regexp.match",
+    "arguments": "text（string）, index=0",
+    "returns": "string or null",
+    "description": "Find the first match at or after index. Return null on failure.",
+    "source": "spoon;\nimport \"regexp\" * => [rx];\npattern = [rx regexp @ `[0-9]+`];\nprint [pattern.match @ \"Spoon 2026\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "regexp-test",
+    "group": "regexp module",
+    "title": "regexp.test",
+    "arguments": "text（string）, index=0",
+    "returns": "boolean",
+    "description": "Return whether there is a match.",
+    "source": "spoon;\nimport \"regexp\" * => [rx];\npattern = [rx regexp @ `[0-9]+`];\nprint [pattern.test @ \"Spoon 2026\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "regexp-search",
+    "group": "regexp module",
+    "title": "regexp.search",
+    "arguments": "text（string）, index=0",
+    "returns": "number",
+    "description": "Return the match position in Unicode code points, or -1.",
+    "source": "spoon;\nimport \"regexp\" * => [rx];\npattern = [rx regexp @ `[0-9]+`];\nprint [pattern.search @ \"Spoon 2026\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "regexp-exec",
+    "group": "regexp module",
+    "title": "regexp.exec",
+    "arguments": "text（string）, index=null",
+    "returns": "object or null",
+    "description": "Return an object with match, capture, index, and groups. A null index resumes from the previous position for the same text; different text restarts from the beginning.",
+    "source": "spoon;\nimport \"regexp\" * => [rx];\npattern = [rx regexp @ `[0-9]+`];\nprint [pattern.exec @ \"Spoon 2026\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "regexp-last_index",
+    "group": "regexp module",
+    "title": "regexp.last_index",
+    "arguments": "No arguments",
+    "returns": "number or null",
+    "description": "Return the next search position, or null after failure. A zero-width match advances one code point.",
+    "source": "spoon;\nimport \"regexp\" * => [rx];\npattern = [rx regexp @ `[0-9]+`];\npattern.test(\"Spoon 2026\");\nprint [pattern.last_index @];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "regexp-match_all",
+    "group": "regexp module",
+    "title": "regexp.match_all",
+    "arguments": "text（string）, count=null",
+    "returns": "array",
+    "description": "Collect at most count matched strings. Null means all; zero returns an empty array.",
+    "source": "spoon;\nimport \"regexp\" * => [rx];\npattern = [rx regexp @ `[0-9]+`];\nprint [pattern.match_all @ \"12 and 34\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "regexp-replace",
+    "group": "regexp module",
+    "title": "regexp.replace",
+    "arguments": "replacement (string or function), text (string), count=null",
+    "returns": "string",
+    "description": "Replace matches. The callback takes (match, capture, index, text, groups); capture/groups are Spoon array/object and the return must be string. replace itself does not change the search position.",
+    "source": "spoon;\nimport \"regexp\" * => [rx];\npattern = [rx regexp @ `[0-9]+`];\nprint [pattern.replace @ \"#\", \"Spoon 2026\"];\n",
+    "environment": "All runtimes"
+  },
+  {
+    "key": "regexp-split",
+    "group": "regexp module",
+    "title": "regexp.split",
+    "arguments": "text（string）, maxsplit=null",
+    "returns": "array",
+    "description": "Split at matches. Null means unlimited; zero returns the original string as one element.",
+    "source": "spoon;\nimport \"regexp\" * => [rx];\npattern = [rx regexp @ `[0-9]+`];\nprint [pattern.split @ \"a12b34c\"];\n",
+    "environment": "All runtimes"
+  }
+]

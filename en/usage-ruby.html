@@ -1,0 +1,107 @@
+<!doctype html>
+<!-- Generated from the public README by tools/build_website_guides.py. -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title> Ruby Usage Guide — Spoon </title>
+    <meta name="author" content="Gensou Heboreal">
+    <meta name="description" content="Spoon 0.0.0 Ruby guide: installation, execution, embedding, and regexp module layout.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../reference.css">
+    <link rel="icon" type="image/png" href="../assets/logos/spoon.png">
+</head>
+<body class="manual-page">
+    <a class="skip-link" href="#reference-body">Skip to content</a>
+    <header class="shell">
+        <a class="brand" href="index.html"><img src="../assets/logos/spoon-cream.svg" width="48" height="48" alt="">spoon</a>
+        <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="reference.html">Reference</a><a href="index.html#download">Download</a></nav>
+    <nav class="language-switch" aria-label="Language"><a href="../usage-ruby.html" lang="ja" hreflang="ja" data-language="ja">日本語</a><a href="usage-ruby.html" lang="en" hreflang="en" data-language="en" aria-current="page">English</a></nav></header>
+    <div class="manual-heading shell">
+        <span class="section-number">GUIDE / 0.0.0</span>
+        <h1> Ruby Usage Guide </h1>
+        <nav class="guide-switch" aria-label="Usage guides"><a href="usage-python.html">Python</a>
+<a href="usage-javascript.html">Browser JavaScript</a>
+<a href="usage-nodejs.html">Node.js</a>
+<a href="usage-ruby.html" aria-current="page">Ruby</a>
+<a href="usage-php.html">PHP</a></nav>
+        <a href="../release/ruby/README.en.md" download>Download the README (English)</a>
+        <p class="manual-scroll-hint"> Scroll horizontally to read wide code blocks and tables. </p>
+    </div>
+    <main class="manual-layout shell">
+        <aside class="manual-toc"><details open><summary> Contents </summary><nav aria-label="Guide contents"><ul>
+            <li><a href="#install">Installation</a></li>
+<li><a href="#導入と実行">Installation and execution</a></li>
+<li><a href="#モジュール">Modules</a></li>
+<li><a href="#ruby-用拡張">Ruby extensions</a></li>
+<li><a href="#ホスト固有の動作">Host-specific behavior</a></li>
+        </ul></nav></details></aside>
+        <article class="manual-content" id="reference-body" aria-label="Guide content" tabindex="-1">
+            <section class="guide-install" aria-labelledby="install">
+                <h2 id="install"> Installation </h2>
+                <ol>
+                    <li> Install the runtime version specified below. </li>
+                    <li><a href="../downloads/spoon-0.0.0.zip" download>Download the ZIP</a> and extract it. </li>
+                    <li> Run the following commands with the extracted <code>spoon/ruby/</code> as the working directory. </li>
+                </ol>
+                <p> Place the regexp module at <a href="../release/ruby/modules/regexp.rb" download><code>ruby/modules/regexp.rb</code></a> relative to <code>spoon/</code> in the ZIP. The ZIP already includes it. Load it with <code>import "regexp" * =&gt; [rx];</code>. </p>
+            </section>
+            <div class="guide-source">
+<h2 id="導入と実行"> Installation and execution </h2>
+<p> Japanese · <a href="../release/ruby/README.en.md">English</a></p>
+<p>The interpreter is provided as a single file, <code>spoon.rb</code>. Use Ruby 4.0+ (tested on Ruby 4.0.9 / Windows). No additional gems are required.</p>
+<p>In the tested Windows Ruby environment, long command-line strings containing many parentheses could delay Ruby before the script started. Save long Spoon programs as UTF-8 files and run those instead; the same programs ran normally from files.</p>
+<div class="code-sample"><div class="code-label"> Command </div><pre tabindex="0" aria-label="Code example"><code>ruby spoon.rb ../examples/standalone.spoon
+ruby spoon.rb -c 'spoon; print "Hello, Spoon!";'
+ruby spoon.rb --parse ../examples/standalone.spoon
+ruby spoon.rb -i
+</code></pre></div>
+<p>Embedding in Ruby:</p>
+<div class="code-sample"><div class="code-label">ruby</div><pre tabindex="0" aria-label="Code example"><code>require_relative 'spoon'
+
+vm = Spoon::Interpreter.new
+begin
+  vm.exec('spoon; print "Hello, Spoon!";', 'example.spoon')
+  vm.drain
+ensure
+  vm.host.shutdown
+end
+</code></pre></div>
+<p><code>Spoon.loads(source)</code> reads source without execution, and <code>Spoon.dumps(value, indent: 2)</code> writes JSON data. <code>Interpreter.exec</code> performs JSON evaluation; <code>command</code> / <code>exec_code</code> execute decoded code directly; <code>eval</code> evaluates a decoded value; <code>run(*code)</code> executes a statement sequence; and <code>dumps(value)</code> converts a Spoon value to restorable code.</p>
+<h2 id="モジュール"> Modules </h2>
+<div class="code-sample"><div class="code-label">Spoon</div><pre tabindex="0" aria-label="Code example"><code>spoon;
+import "regexp" * =&gt; [rx];
+pattern = [rx regexp @ `[0-9]+`];
+print [pattern.match @ "Spoon 2026"];
+</code></pre></div>
+<p><code>import "name"</code> searches beside the interpreter in this order: <code>modules/name.spoon</code>, <code>modules/name.rb</code>, <code>modules/name/index.rb</code>. Ruby candidates must explicitly register <code>spoon_setup</code>. If no candidate exists, use the same Spoon-source resolution as <code>require</code>. <code>require</code> loads only Spoon source, resolving relative to the calling source.</p>
+<p><code>native_import</code> uses Ruby <code>require</code> without prioritizing <code>modules/</code>. Named imports explicitly select top-level constants or public class methods exposed by the loaded library.</p>
+<div class="code-sample"><div class="code-label">Spoon</div><pre tabindex="0" aria-label="Code example"><code>spoon;
+native_import "json" [JSON];
+print [JSON.generate @ [1, 2, 3]];
+</code></pre></div>
+<p>Ruby <code>require</code> does not return a module object, so default/ <code>*</code> bindings on ordinary libraries raise ImportError. With no bindings, only load the library and return null. Registered Spoon modules support <code>*</code> bindings and use the <code>$default</code> export for default bindings. Constant names are not guessed from filenames.</p>
+<h2 id="ruby-用拡張"> Ruby extensions </h2>
+<p>Register an object implementing <code>spoon_setup(api)</code> using <code>Spoon.register_module(__FILE__, implementation)</code>. Inside it, register exports with <code>api.export_function(name, arguments, result: []) { |api, ...| ... }</code>, <code>export_type(name, base) { |api, members| ... }</code>, <code>export_syntax(name) { |api, raw_arguments| ... }</code>. Ordinary arguments are passed to the block in Spoon parameter-declaration order. <code>*</code> / <code>**</code> parameters receive Ruby’s variadic positional and keyword arguments.</p>
+<p><code>api.to_array</code> / <code>to_object</code> and related APIs normalize host values. <code>api.call(callback, *args)</code> calls an extension callback with positional arguments. The API also provides <code>api.run</code>, <code>eval</code>, <code>json_parse</code>, <code>json_stringify</code>, <code>json_serialize</code>, the read-only <code>environ</code>, and <code>api.SpoonError</code>. See <a href="../release/ruby/modules/regexp.rb">modules/regexp.rb</a>.</p>
+<h2 id="ホスト固有の動作"> Host-specific behavior </h2>
+<ul>
+<li><code>environ.version</code> is <code>"0.0.0"</code>; <code>system</code> is <code>"Ruby"</code>.</li>
+<li>A Ruby <code>String</code> with ASCII-8BIT encoding becomes a Spoon binary value; other strings are converted to UTF-8 Spoon strings. Strings sent to the host are copied.</li>
+<li>Ruby arrays/hashes normally remain native values. Extension return values and <code>to_spoon</code> normalize them into Spoon array/object. Object keys must be strings.</li>
+<li>Supports files, HTTP(S), code-point text streams, and byte streams. Asynchronous I/O returns null and completion clauses run on the VM side. Before finishing, call <code>drain</code> and, on interruption, <code>host.shutdown</code>.</li>
+<li><code>native_callback async</code> returns a Ruby Thread. Normal callbacks run synchronously.</li>
+<li>regexp uses Ruby Regexp pattern and capture rules. <code>i</code> ignores case; Ruby <code>m</code> allows <code>.</code> to match newlines. <code>^</code> / <code>$</code> follow Ruby line-boundary rules.</li>
+<li>HTML decoding supports the same nine named references and numeric references as the other implementations. printf numeric formatting follows Ruby.</li>
+</ul>
+<p>Spoon is distributed under the MIT License.</p>
+<p>Base32/Base64 require the appropriate <code>=</code> padding and zero unused trailing bits. Nonzero unused bits raise ValueError.</p>
+
+            </div>
+            <a class="back-to-top" href="#">Back to top ↑</a>
+        </article>
+    </main>
+    <footer class="shell"><a class="brand" href="index.html"><img src="../assets/logos/spoon.png" width="32" height="32" alt="">spoon</a><a href="index.html#download">Download the five implementations</a></footer>
+<script type="module" src="../language-switch.mjs"></script>
+</body>
+</html>

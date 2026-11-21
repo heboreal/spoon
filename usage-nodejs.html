@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- Generated from the public README by tools/build_website_guides.py. -->
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Node.js 版の使い方 — Spoon</title>
+    <meta name="author" content="Gensou Heboreal">
+    <meta name="description" content="Spoon 0.0.0、Node.js 版の使い方。導入、実行方法、組み込み、regexp モジュールの配置。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="reference.css">
+    <link rel="icon" type="image/png" href="assets/logos/spoon.png">
+</head>
+<body class="manual-page">
+    <a class="skip-link" href="#reference-body">本文へ移動</a>
+    <header class="shell">
+        <a class="brand" href="index.html"><img src="assets/logos/spoon-cream.svg" width="48" height="48" alt="">spoon</a>
+        <nav aria-label="メイン"><a href="index.html">ホーム</a><a href="reference.html">リファレンス</a><a href="index.html#download">ダウンロード</a></nav>
+    <nav class="language-switch" aria-label="Language"><a href="usage-nodejs.html" lang="ja" hreflang="ja" data-language="ja" aria-current="page">日本語</a><a href="en/usage-nodejs.html" lang="en" hreflang="en" data-language="en">English</a></nav></header>
+    <div class="manual-heading shell">
+        <span class="section-number">GUIDE / 0.0.0</span>
+        <h1>Node.js 版の使い方</h1>
+        <nav class="guide-switch" aria-label="各版の使い方"><a href="usage-python.html">Python</a>
+<a href="usage-javascript.html">ブラウザー JavaScript</a>
+<a href="usage-nodejs.html" aria-current="page">Node.js</a>
+<a href="usage-ruby.html">Ruby</a>
+<a href="usage-php.html">PHP</a></nav>
+        <a href="./release/nodejs/README.md" download>原文の README を保存</a>
+        <p class="manual-scroll-hint">幅の広いコードと表は横にスクロールできます。</p>
+    </div>
+    <main class="manual-layout shell">
+        <aside class="manual-toc"><details open><summary>目次</summary><nav aria-label="使い方の目次"><ul>
+            <li><a href="#install">導入</a></li>
+<li><a href="#導入と実行">導入と実行</a></li>
+<li><a href="#ホスト機能">ホスト機能</a></li>
+<li><a href="#モジュール">モジュール</a></li>
+        </ul></nav></details></aside>
+        <article class="manual-content" id="reference-body" aria-label="使い方の本文" tabindex="-1">
+            <section class="guide-install" aria-labelledby="install">
+                <h2 id="install">導入</h2>
+                <ol>
+                    <li>本文に記載したバージョンの実行環境を用意します。</li>
+                    <li><a href="downloads/spoon-0.0.0.zip" download>配布 ZIP をダウンロード</a>して展開します。</li>
+                    <li>以下のコマンドは、展開した <code>spoon/nodejs/</code> を作業ディレクトリにして実行します。</li>
+                </ol>
+                <p>regexp モジュールの配置は <a href="./release/nodejs/modules/regexp.mjs" download><code>nodejs/modules/regexp.mjs</code></a>（ZIP の <code>spoon/</code> からの位置）。ZIP には配置済みで、<code>import "regexp" * =&gt; [rx];</code> で読み込みます。</p>
+            </section>
+            <div class="guide-source">
+<h2 id="導入と実行">導入と実行</h2>
+<p>日本語 · <a href="./release/nodejs/README.en.md">English</a></p>
+<p>Node.js 22 以上の端末・ローカルファイル向け実装です。バージョンは 0.0.0。
+<code>spoon.mjs</code> が本体の１ファイルです。外部パッケージのインストールは不要です。</p>
+<div class="code-sample"><div class="code-label">コマンド</div><pre tabindex="0" aria-label="コード例"><code>node spoon.mjs examples/host.spoon
+node spoon.mjs examples/native_display.spoon
+node spoon.mjs ../examples/standalone.spoon
+node spoon.mjs -c &#x27;spoon; print &quot;Hello, Spoon!&quot;;&#x27;
+node spoon.mjs --parse ../examples/standalone.spoon
+node spoon.mjs -i
+</code></pre></div>
+<div class="code-sample"><div class="code-label">javascript</div><pre tabindex="0" aria-label="コード例"><code>import { Interpreter, loads, SpoonError, JSON5DecodeError } from &#x27;./spoon.mjs&#x27;;
+
+const vm = new Interpreter({ stdout: text =&gt; process.stdout.write(text) });
+await vm.exec(&#x27;spoon; print &quot;Hello, Spoon!&quot;;&#x27;, &#x27;example.spoon&#x27;);
+await vm.drain();
+</code></pre></div>
+<p>共通の言語機能は親ディレクトリの <a href="reference.html">リファレンス</a> を参照してください。</p>
+<h2 id="ホスト機能">ホスト機能</h2>
+<ul>
+<li><code>file_read</code> / <code>file_write</code> / <code>file_open</code> はローカルファイルを扱います。相対パスは実行中の Spoon ソースを基準にします。</li>
+<li>テキストストリームはコードポイント単位。変更は flush または close で保存します。binary の実ファイルはファイルディスクリプターへ直接入出力します。</li>
+<li><code>file_request</code> / <code>require</code> はローカルファイルと HTTP(S) を扱います。</li>
+<li><code>io.stdin</code> / <code>io.stdout</code> / <code>io.stderr</code> は端末またはパイプに接続します。</li>
+<li>input は端末から一行、confirm は y / yes を肯定、alert は標準出力へ表示します。</li>
+<li><code>environ.system</code> は JavaScript、platform は Node.js、platform_version は Node の版番号です。</li>
+<li>ブラウザーの DOM、LocalStorage、SessionStorage、OPFS は対象外です。</li>
+</ul>
+<h2 id="モジュール">モジュール</h2>
+<p><code>import &quot;regexp&quot;</code> は本体隣の <code>modules/regexp.mjs</code> を読み込みます。ディレクトリ形式の入口は <code>modules/regexp/index.mjs</code> です。先に同名の <code>modules/regexp.spoon</code> があれば、それを優先します。</p>
+<p><code>native_import</code> は Node のモジュール読み込みを使います。組み込みモジュール、ES Modules、CommonJS モジュールを扱えます。名前付き取得と <code>*</code> は読み込まれたモジュール名前空間、単独の登録名は default export に対応します。存在しない export は KeyError。</p>
+<div class="code-sample"><div class="code-label">Spoon</div><pre tabindex="0" aria-label="コード例"><code>spoon;
+native_import &quot;node:path&quot; [basename];
+print [basename @ &quot;/examples/host.spoon&quot;];
+</code></pre></div>
+<p>明示的な相対パスは呼び出し元の Spoon ソースを基準にし、パッケージ名は <code>spoon.mjs</code> の場所を基準とする Node の ESM 解決を使います。<code>native_import</code> は <code>modules/</code> を優先しません。</p>
+<p>MIT License。作者・著作権者は Gensou Heboreal です。親ディレクトリの LICENSE を参照してください。</p>
+
+            </div>
+            <a class="back-to-top" href="#">ページの先頭へ ↑</a>
+        </article>
+    </main>
+    <footer class="shell"><a class="brand" href="index.html"><img src="assets/logos/spoon.png" width="32" height="32" alt="">spoon</a><a href="index.html#download">公開５版のダウンロード</a></footer>
+<script type="module" src="language-switch.mjs"></script>
+</body>
+</html>

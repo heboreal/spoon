@@ -1,0 +1,15 @@
+spoon;
+
+text = "aba";
+print [text.index("a")];
+print [text.index("a", null)];
+print [text.index("", null)];
+print [text.count("")];
+
+try {
+    text.count(1);
+} catch {
+    print [<!>];
+};
+print [text.count("a")];
+: null;

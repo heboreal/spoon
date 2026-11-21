@@ -1,0 +1,7 @@
+spoon;
+native_import "node:path" * => [path_module];
+print [path_module];
+
+value = [native_eval "Object.create(null)"];
+print [string @ [value]];
+null;

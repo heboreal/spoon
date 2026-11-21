@@ -1,0 +1,35 @@
+spoon;
+
+items = [array @ [1, 2], [number]];
+try {
+    items.extend([3, "bad"]);
+} catch {
+    print [<!>];
+};
+print [items];
+items.push(3);
+print [items];
+
+record = [object @ {}, [number]];
+record.set_default("count", 1);
+print [record];
+
+empty_items = [array @ [], [number]];
+try {
+    empty_items 9 = "bad";
+} catch {
+    print [<!>];
+};
+empty_items.set_type(frozen);
+try {
+    empty_items.pop();
+} catch {
+    print [<!>];
+};
+record.set_type(frozen);
+try {
+    record.remove("missing", 99);
+} catch {
+    print [<!>];
+};
+: null;

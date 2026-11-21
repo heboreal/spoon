@@ -1,0 +1,15 @@
+spoon;
+value = "\ud83d\ude00";
+print [value.length @];
+print [value.to_number @ unicode];
+try {
+    json_parse `"\ud800"`;
+} catch {
+    print "Rejected unpaired surrogate";
+};
+try {
+    sprintf "%c", 55296;
+} catch {
+    print "Rejected surrogate character conversion";
+};
+: null;

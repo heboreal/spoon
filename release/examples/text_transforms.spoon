@@ -1,0 +1,21 @@
+spoon;
+text = "ab";
+print [text.center(5, ".")];
+
+accent = "e\u0301";
+print [accent.normalize()];
+print [accent.normalize("NFD")];
+
+empty = "";
+try {
+    empty.normalize("nfc");
+} catch {
+    print [<!>];
+};
+try {
+    empty.normalize(null);
+} catch {
+    print [<!>];
+};
+
+: null;

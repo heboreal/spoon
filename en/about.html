@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="author" content="Gensou Heboreal">
+    <meta name="description" content="How Gensou Heboreal created Spoon with Codex.">
+    <title>About this project — Spoon</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../reference.css">
+    <link rel="icon" type="image/png" href="../assets/logos/spoon.png">
+</head>
+<body class="manual-page about-page">
+    <a class="skip-link" href="#about-body">Skip to content</a>
+    <header class="shell">
+        <a class="brand" href="index.html"><img src="../assets/logos/spoon-cream.svg" width="48" height="48" alt="">spoon</a>
+        <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="reference.html">Reference</a><a href="index.html#download">Download</a></nav>
+        <nav class="language-switch" aria-label="Language"><a href="../about.html" lang="ja" hreflang="ja" data-language="ja">日本語</a><a href="about.html" lang="en" hreflang="en" data-language="en" aria-current="page">English</a></nav>
+    </header>
+    <div class="manual-heading shell">
+        <span class="section-number">MADE WITH CODEX</span>
+        <h1>About this project</h1>
+        <p class="author-byline">By Gensou Heboreal</p>
+    </div>
+    <main class="manual-layout shell">
+        <aside class="manual-toc"><h2 class="toc-title">Contents</h2><nav aria-label="Contents"><ul><li><a href="#spoon">Spoon</a></li>
+<li><a href="#spoon-2-0">Spoon 2.0</a></li>
+<li><a href="#生成-ai-なら文句を言わない">At least generative AI won’t complain</a></li></ul></nav></aside>
+        <article class="manual-content" id="about-body" tabindex="-1">
+<h2 id="spoon">Spoon</h2>
+<p>I finally did that thing every programmer has probably thought about at least once: “I’d like to make my own programming language.”
+It runs the same code on Python, JavaScript, Node.js, Ruby, and PHP.
+I called it Spoon. Whatever the cuisine (host language), you can use the same tablespoons and teaspoons (code) to write your recipe (program).</p>
+<p>…That’s the explanation I came up with afterwards, anyway. Really, I just liked the sound of “Spoon.”
+I had the language concept first, picked a name more or less at random, and then came up with a reason that sounded meaningful.</p>
+<p>One day, I needed to run the same code in JavaScript in the browser and Python on the server.
+I wanted to validate form input on both sides.
+Writing the same logic in two languages sounded like a chore. Couldn’t I share it somehow?
+I wanted a way to write the same conditions across different languages.</p>
+<p>Since this involved a browser and a server, I started with some simple logic in JSON.
+And once you start down that road, you want to add if, for, and functions to JSON, right?
+And that’s how Spoon was born.</p>
+<p>…Okay, I made that up.
+What actually happened was that the validation requirement went away, so I did nothing.
+But the language concept stuck in my head.</p>
+<blockquote>
+<p>A programming language expressed in JSON that runs across host languages.</p>
+</blockquote>
+<p>Now I had an excuse for that waste of time I’d always wanted to try: making my own programming language.
+Well, then. I’d have to make it…
+You climb a mountain because it’s there.
+Apparently, I needed a mountain (a concept) to justify wasting my time.</p>
+<h2 id="spoon-2-0">Spoon 2.0</h2>
+<p>Actually, the Spoon you see here is my second attempt.
+The first time around, I wrote the Python code myself.
+Once it was working reasonably well, I started thinking about a JavaScript port.</p>
+<p>…Ugh. What a pain.</p>
+<p>The whole point was a programming language that runs on multiple host languages.
+It had to work in JavaScript as well as Python.
+Otherwise, why bother using JSON as the foundation?
+But writing the same logic in another language meant doing the work twice.</p>
+<p>I don’t want to write the JavaScript version…</p>
+<p>I’d realized that climbing the same mountain twice wasn’t much fun.
+What a dilemma.
+Just as I was about to put the concept into practice, its very premise came back to bite me.</p>
+<p>I don’t want to write the same program twice!</p>
+<h2 id="生成-ai-なら文句を言わない">At least generative AI won’t complain</h2>
+<p>I asked Codex to make Spoon.</p>
+<p>…Wow.</p>
+<p>I can just tell it what I want in Japanese, and it writes the code.
+“Do this.” “Make it like that.” And it does.
+Then it barges straight in and points out all the things I haven’t thought through.</p>
+<p>…It complains. A lot.</p>
+<p>An AI that can program knows a lot about programming languages.
+Here’s how its feedback came across to me, very loosely paraphrased:</p>
+<blockquote>
+<p>An if condition should obviously be a boolean. Languages that let it be anything else are crap.</p>
+<p>If an associative array doesn’t have a key, does it return null or not? Make up your mind about how your language handles null.</p>
+<p>You won’t be able to catch exceptions from asynchronous operations like this. Do it properly!</p>
+</blockquote>
+<p>Apparently, AI has its own opinions about programming languages.</p>
+<p>For about two months, Codex and I went back and forth over specifications and critiques, gradually shaping Spoon.
+Day after day, I fired specifications at Codex without writing a single line of code myself.
+Day after day, I looked at its code and asked, “Why go to all that trouble just to do this?”
+I’d spend an hour writing instructions, and the AI would fire back an answer in an instant. Human endurance has its limits.
+Give me a breather, will you?</p>
+<p>And that’s how Spoon 2.0 came together.
+Then I had it ported from Python to the other languages, just as planned.</p>
+<p>JavaScript, Node.js, Ruby, and PHP.</p>
+<p>It did the work without complaint.
+With AI, I finally got the concept to work.
+Spoon: a programming language that runs the same code across multiple host languages.
+Please give it a try.</p>
+<p>(If AI can translate code into multiple languages, maybe I never needed Spoon in the first place…)</p>
+
+            <p class="small-note version-note">In this essay, “Spoon 2.0” means the second implementation. The distribution version is 0.0.0.</p>
+            <a class="back-to-top" href="index.html#author">Back to the homepage</a>
+        </article>
+    </main>
+    <footer class="shell"><a class="brand" href="index.html"><img src="../assets/logos/spoon.png" width="32" height="32" alt="">spoon</a><span>© 2026 Gensou Heboreal</span></footer>
+    <script type="module" src="../language-switch.mjs"></script>
+</body>
+</html>

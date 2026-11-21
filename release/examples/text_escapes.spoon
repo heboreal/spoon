@@ -1,0 +1,18 @@
+spoon;
+original = "匙 & Spoon 😀";
+for (: ["", "unicode_escape", "html_escape", "percent_encode"]) => [encoding] {
+    encoded = [original.encode([encoding])];
+    decoded = [encoded.decode([encoding])];
+    print [encoding], [encoded], (: [decoded] == [original]);
+};
+
+control = "\u007f";
+print [control.encode()];
+broken = "\\x41";
+try {
+    broken.decode();
+} catch {
+    print [<!>];
+};
+
+: null;

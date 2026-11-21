@@ -1,0 +1,83 @@
+<!doctype html>
+<!-- Generated from the public README by tools/build_website_guides.py. -->
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python 版の使い方 — Spoon</title>
+    <meta name="author" content="Gensou Heboreal">
+    <meta name="description" content="Spoon 0.0.0、Python 版の使い方。導入、実行方法、組み込み、regexp モジュールの配置。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="reference.css">
+    <link rel="icon" type="image/png" href="assets/logos/spoon.png">
+</head>
+<body class="manual-page">
+    <a class="skip-link" href="#reference-body">本文へ移動</a>
+    <header class="shell">
+        <a class="brand" href="index.html"><img src="assets/logos/spoon-cream.svg" width="48" height="48" alt="">spoon</a>
+        <nav aria-label="メイン"><a href="index.html">ホーム</a><a href="reference.html">リファレンス</a><a href="index.html#download">ダウンロード</a></nav>
+    <nav class="language-switch" aria-label="Language"><a href="usage-python.html" lang="ja" hreflang="ja" data-language="ja" aria-current="page">日本語</a><a href="en/usage-python.html" lang="en" hreflang="en" data-language="en">English</a></nav></header>
+    <div class="manual-heading shell">
+        <span class="section-number">GUIDE / 0.0.0</span>
+        <h1>Python 版の使い方</h1>
+        <nav class="guide-switch" aria-label="各版の使い方"><a href="usage-python.html" aria-current="page">Python</a>
+<a href="usage-javascript.html">ブラウザー JavaScript</a>
+<a href="usage-nodejs.html">Node.js</a>
+<a href="usage-ruby.html">Ruby</a>
+<a href="usage-php.html">PHP</a></nav>
+        <a href="./release/README.md" download>原文の README を保存</a>
+        <p class="manual-scroll-hint">幅の広いコードと表は横にスクロールできます。</p>
+    </div>
+    <main class="manual-layout shell">
+        <aside class="manual-toc"><details open><summary>目次</summary><nav aria-label="使い方の目次"><ul>
+            <li><a href="#install">導入</a></li>
+<li><a href="#python">Python</a></li>
+<li><a href="#モジュール">モジュール</a></li>
+        </ul></nav></details></aside>
+        <article class="manual-content" id="reference-body" aria-label="使い方の本文" tabindex="-1">
+            <section class="guide-install" aria-labelledby="install">
+                <h2 id="install">導入</h2>
+                <ol>
+                    <li>本文に記載したバージョンの実行環境を用意します。</li>
+                    <li><a href="downloads/spoon-0.0.0.zip" download>配布 ZIP をダウンロード</a>して展開します。</li>
+                    <li>以下のコマンドは、展開した <code>spoon/</code> を作業ディレクトリにして実行します。</li>
+                </ol>
+                <p>regexp モジュールの配置は <a href="./release/python/modules/regexp.py" download><code>python/modules/regexp.py</code></a>（ZIP の <code>spoon/</code> からの位置）。ZIP には配置済みで、<code>import "regexp" * =&gt; [rx];</code> で読み込みます。</p>
+            </section>
+            <div class="guide-source">
+<h2 id="python">Python</h2>
+<p>Python 3.12 以上。外部パッケージのインストールは不要です。</p>
+<p><code>spoon.py</code> にクラスと関数を直接定義しており、通常の Python ソースとして読む・編集する・デバッグすることができます。</p>
+<div class="code-sample"><div class="code-label">コマンド</div><pre tabindex="0" aria-label="コード例"><code>python python/spoon.py examples/standalone.spoon
+python python/spoon.py -c &#x27;spoon; print &quot;Hello, Spoon!&quot;;&#x27;
+python python/spoon.py --parse examples/standalone.spoon
+python python/spoon.py -i
+</code></pre></div>
+<p>Python に組み込むときは、<code>spoon.py</code> を Python の検索パスに置きます。</p>
+<div class="code-sample"><div class="code-label">python</div><pre tabindex="0" aria-label="コード例"><code>from spoon import Interpreter, loads
+
+vm = Interpreter()
+try:
+    vm.exec(&#x27;spoon; print &quot;Hello, Spoon!&quot;;&#x27;, &#x27;example.spoon&#x27;)
+    vm.host.drain()
+finally:
+    vm.host.shutdown()
+</code></pre></div>
+<h2 id="モジュール">モジュール</h2>
+<p>両版で同じコードを使います。</p>
+<div class="code-sample"><div class="code-label">Spoon</div><pre tabindex="0" aria-label="コード例"><code>spoon;
+import &quot;regexp&quot; * =&gt; [rx];
+pattern = [rx regexp @ `[0-9]+`];
+print [pattern.match @ &quot;Spoon 2026&quot;];
+</code></pre></div>
+<p><code>2026</code> を出力します。正規表現の構文はホスト言語に従います。両版で共通のパターンを使うと移植しやすくなります。</p>
+<p><code>modules/regexp.*</code> は、公開された <code>spoon_setup</code> 登録 API だけを使う拡張モジュールの実装例でもあります。</p>
+
+            </div>
+            <a class="back-to-top" href="#">ページの先頭へ ↑</a>
+        </article>
+    </main>
+    <footer class="shell"><a class="brand" href="index.html"><img src="assets/logos/spoon.png" width="32" height="32" alt="">spoon</a><a href="index.html#download">公開５版のダウンロード</a></footer>
+<script type="module" src="language-switch.mjs"></script>
+</body>
+</html>

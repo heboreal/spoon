@@ -1,0 +1,107 @@
+<!doctype html>
+<!-- Generated from the public README by tools/build_website_guides.py. -->
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Ruby 版の使い方 — Spoon</title>
+    <meta name="author" content="Gensou Heboreal">
+    <meta name="description" content="Spoon 0.0.0、Ruby 版の使い方。導入、実行方法、組み込み、regexp モジュールの配置。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="reference.css">
+    <link rel="icon" type="image/png" href="assets/logos/spoon.png">
+</head>
+<body class="manual-page">
+    <a class="skip-link" href="#reference-body">本文へ移動</a>
+    <header class="shell">
+        <a class="brand" href="index.html"><img src="assets/logos/spoon-cream.svg" width="48" height="48" alt="">spoon</a>
+        <nav aria-label="メイン"><a href="index.html">ホーム</a><a href="reference.html">リファレンス</a><a href="index.html#download">ダウンロード</a></nav>
+    <nav class="language-switch" aria-label="Language"><a href="usage-ruby.html" lang="ja" hreflang="ja" data-language="ja" aria-current="page">日本語</a><a href="en/usage-ruby.html" lang="en" hreflang="en" data-language="en">English</a></nav></header>
+    <div class="manual-heading shell">
+        <span class="section-number">GUIDE / 0.0.0</span>
+        <h1>Ruby 版の使い方</h1>
+        <nav class="guide-switch" aria-label="各版の使い方"><a href="usage-python.html">Python</a>
+<a href="usage-javascript.html">ブラウザー JavaScript</a>
+<a href="usage-nodejs.html">Node.js</a>
+<a href="usage-ruby.html" aria-current="page">Ruby</a>
+<a href="usage-php.html">PHP</a></nav>
+        <a href="./release/ruby/README.md" download>原文の README を保存</a>
+        <p class="manual-scroll-hint">幅の広いコードと表は横にスクロールできます。</p>
+    </div>
+    <main class="manual-layout shell">
+        <aside class="manual-toc"><details open><summary>目次</summary><nav aria-label="使い方の目次"><ul>
+            <li><a href="#install">導入</a></li>
+<li><a href="#導入と実行">導入と実行</a></li>
+<li><a href="#モジュール">モジュール</a></li>
+<li><a href="#ruby-用拡張">Ruby 用拡張</a></li>
+<li><a href="#ホスト固有の動作">ホスト固有の動作</a></li>
+        </ul></nav></details></aside>
+        <article class="manual-content" id="reference-body" aria-label="使い方の本文" tabindex="-1">
+            <section class="guide-install" aria-labelledby="install">
+                <h2 id="install">導入</h2>
+                <ol>
+                    <li>本文に記載したバージョンの実行環境を用意します。</li>
+                    <li><a href="downloads/spoon-0.0.0.zip" download>配布 ZIP をダウンロード</a>して展開します。</li>
+                    <li>以下のコマンドは、展開した <code>spoon/ruby/</code> を作業ディレクトリにして実行します。</li>
+                </ol>
+                <p>regexp モジュールの配置は <a href="./release/ruby/modules/regexp.rb" download><code>ruby/modules/regexp.rb</code></a>（ZIP の <code>spoon/</code> からの位置）。ZIP には配置済みで、<code>import "regexp" * =&gt; [rx];</code> で読み込みます。</p>
+            </section>
+            <div class="guide-source">
+<h2 id="導入と実行">導入と実行</h2>
+<p>日本語 · <a href="./release/ruby/README.en.md">English</a></p>
+<p>本体は <code>spoon.rb</code> の１ファイルです。Ruby 4.0 以降を使用します（Ruby 4.0.9 / Windows で検証）。外部 gem の追加は不要です。</p>
+<p>検証した Windows の Ruby では、括弧を多数含む長い文字列をコマンド引数に渡すと、Ruby スクリプトの開始前に遅延する場合がありました。長い Spoon コードは UTF-8 ファイルに保存して実行してください。同じ入力はファイル経由で正常に実行できています。</p>
+<div class="code-sample"><div class="code-label">コマンド</div><pre tabindex="0" aria-label="コード例"><code>ruby spoon.rb ../examples/standalone.spoon
+ruby spoon.rb -c &#x27;spoon; print &quot;Hello, Spoon!&quot;;&#x27;
+ruby spoon.rb --parse ../examples/standalone.spoon
+ruby spoon.rb -i
+</code></pre></div>
+<p>Ruby に組み込む場合：</p>
+<div class="code-sample"><div class="code-label">ruby</div><pre tabindex="0" aria-label="コード例"><code>require_relative &#x27;spoon&#x27;
+
+vm = Spoon::Interpreter.new
+begin
+  vm.exec(&#x27;spoon; print &quot;Hello, Spoon!&quot;;&#x27;, &#x27;example.spoon&#x27;)
+  vm.drain
+ensure
+  vm.host.shutdown
+end
+</code></pre></div>
+<p><code>Spoon.loads(source)</code> は実行せず読み取り、<code>Spoon.dumps(value, indent: 2)</code> は JSON データを書き出します。<code>Interpreter.exec</code> は JSON 評価、<code>command</code> / <code>exec_code</code> は読み取ったコードを直接実行、<code>eval</code> はデコード済みの値を評価します。<code>run(*code)</code> は文の列を実行し、<code>dumps(value)</code> は Spoon 値を保存可能なコードへ変換します。</p>
+<h2 id="モジュール">モジュール</h2>
+<div class="code-sample"><div class="code-label">Spoon</div><pre tabindex="0" aria-label="コード例"><code>spoon;
+import &quot;regexp&quot; * =&gt; [rx];
+pattern = [rx regexp @ `[0-9]+`];
+print [pattern.match @ &quot;Spoon 2026&quot;];
+</code></pre></div>
+<p><code>import &quot;name&quot;</code> は本体の隣の <code>modules/name.spoon</code>、<code>modules/name.rb</code>、<code>modules/name/index.rb</code> の順で探します。Ruby の候補には明示的に登録された <code>spoon_setup</code> が必要です。候補がなければ <code>require</code> と同じ Spoon ソースの解決を行います。<code>require</code> は Spoon ソース専用で、呼び出し元ソースから相対解決します。</p>
+<p><code>native_import</code> は Ruby の <code>require</code> を使用し、<code>modules/</code> を優先しません。名前付き指定ではロードされたライブラリーが公開するトップレベルの定数・公開クラスメソッドを明示します。</p>
+<div class="code-sample"><div class="code-label">Spoon</div><pre tabindex="0" aria-label="コード例"><code>spoon;
+native_import &quot;json&quot; [JSON];
+print [JSON.generate @ [1, 2, 3]];
+</code></pre></div>
+<p>Ruby の <code>require</code> はモジュールオブジェクトを返さないため、通常のライブラリーに対する default / <code>*</code> 束縛は ImportError です。束縛なしではロードだけを行って null を返します。Spoon 用として登録されたモジュールは <code>*</code> 束縛に対応し、default 束縛には <code>$default</code> エクスポートを使用します。ファイル名から定数名を推測しません。</p>
+<h2 id="ruby-用拡張">Ruby 用拡張</h2>
+<p><code>spoon_setup(api)</code> を持つオブジェクトを <code>Spoon.register_module(__FILE__, implementation)</code> で登録します。<code>api.export_function(name, arguments, result: []) { |api, ...| ... }</code>、<code>export_type(name, base) { |api, members| ... }</code>、<code>export_syntax(name) { |api, raw_arguments| ... }</code> を使用します。通常引数は Spoon の宣言順の位置引数、<code>*</code> / <code>**</code> は Ruby の可変位置・キーワード引数としてブロックへ渡します。</p>
+<p><code>api.to_array</code> / <code>to_object</code> などでホスト値を正規化できます。<code>api.call(callback, *args)</code> は拡張へ渡された callback を位置引数で呼びます。<code>api.run</code>、<code>eval</code>、<code>json_parse</code>、<code>json_stringify</code>、<code>json_serialize</code>、読み取り専用の <code>environ</code>、<code>api.SpoonError</code> も提供します。具体例は <a href="./release/ruby/modules/regexp.rb">modules/regexp.rb</a> です。</p>
+<h2 id="ホスト固有の動作">ホスト固有の動作</h2>
+<ul>
+<li><code>environ.version</code> は <code>&quot;0.0.0&quot;</code>、<code>system</code> は <code>&quot;Ruby&quot;</code> です。</li>
+<li>Ruby の <code>String</code> は、ASCII-8BIT なら binary、それ以外は UTF-8 に変換した string として受け取ります。ホストへ渡す文字列はコピーします。</li>
+<li>Ruby の array / hash は通常 native 値です。拡張関数の戻り値や <code>to_spoon</code> では Spoon の array / object に正規化します。object のキーは string に限ります。</li>
+<li>ファイルと HTTP(S)、コードポイント単位のテキストストリーム、バイト単位のバイナリストリームに対応します。非同期 I/O は null を返し、完了節は VM 側で実行します。利用終了前に <code>drain</code>、中断時は <code>host.shutdown</code> を呼びます。</li>
+<li><code>native_callback async</code> の Ruby 側の返値は Thread です。通常のコールバックは同期実行します。</li>
+<li>regexp は Ruby Regexp の構文・キャプチャ規則を使用します。<code>i</code> は大文字小文字の無視、Ruby の <code>m</code> は <code>.</code> が改行にも一致する指定です。<code>^</code> / <code>$</code> は Ruby の行境界の規則に従います。</li>
+<li>HTML 文字参照は他版と同じ９種類の名前付き参照と数値参照を復元します。printf の数値の書式結果は Ruby の書式処理に依存します。</li>
+</ul>
+<p>Spoon 本体は MIT License です。</p>
+<p>Base32 / Base64 は、必要な <code>=</code> と末尾の未使用ビット０を必須とします。未使用ビットが非ゼロの入力は ValueError です。</p>
+
+            </div>
+            <a class="back-to-top" href="#">ページの先頭へ ↑</a>
+        </article>
+    </main>
+    <footer class="shell"><a class="brand" href="index.html"><img src="assets/logos/spoon.png" width="32" height="32" alt="">spoon</a><a href="index.html#download">公開５版のダウンロード</a></footer>
+<script type="module" src="language-switch.mjs"></script>
+</body>
+</html>

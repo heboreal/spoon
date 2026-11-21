@@ -1,0 +1,12 @@
+spoon;
+// 名前付き参照は９種類。未対応名はそのまま残す。
+texts = ["", "&lt;", "&gt;", "&amp;", "&quot;", "&apos;", "&nbsp;", "&copy;", "&reg;", "&yen;", "&notin;", "&amp", "&#60;", "&#x1F600;", "&#xD800;", "&#0;"];
+for (texts) => [text] {
+    try {
+        result = [text.decode @ html_escape];
+        print [text], [result];
+    } catch {
+        print [text], [<!>];
+    };
+};
+: null;

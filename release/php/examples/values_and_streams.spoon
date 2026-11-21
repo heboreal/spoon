@@ -1,0 +1,23 @@
+spoon;
+
+type label string {;};
+
+name = [label @ "Spoon"];
+print [name];
+values = [3, 1, 2];
+print [values.sort @];
+print [: "匙" .encode @ unicode_escape];
+print [: [binary @ `\xff日`] .to_string @ base16];
+handle = [file_open null, {mode: "w+", newline: "\r\n"}];
+try {
+    handle.write("匙\n");
+    handle.seek(0);
+    line = [handle.read_line @];
+    print [line.trim @];
+} finally {
+    file_close [handle];
+};
+import "regexp" * => [rx];
+pattern = [rx regexp @ `[0-9]+`];
+print [pattern.match @ "Spoon 2026"];
+: null;

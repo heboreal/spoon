@@ -1,0 +1,114 @@
+<!doctype html>
+<!-- Generated from the public README by tools/build_website_guides.py. -->
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>PHP 版の使い方 — Spoon</title>
+    <meta name="author" content="Gensou Heboreal">
+    <meta name="description" content="Spoon 0.0.0、PHP 版の使い方。導入、実行方法、組み込み、regexp モジュールの配置。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="reference.css">
+    <link rel="icon" type="image/png" href="assets/logos/spoon.png">
+</head>
+<body class="manual-page">
+    <a class="skip-link" href="#reference-body">本文へ移動</a>
+    <header class="shell">
+        <a class="brand" href="index.html"><img src="assets/logos/spoon-cream.svg" width="48" height="48" alt="">spoon</a>
+        <nav aria-label="メイン"><a href="index.html">ホーム</a><a href="reference.html">リファレンス</a><a href="index.html#download">ダウンロード</a></nav>
+    <nav class="language-switch" aria-label="Language"><a href="usage-php.html" lang="ja" hreflang="ja" data-language="ja" aria-current="page">日本語</a><a href="en/usage-php.html" lang="en" hreflang="en" data-language="en">English</a></nav></header>
+    <div class="manual-heading shell">
+        <span class="section-number">GUIDE / 0.0.0</span>
+        <h1>PHP 版の使い方</h1>
+        <nav class="guide-switch" aria-label="各版の使い方"><a href="usage-python.html">Python</a>
+<a href="usage-javascript.html">ブラウザー JavaScript</a>
+<a href="usage-nodejs.html">Node.js</a>
+<a href="usage-ruby.html">Ruby</a>
+<a href="usage-php.html" aria-current="page">PHP</a></nav>
+        <a href="./release/php/README.md" download>原文の README を保存</a>
+        <p class="manual-scroll-hint">幅の広いコードと表は横にスクロールできます。</p>
+    </div>
+    <main class="manual-layout shell">
+        <aside class="manual-toc"><details open><summary>目次</summary><nav aria-label="使い方の目次"><ul>
+            <li><a href="#install">導入</a></li>
+<li><a href="#導入と実行">導入と実行</a></li>
+<li><a href="#実行環境">実行環境</a></li>
+<li><a href="#php-から使う">PHP から使う</a></li>
+<li><a href="#同期-i-o-とコールバック">同期 I/O とコールバック</a></li>
+<li><a href="#モジュール">モジュール</a></li>
+<li><a href="#ネイティブ値の境界">ネイティブ値の境界</a></li>
+<li><a href="#正規表現と文字コード">正規表現と文字コード</a></li>
+        </ul></nav></details></aside>
+        <article class="manual-content" id="reference-body" aria-label="使い方の本文" tabindex="-1">
+            <section class="guide-install" aria-labelledby="install">
+                <h2 id="install">導入</h2>
+                <ol>
+                    <li>本文に記載したバージョンの実行環境を用意します。</li>
+                    <li><a href="downloads/spoon-0.0.0.zip" download>配布 ZIP をダウンロード</a>して展開します。</li>
+                    <li>以下のコマンドは、展開した <code>spoon/php/</code> を作業ディレクトリにして実行します。</li>
+                </ol>
+                <p>regexp モジュールの配置は <a href="./release/php/modules/regexp.php" download><code>php/modules/regexp.php</code></a>（ZIP の <code>spoon/</code> からの位置）。ZIP には配置済みで、<code>import "regexp" * =&gt; [rx];</code> で読み込みます。</p>
+            </section>
+            <div class="guide-source">
+<h2 id="導入と実行">導入と実行</h2>
+<p>日本語 · <a href="./release/php/README.en.md">English</a></p>
+<p>本体は <code>spoon.php</code> の１ファイル、正規表現の参照実装は <code>modules/regexp.php</code> です。バージョンは <strong>0.0.0</strong>、ライセンスは <a href="./release/LICENSE">MIT</a> です。</p>
+<h2 id="実行環境">実行環境</h2>
+<p>PHP 8.4 以上。mbstring / intl / iconv を使用します。HTTPS は PHP の OpenSSL / CA 設定に従います。Composer や外部パッケージは不要です。</p>
+<div class="code-sample"><div class="code-label">コマンド</div><pre tabindex="0" aria-label="コード例"><code>php spoon.php ../examples/standalone.spoon
+php spoon.php -c &#x27;spoon; print &quot;Hello, Spoon!&quot;;&#x27;
+php spoon.php --parse ../examples/standalone.spoon
+php spoon.php -i
+php spoon.php --version
+</code></pre></div>
+<p><code>--parse</code> は実行せず読み取り結果を表示します。<code>--indent N</code> で字下げ幅を指定できます。ファイルも <code>-c</code> も指定しなければ標準入力を読みます。端末の場合は対話モードになります。</p>
+<h2 id="php-から使う">PHP から使う</h2>
+<div class="code-sample"><div class="code-label">php</div><pre tabindex="0" aria-label="コード例"><code>require &#x27;spoon.php&#x27;;
+$vm = new \Spoon\Interpreter();
+$result = $vm-&gt;exec(&#x27;spoon; : 2 + 3;&#x27;);
+echo $result; // 5
+</code></pre></div>
+<p><code>exec</code> は文書、<code>exec_code</code> は単一の通常評価、<code>command</code> は直前値を保持するコマンド入力です。<code>eval</code> / <code>run</code> は値・コードを評価し、<code>dumps</code> は復元用 Spoon JSON 文書を返します。<code>stdin</code> / <code>stdout</code> / <code>stderr</code> には PHP のストリームリソースを渡せます。</p>
+<p>Spoon の array / object は <code>Spoon\ArrayValue</code> / <code>Spoon\ObjectValue</code> です。PHP の配列コピーと数値文字列キーの整数化から、参照関係とキーを守ります。<code>[]</code>・foreach・count を利用できます。</p>
+<p>number は PHP の int / float を使います。整数として扱う処理は PHP_INT_MIN～PHP_INT_MAX の範囲です。</p>
+<h2 id="同期-i-o-とコールバック">同期 I/O とコールバック</h2>
+<p>I/O に success / failure を指定した場合も、処理とハンドラーをその場で完了し、返値は null になります。catch / finally の役割は共通仕様どおりです。完了ハンドラーから呼び出し元の関数へ return したり、外側ループへ break / continue したりはできません。</p>
+<p><code>native_callback</code> は sync のみ対応します。async は対象式の評価前に UnsupportedOperation、ホスト関数の async_function 引数は通常の引数評価後に同じエラーとなり、ホスト関数本体は呼び出しません。<code>drain</code> / <code>host.shutdown</code> は待機処理を行いません。</p>
+<h2 id="モジュール">モジュール</h2>
+<div class="code-sample"><div class="code-label">Spoon</div><pre tabindex="0" aria-label="コード例"><code>spoon;
+import &quot;regexp&quot; * =&gt; [rx];
+pattern = [rx regexp @ `[0-9]+`];
+print [pattern.match @ &quot;Spoon 2026&quot;];
+</code></pre></div>
+<p><code>import &quot;name&quot;</code> は本体のあるディレクトリの <code>modules/name.spoon</code>、<code>modules/name.php</code>、<code>modules/name/index.php</code> の順で探します。存在する候補で失敗したときに次の候補へ切り替えません。候補がなければ元の指定を require と同じ Spoon ソース読み込みへ渡します。</p>
+<p>Spoon 用 PHP モジュールは、spoon_setup メソッドを持つオブジェクトをファイルから return します。</p>
+<div class="code-sample"><div class="code-label">php</div><pre tabindex="0" aria-label="コード例"><code>&lt;?php
+return new class {
+    public function spoon_setup(\Spoon\NativeInterface $api): void {
+        $api-&gt;export_function(&#x27;answer&#x27;, [], function: static fn($api) =&gt; 42);
+    }
+};
+</code></pre></div>
+<p><code>native_import</code> は PHP ファイルを直接読み、公式 modules/ を優先しません。明示的な相対パスは Spoon ソースを基準とし、短いファイル名は PHP の include_path に従います。拡張子は補完しません。通常の PHP ファイルからは、PHP の完全修飾名で関数・クラス・定数を取得できます。同名の種類が重複したら ImportError。native_eval と <code>Closure::fromCallable(...)</code>・<code>ClassName::class</code>・<code>constant(...)</code> で対象を明示できます。</p>
+<p>Spoon 用モジュール以外の default / <code>* =&gt; [name]</code> は、統一されたモジュール名前空間がないため UnsupportedOperation です。Spoon 用モジュールは共通仕様の <code>$default</code> / 名前付き / 名前空間取得を使えます。</p>
+<p><code>native_eval</code> はグローバルな PHP 名前空間の式を評価します。ローカル変数は VM 呼び出し間で持ち越しません。共有する変数には <code>$GLOBALS</code> を使い、native_global もその変数表を参照します。</p>
+<h2 id="ネイティブ値の境界">ネイティブ値の境界</h2>
+<ul>
+<li>PHP string は UTF-8 テキスト。不正な UTF-8 は ValueError。バイト列を返す拡張では <code>$api-&gt;to_binary($bytes)</code> を明示します。</li>
+<li>list array は Spoon array、連想 array / stdClass は Spoon object へ正規化します。空 array は list です。空 object・数値キーの object は to_object を明示できます。</li>
+<li>PHP array の参照要素（<code>&amp;</code>）の自動変換は TypeError。共有・循環は Spoon の値オブジェクトを明示して組み立てます。通常の PHP array への変換は値コピーで、循環する Spoon array の自動書き出しも拒否します。stdClass の共有・循環は保持します。</li>
+<li>PHP object のプロパティとして表せない NUL 始まりのキーの書き出しは ValueError。Spoon 内部の object はそのキーを扱えます。</li>
+<li><code>$api-&gt;environ</code> は読み取り専用です。型変換 API の無引数時は対応する空の値を返し、明示的な値は型検査します。</li>
+</ul>
+<h2 id="正規表現と文字コード">正規表現と文字コード</h2>
+<p>regexp のパターンは PHP の PCRE2。UTF-8 モードを使い、公開フラグは i / m。位置はコードポイント単位、未一致キャプチャーは null です。構文・フラグの細部はホストの正規表現エンジンに従います。</p>
+<p>Unicode 正規化・大小文字変換には intl / mbstring、文字コード変換には iconv を使います。不正・表現不能な変換で文字を黙って置換しません。HTML は９種類の名前付き参照と数値参照を復元します。string.encode / decode の対応形式は unicode_escape・html_escape・percent_encode です。実行時に追加のデータファイルは不要です。</p>
+
+            </div>
+            <a class="back-to-top" href="#">ページの先頭へ ↑</a>
+        </article>
+    </main>
+    <footer class="shell"><a class="brand" href="index.html"><img src="assets/logos/spoon.png" width="32" height="32" alt="">spoon</a><a href="index.html#download">公開５版のダウンロード</a></footer>
+<script type="module" src="language-switch.mjs"></script>
+</body>
+</html>

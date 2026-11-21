@@ -1,0 +1,9 @@
+spoon;
+
+method = def (self, first, *rest) {
+    return [[self value], [first], [rest]];
+};
+
+box = {value: 10, method: [method]};
+partial = [bind [box..method], 1];
+print [partial(2, 3)];

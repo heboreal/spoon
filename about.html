@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="author" content="Gensou Heboreal">
+    <meta name="description" content="Gensou Heboreal が Codex と Spoon を制作した経緯。">
+    <title>制作について — Spoon</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="reference.css">
+    <link rel="icon" type="image/png" href="assets/logos/spoon.png">
+</head>
+<body class="manual-page about-page">
+    <a class="skip-link" href="#about-body">本文へ移動</a>
+    <header class="shell">
+        <a class="brand" href="index.html"><img src="assets/logos/spoon-cream.svg" width="48" height="48" alt="">spoon</a>
+        <nav aria-label="メイン"><a href="index.html">ホーム</a><a href="reference.html">リファレンス</a><a href="index.html#download">ダウンロード</a></nav>
+        <nav class="language-switch" aria-label="Language"><a href="about.html" lang="ja" hreflang="ja" data-language="ja" aria-current="page">日本語</a><a href="en/about.html" lang="en" hreflang="en" data-language="en">English</a></nav>
+    </header>
+    <div class="manual-heading shell">
+        <span class="section-number">MADE WITH CODEX</span>
+        <h1>制作について</h1>
+        <p class="author-byline">作者： Gensou Heboreal</p>
+    </div>
+    <main class="manual-layout shell">
+        <aside class="manual-toc"><h2 class="toc-title">目次</h2><nav aria-label="目次"><ul><li><a href="#spoon">Spoon</a></li>
+<li><a href="#spoon-2-0">Spoon 2.0</a></li>
+<li><a href="#生成-ai-なら文句を言わない">生成 AI なら文句を言わない</a></li></ul></nav></aside>
+        <article class="manual-content" id="about-body" tabindex="-1">
+<h2 id="spoon">Spoon</h2>
+<p>プログラマーなら一度は考える「自分のプログラミング言語を作りたいなー」を、やってみました。
+Python、JavaScript、Node.js、Ruby、PHP で同じコードを動かせる言語です。
+名前は Spoon（匙）。どの料理（言語）でも、同じ大さじ・小さじ（コード）を使ってレシピ（プログラム）を書ける、という意味です。</p>
+<p>……というのは後付けです。本当は「スプーン」という響きが良かったから。
+言語のコンセプトが先にあり、名前をなんとなく決めたら、意味ありげな理由を思いつきました。</p>
+<p>ある日、「ブラウザーの JavaScript とサーバーの Python で同じコードを動かしたい」という場面がありました。
+フォーム入力のバリデーションを、ブラウザーとサーバーの両方で行いたかったのです。
+同じ処理を２つの言語で書くのは手間なので、共通化できないものかと考えました。
+異なる言語で同じ条件式を書ける何かが欲しい。</p>
+<p>ブラウザーとサーバーですから、まずは JSON で簡単なロジックを作りました。
+こういうことを始めると、JSON で if とか for とか function とかを作りたくなりますよね？
+そうしてできたのが Spoon です。</p>
+<p>……というのは嘘です。
+実際にはそんなストーリーではなく、バリデーションの件は必要なくなったので、何もしませんでした。
+ただ、言語のコンセプトだけが頭に残りました。</p>
+<blockquote>
+<p>JSON で、言語を横断して動くプログラミング言語。</p>
+</blockquote>
+<p>「自分のプログラミング言語を作りたいなー」という人生の無駄に、理由ができました。
+だったら、作るしかないか……。
+そこに山があるから登るのです。
+人生の無駄のために、山（コンセプト）が必要だったのです。</p>
+<h2 id="spoon-2-0">Spoon 2.0</h2>
+<p>実は、ここで公開している Spoon は２作目です。
+最初は、自分で Python のコードを書いていました。
+ある程度動いたところで、JavaScript に移植しようと考えました。</p>
+<p>……めんどうくせぇな。</p>
+<p>コンセプトは、複数の言語で動くプログラミング言語です。
+Python だけでなく、JavaScript でも動く必要があります。
+そうでなければ、わざわざ JSON を基盤にする意味もありません。
+しかし、同じ処理を違う言語で書くのは二度手間です。</p>
+<p>JavaScript 版を書きたくない……。</p>
+<p>同じコンセプトの山に２回登るのは面白くない、と気付いてしまいました。
+なんというジレンマ。
+コンセプトの実現を前に、コンセプトの根幹が自分を襲います。</p>
+<p>２回、同じプログラムを書きたくない！</p>
+<h2 id="生成-ai-なら文句を言わない">生成 AI なら文句を言わない</h2>
+<p>Codex に Spoon を作らせてみました。</p>
+<p>……すごい。</p>
+<p>日本語で言うだけでプログラミングしてくれる。
+ああして、こうして、と言うだけで作ってくれる。
+そして、こちらの考えの甘いところを、ずかずか指摘してくる。</p>
+<p>めちゃくちゃ文句を言ってくるな……。</p>
+<p>プログラミングができる AI は、プログラミング言語に詳しい。
+こちらの受け止め方で、かなり意訳すると、こんな具合です。</p>
+<blockquote>
+<p>if の条件式を boolean に限定するのは当然だろ？　そうしない言語はクソだから。</p>
+<p>連想配列にキーがなかったら null を返すの？　返さないの？　お前の言語は null をどう扱うのか、はっきりしろ。</p>
+<p>このままだと非同期処理の例外を捕捉できないぞ。ちゃんと作れよ！</p>
+</blockquote>
+<p>なんというか、AI にもプログラミング言語観というものがあるっぽい。</p>
+<p>約２か月間、Codex と仕様の提案や指摘の応酬を繰り返し、Spoon を練り上げました。
+自分は１行もコードを書かず、Codex に「仕様」というシュートを打ちまくる毎日。
+ときには Codex の書くコードを見て、「なんでそんな無駄な処理を書くの？」とツッコむ毎日。
+１時間かけて指示を書いても一瞬で答えを返す AI に、人間の限界を感じる毎日。
+ちょっとは休ませろ。</p>
+<p>こうしてできあがったのが Spoon 2.0 です。
+コンセプトどおり、Python 以外の言語にも移植してもらいました。</p>
+<p>JavaScript、Node.js、Ruby、PHP。</p>
+<p>文句も言わずにやってくれました。
+AI を使うことで、コンセプトを実現できました。
+複数の言語で同じコードが動くプログラミング言語、Spoon。
+どうぞ使ってみてください。</p>
+<p>（AI が複数の言語に翻訳してくれるなら、そもそも Spoon なんて要らなかったんや……。）</p>
+
+            <p class="small-note version-note">この記事の「Spoon 2.0」は２作目を指します。配布版のバージョン番号は 0.0.0 です。</p>
+            <a class="back-to-top" href="index.html#author">ホームページへ戻る</a>
+        </article>
+    </main>
+    <footer class="shell"><a class="brand" href="index.html"><img src="assets/logos/spoon.png" width="32" height="32" alt="">spoon</a><span>© 2026 Gensou Heboreal</span></footer>
+    <script type="module" src="language-switch.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+spoon;
+
+print [int -2.75];
+value = -2.75;
+print [value.int()];
+
+for (: [NaN, Infinity, -Infinity]) => [value] {
+    result = "unchanged";
+    try {
+        result = [value.int()];
+    } catch {
+        print [<!>], [result];
+    };
+};
+
+type tagged number [];
+value = [tagged @ -2.75];
+print [value.int()], [value.round(1)], [value.abs()];
+: null;

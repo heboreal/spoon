@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spoon 0.0.0</title>
+<style>
+body{font:16px system-ui,sans-serif;max-width:800px;margin:40px auto;padding:0 20px;color:#222;background:white}
+h1{color:#005692}textarea,pre{box-sizing:border-box;width:100%;padding:16px;font:14px/1.6 monospace;border:1px solid #ccc}
+textarea{height:300px;resize:vertical;background:white}pre{background:#282b30;color:white;min-height:100px;white-space:pre-wrap}
+button{padding:10px 24px;background:#005692;color:white;border:0;cursor:pointer}button:disabled{opacity:.5}
+</style>
+<h1>spoon</h1>
+<p>JSON ベースのプログラミング言語。<a href="../../README.md">使い方</a> · <a href="../../REFERENCE.md">リファレンス</a></p>
+<label for="source">Spoon コード</label>
+<textarea id="source" spellcheck="false">spoon;
+environment = [environ];
+print "Spoon version:", [environment version];
+import "regexp" * => [rx];
+pattern = [rx regexp @ `[0-9]+`];
+print [pattern.match @ "Spoon 2026"];</textarea>
+<button id="run">実行する</button>
+<pre id="output" aria-live="polite"></pre>
+<script type="module">
+import { Interpreter, loads } from '../spoon.js';
+const source = document.querySelector('#source');
+const output = document.querySelector('#output');
+const button = document.querySelector('#run');
+output.textContent = JSON.stringify(loads(source.value), null, 4);
+button.addEventListener('click', async () => {
+    button.disabled = true;
+    output.textContent = '';
+    const vm = new Interpreter({stdout: text => { output.textContent += text; }});
+    try {
+        await vm.exec(source.value, new URL('./example.spoon', location.href).href);
+        await vm.drain();
+    } catch (error) {
+        output.textContent += String(error);
+    } finally {
+        button.disabled = false;
+    }
+});
+</script>
+</html>

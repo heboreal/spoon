@@ -1,0 +1,3092 @@
+[
+  {
+    "key": "syntax-00",
+    "group": "構文関数",
+    "title": "空文字列",
+    "arguments": "value…（０個可）。各値を評価し array にする",
+    "returns": "array",
+    "description": "各引数を一度評価して配列を作ります。先頭が文字列の配列をデータとして作る場合にも使います。",
+    "source": "spoon;\nprint [\"\", \"red\", \"blue\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-01",
+    "group": "構文関数",
+    "title": "//",
+    "arguments": "任意の未評価要素…。すべて無視。直前値を返す。ソースでは名前を引用する",
+    "returns": "直前値",
+    "description": "引数を評価せず無視します。拡張記法の // コメントと、引用した構文名によるコメントを使えます。",
+    "source": "spoon;\n: 42;\n[\"//\", [throw \"Ignored\"]];\nprint;\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-02",
+    "group": "構文関数",
+    "title": "!!",
+    "arguments": "command, handler…。command はコード配列。失敗時だけ未評価の handler を解釈する。ハンドラー形式は REFERENCE の簡易 try を参照",
+    "returns": "command の値、または選択されたハンドラーの値",
+    "description": "command を実行し、例外時だけハンドラーを実行する簡易 try です。",
+    "source": "spoon;\nprint [!! [throw \"ExampleError\"] [\":\", \"caught\"]];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-03",
+    "group": "構文関数",
+    "title": "%%",
+    "arguments": "template, value…。template は string。gettext による翻訳後、% 書式に値を渡す",
+    "returns": "string",
+    "description": "gettext でテンプレートを翻訳してから % 書式を適用します。gettext の既定動作は入力文字列をそのまま返します。",
+    "source": "spoon;\nprint [%% \"Hello, %s!\", \"Spoon\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-04",
+    "group": "構文関数",
+    "title": ":",
+    "arguments": "式全体。評価開始。通常の演算子優先順位を使う",
+    "returns": "式の結果",
+    "description": "後続全体を一つの式として評価します。値を先頭にした式や明示的なグループに使います。",
+    "source": "spoon;\nprint [: 2 + 3 * 4];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-05",
+    "group": "構文関数",
+    "title": "::",
+    "arguments": "未評価の先頭値, 式の続き?。先頭値を引用・コピーし、続きは式として評価する",
+    "returns": "引用した値、または後続式の結果",
+    "description": "最初の値をコードとして実行せずコピーします。続きがあれば式として評価します。",
+    "source": "spoon;\ndata = [:: [print \"not executed\"]];\nprint [data];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-06",
+    "group": "構文関数",
+    "title": "abs",
+    "arguments": "式全体?（直前値）。結果は number。絶対値を返す",
+    "returns": "number",
+    "description": "数値の絶対値を返します。省略時は直前値を使います。",
+    "source": "spoon;\nprint [abs 3 - 8];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-07",
+    "group": "構文関数",
+    "title": "pos",
+    "arguments": "式全体?（直前値）。number。正符号を適用する",
+    "returns": "number",
+    "description": "数値に正符号を適用します。省略時は直前値を使います。",
+    "source": "spoon;\nprint [pos -3];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-08",
+    "group": "構文関数",
+    "title": "neg",
+    "arguments": "式全体?（直前値）。number。符号を反転する",
+    "returns": "number",
+    "description": "数値の符号を反転します。省略時は直前値を使います。",
+    "source": "spoon;\nprint [neg 3];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-09",
+    "group": "構文関数",
+    "title": "not",
+    "arguments": "式全体?（直前値）。boolean。論理否定する",
+    "returns": "boolean",
+    "description": "boolean を否定します。数値の暗黙の真偽変換は行いません。",
+    "source": "spoon;\nprint [not false];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-10",
+    "group": "構文関数",
+    "title": "inv",
+    "arguments": "式全体?（直前値）。整数の number。ビット反転する",
+    "returns": "number",
+    "description": "整数のビットを反転します。",
+    "source": "spoon;\nprint [inv 3];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-11",
+    "group": "構文関数",
+    "title": "int",
+    "arguments": "式全体?（直前値）。結果は number。小数を０方向へ切り捨てる",
+    "returns": "number",
+    "description": "有限数の小数部を０方向に切り捨てます。NaN・Infinity は ValueError です。",
+    "source": "spoon;\nprint [int -3.8];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-12",
+    "group": "構文関数",
+    "title": "alert",
+    "arguments": "message。string。表示して同じ message を返す",
+    "returns": "表示した message（string）",
+    "description": "ホストの対話表示を使います。ブラウザーはダイアログ、CLI はホストの対話機能を使います。",
+    "source": "spoon;\nprint [alert \"Hello, Spoon!\"];\n",
+    "environment": "対話表示を行います。"
+  },
+  {
+    "key": "syntax-13",
+    "group": "構文関数",
+    "title": "confirm",
+    "arguments": "message。string。boolean を返す",
+    "returns": "boolean",
+    "description": "ホストの確認入力を取得します。",
+    "source": "spoon;\nprint [confirm \"Continue?\"];\n",
+    "environment": "対話入力が必要です。"
+  },
+  {
+    "key": "syntax-14",
+    "group": "構文関数",
+    "title": "input",
+    "arguments": "message。string。入力 string を返す",
+    "returns": "string",
+    "description": "ホストの対話入力を取得します。キャンセル・中断はホストの規則に従います。",
+    "source": "spoon;\nprint [input \"Your name?\"];\n",
+    "environment": "対話入力が必要です。"
+  },
+  {
+    "key": "syntax-15",
+    "group": "構文関数",
+    "title": "bind",
+    "arguments": "function_value, value…（０個可）。位置引数を固定。コンテナも一値。ホスト呼び出しフックに対する受け手の束縛にも使用する",
+    "returns": "function",
+    "description": "Spoon 関数の先頭から位置引数を固定した部分適用関数を作ります。元の関数は変更しません。",
+    "source": "spoon;\nadd = def (first, second) {\n    return [first] + [second];\n};\nadd10 = [bind [add], 10];\nprint [add10 @ 5];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-16",
+    "group": "構文関数",
+    "title": "bind_apply",
+    "arguments": "function_value, container…（０個可）。評価済み array を位置引数、object を名前付き引数に展開して固定。array は object より前。同名キーは後の object が上書き",
+    "returns": "function",
+    "description": "array を位置引数、object を名前付き引数として展開し、引数を固定します。array は object より前に指定します。",
+    "source": "spoon;\nadd = def (first, second) {\n    return [first] + [second];\n};\nadd10 = [bind_apply [add], {first: 10}];\nprint [add10 @ 5];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-17",
+    "group": "構文関数",
+    "title": "binder",
+    "arguments": "function_value, parameter_declaration…（０個可）。対象だけ評価。宣言は未評価で型・既定値を含められる。既定値は作成時に評価。固定対象に可変長仮引数は不可",
+    "returns": "function（部分適用関数を作るファクトリー）",
+    "description": "未評価の宣言で固定する引数を選びます。宣言の既定値はファクトリー作成時に評価します。可変長引数自体の固定はできません。",
+    "source": "spoon;\nadd = def (first, second) {\n    return [first] + [second];\n};\nmake_add = [binder [add], first];\nadd10 = [make_add @ 10];\nprint [add10 @ 5];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-18",
+    "group": "構文関数",
+    "title": "unbind_receiver",
+    "arguments": "function_value。Spoon 関数。受け手の束縛を解除し、部分適用の固定値は維持",
+    "returns": "function",
+    "description": "束縛関数の受け手だけを解除し、部分適用の固定値を保持します。",
+    "source": "spoon;\nmultiply = def (self, item) {\n    return [self factor] * [item];\n};\nobject_value = {factor: 10, multiply: [multiply]};\nbound = [object_value multiply];\nplain = [unbind_receiver [bound]];\nprint [plain @ [object_value], 3];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-19",
+    "group": "構文関数",
+    "title": "compile",
+    "arguments": "function_value。Spoon 関数をコンパイル",
+    "returns": "コンパイル済み function",
+    "description": "Spoon 関数をコンパイルして返します。言語上の評価結果は通常実行と同じです。",
+    "source": "spoon;\nsquare = def (value) {\n    return [value] ** 2;\n};\ncompiled = [compile [square]];\nprint [compiled @ 4];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-20",
+    "group": "構文関数",
+    "title": "callable",
+    "arguments": "式全体?（直前値）。式の結果の呼び出し可否を boolean で返す。対象は呼び出さない",
+    "returns": "boolean",
+    "description": "式の結果が呼び出し可能かを調べます。対象は呼び出しません。",
+    "source": "spoon;\nprint [callable [number]];\nprint [callable 42];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-21",
+    "group": "構文関数",
+    "title": "break",
+    "arguments": "式全体?（直前値）。ループを終了。式は一度評価。関数境界を越えてループを終了できない",
+    "returns": "ループに渡す値（その場から制御を移す）",
+    "description": "現在のループを終了します。ループ外や関数境界を越える終了はできません。",
+    "source": "spoon;\nfor (range 5) => [i] {\n    if ([i] == 2) {\n        break [i];\n    };\n    print [i];\n};\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-22",
+    "group": "構文関数",
+    "title": "continue",
+    "arguments": "式全体?（直前値）。次の反復へ。while では結果を次の条件の直前値にする。for では継続値を結果に採用しない",
+    "returns": "継続値（次の反復へ制御を移す）",
+    "description": "本体の残りを飛ばします。while では継続値を次の条件の直前値にし、for では結果に採用しません。",
+    "source": "spoon;\nfor (range 4) => [i] {\n    if ([i] == 1) {\n        continue;\n    };\n    print [i];\n};\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-23",
+    "group": "構文関数",
+    "title": "return",
+    "arguments": "式全体?（直前値）。関数を終了。式は一度評価。関数外では SyntaxError",
+    "returns": "関数の返値（関数を終了）",
+    "description": "後続式の値を返して関数を終了します。省略時は直前値。関数外は SyntaxError です。",
+    "source": "spoon;\nanswer = def () {\n    return 42;\n};\nprint [answer @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-24",
+    "group": "構文関数",
+    "title": "deepcopy",
+    "arguments": "value, callback?。callback は浅いコピーを行う関数。一引数で値を受け取る",
+    "returns": "再帰コピーした値",
+    "description": "array/object の共有と循環を維持して再帰コピーします。callback は浅いコピーを担当し、プリミティブ値には出現ごとに呼ばれます。内容型制約も検査します。",
+    "source": "spoon;\noriginal = [[1, 2], [3]];\ncloned = [deepcopy [original]];\nprint [cloned];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-25",
+    "group": "構文関数",
+    "title": "delete",
+    "arguments": "reference。未評価の変数参照。local・outer・global 可。添え字不可",
+    "returns": "直前値",
+    "description": "未評価の変数参照を削除します。local・outer・global を指定でき、添え字は対象外です。",
+    "source": "spoon;\ntemporary = 3;\ndelete [temporary];\nprint \"deleted\";\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-26",
+    "group": "構文関数",
+    "title": "environ",
+    "arguments": "なし。環境情報を返す",
+    "returns": "object",
+    "description": "version・system・platform・言語・ソース位置などの実行環境情報を返します。ホストにより値や追加項目が異なります。",
+    "source": "spoon;\nenvironment = [environ];\nprint [environment version];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-27",
+    "group": "構文関数",
+    "title": "eval",
+    "arguments": "code…（０個可）。未評価コードを子名前空間で順次実行",
+    "returns": "最後のコードの値",
+    "description": "子名前空間でコード列を評価します。局所変数は外へ追加しません。",
+    "source": "spoon;\nprint [eval {\n    temporary = 5;\n    : [temporary] * 2;\n}];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-28",
+    "group": "構文関数",
+    "title": "exec",
+    "arguments": "document…（０個可）。未評価 JSON 文書を子名前空間で順次実行",
+    "returns": "最後の文書の評価結果",
+    "description": "子名前空間で JSON 文書を評価します。spoon または : で始まる配列を実行入口として扱います。",
+    "source": "spoon;\nprint [exec [spoon, [\":\", 2, \"+\", 3]]];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-29",
+    "group": "構文関数",
+    "title": "run",
+    "arguments": "code…（０個可）。未評価コードを現在の名前空間で順次実行",
+    "returns": "最後のコードの値",
+    "description": "現在の名前空間で未評価コードを順に実行します。",
+    "source": "spoon;\nrun {\n    answer = 42;\n};\nprint [answer];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-30",
+    "group": "構文関数",
+    "title": "spoon",
+    "arguments": "code…（０個可）。未評価コードを現在の名前空間で順次実行。文書の実行入口",
+    "returns": "最後のコードの値",
+    "description": "現在の名前空間でコードを実行する文書の入口です。",
+    "source": "spoon;\nanswer = 42;\nprint [answer];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-31",
+    "group": "構文関数",
+    "title": "for",
+    "arguments": "iterable, `=>` reference / `=>>` declarations, code。iterable を一度評価。受け取り指定と code は未評価。イテレータの式は独立した command に包む",
+    "returns": "ループの最後の値（break 時は指定値）",
+    "description": "iterable を一度評価して走査します。=> は一値の受け取り、=>> は展開受け取りです。",
+    "source": "spoon;\nfor (range 1, 4) => [i] {\n    print [i];\n};\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-32",
+    "group": "構文関数",
+    "title": "while",
+    "arguments": "condition, code。condition を毎反復評価。code は未評価。詳細は下記",
+    "returns": "最後の本体の値、または break の指定値",
+    "description": "条件が true の間だけ本体を実行します。条件は毎反復評価し、boolean が必要です。",
+    "source": "spoon;\ncount = 0;\nwhile ([count] < 3) {\n    print [count];\n    count = [count] + 1;\n};\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-33",
+    "group": "構文関数",
+    "title": "if",
+    "arguments": "condition, code, (`elif`, condition, code)…?, (`else`, code)?。条件の括弧内は式。最初に真になった code のみ実行。詳細は下記",
+    "returns": "選択した枝の最後の値。該当しない場合は直前値",
+    "description": "if/elif の条件を順に評価し、最初に真となった枝だけ実行します。else は省略できます。",
+    "source": "spoon;\nif (3 > 2) {\n    print \"yes\";\n} else {\n    print \"no\";\n};\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-34",
+    "group": "構文関数",
+    "title": "format",
+    "arguments": "template, value…。string の template 内の `{…}` をコードとして評価。値は `$1`・`$2`… に格納",
+    "returns": "string",
+    "description": "テンプレートの {…} を Spoon コードとして評価します。後続の値は $1・$2… で参照できます。",
+    "source": "spoon;\nprint [format \"answer={$1 + 1}\", 41];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-35",
+    "group": "構文関数",
+    "title": "import",
+    "arguments": "module_path, declarations?。path のみ評価。名前宣言は未評価。modules/のSpoon・Spoon用nativeを優先し、なければrequire相当のSpoon読み込み",
+    "returns": "namespace（読み込んだモジュール）",
+    "description": "modules/ の Spoon ソースを優先し、なければ Spoon 用 native モジュールを探します。見つからない場合は require と同じ方法で Spoon ソースを解決します。宣言した公開値を現在のスコープへ取り込みます。",
+    "source": "spoon;\nimport \"regexp\" * => [rx];\npattern = [rx regexp @ `[0-9]+`];\nprint [pattern.match @ \"Spoon 2026\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-36",
+    "group": "構文関数",
+    "title": "require",
+    "arguments": "path, options?（空 object）。値を評価してモジュールを読み込む",
+    "returns": "namespace",
+    "description": "Spoon ソースだけを読み込みます。options の cache・name・drive を指定できます。native モジュールは対象外です。",
+    "source": "spoon;\nmodule = [require \"./reference-helper.spoon\", {}];\nprint [module answer];\n",
+    "environment": "同じディレクトリに reference-helper.spoon を配置して実行します。"
+  },
+  {
+    "key": "syntax-37",
+    "group": "構文関数",
+    "title": "json_parse",
+    "arguments": "text, options?。string と省略可能な object。解析した復元コードを評価",
+    "returns": "解析・復元した Spoon 値",
+    "description": "専用 JSON5 デコーダーで解析した復元コードを評価します。信頼できないコードを隔離する機能ではありません。",
+    "source": "spoon;\nitem = [json_parse `{\"name\":\"Spoon\"}`];\nprint [item name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-38",
+    "group": "構文関数",
+    "title": "json_stringify",
+    "arguments": "value, options?。値と省略可能な object。JSON string を返す",
+    "returns": "string",
+    "description": "値を JSON 文字列にします。options で indent 等を指定します。",
+    "source": "spoon;\nprint [json_stringify {name: \"Spoon\"}];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-39",
+    "group": "構文関数",
+    "title": "json_serialize",
+    "arguments": "value, options?。値と省略可能な object。再評価可能なコードを含む JSON テキスト（string）を返す",
+    "returns": "string（復元コードの JSON テキスト）",
+    "description": "to_json_code(true) の結果を [spoon, code] で囲んでテキスト化します。json_parse で復元できます。to_json_code 自体の返値は JSON の値構造です。",
+    "source": "spoon;\nencoded = [json_serialize [binary @ \"abc\"]];\nrestored = [json_parse [encoded]];\nprint [restored];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-40",
+    "group": "構文関数",
+    "title": "native_eval",
+    "arguments": "source。string。ホスト言語の式を評価",
+    "returns": "native",
+    "description": "ホスト言語の式を評価します。ソースはホスト固有です。",
+    "source": "spoon;\nresult = [native_eval \"1 + 2\"];\nprint [native to_spoon @ [result]];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-41",
+    "group": "構文関数",
+    "title": "native_import",
+    "arguments": "module_name, declarations?。module_name のみ評価。宣言は未評価。ホストの読み込み規則を使う",
+    "returns": "native（ホストモジュール）",
+    "description": "ホストの規則でモジュールを読み込みます。modules/ を優先しません。名前指定・既定値・名前空間形式を使い、ホストが未対応の形式はエラーになります。",
+    "source": "spoon;\nnative_import \"math\" [sqrt];\nprint [sqrt @ 9];\n",
+    "environment": "Python の例。JavaScript・Node.js・Ruby・PHP は各ホストのモジュール名と公開対象を指定します。"
+  },
+  {
+    "key": "syntax-42",
+    "group": "構文関数",
+    "title": "native_callback",
+    "arguments": "mode?, function_value, (`catch`, code)?, (`finally`, code)?。mode は未評価の sync（既定）/async。関数値を評価。節は未評価で finally は最後",
+    "returns": "native（ホストから呼べる関数）",
+    "description": "Spoon 関数をホストのコールバックに変換します。sync が既定。PHP の async は UnsupportedOperation。JavaScript の通常コールバックは this を先頭に追加する規則を維持します。",
+    "source": "spoon;\nidentity = def (value) {\n    return [value];\n};\ncallback = [native_callback sync [identity]];\nprint [native is_callable @ [callback]];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-43",
+    "group": "構文関数",
+    "title": "print",
+    "arguments": "value…（０個なら直前値）。各要素を値として評価。引数全体を式としては扱わない",
+    "returns": "直前値",
+    "description": "値を空白で区切り改行付きで出力します。引数なしなら直前値を表示します。",
+    "source": "spoon;\nprint \"Spoon\", 2026;\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-44",
+    "group": "構文関数",
+    "title": "printf",
+    "arguments": "template, value…。% 書式。各値を評価し、改行付き出力。直前値を返す",
+    "returns": "直前値",
+    "description": "% 書式の結果を改行付きで出力します。",
+    "source": "spoon;\nprintf \"%s: %d\", \"answer\", 42;\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-45",
+    "group": "構文関数",
+    "title": "sprintf",
+    "arguments": "template, value…。% 書式。各値を評価して string を返す",
+    "returns": "string",
+    "description": "% 書式の結果を文字列で返します。出力は行いません。",
+    "source": "spoon;\nprint [sprintf \"%s: %d\", \"answer\", 42];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-46",
+    "group": "構文関数",
+    "title": "product",
+    "arguments": "iterable…（０個可）。各入力を評価。２番目以降は再走査可能でなければならない",
+    "returns": "iterator",
+    "description": "直積を返します。２番目以降は再走査可能な入力が必要です。０引数では空の組を１件生成します。",
+    "source": "spoon;\npairs = [product [1, 2], [3, 4]];\nprint [pairs.to_array @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-47",
+    "group": "構文関数",
+    "title": "range",
+    "arguments": "stop / start, stop / start, stop, step。整数。start の既定は０、step の既定は１。step は０不可",
+    "returns": "再走査可能な iterator",
+    "description": "整数列を stop 未満まで生成します。１引数は start=0、step=1。step=0 は ValueError。",
+    "source": "spoon;\nvalues = [range 1, 6, 2];\nprint [values.to_array @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-48",
+    "group": "構文関数",
+    "title": "zip",
+    "arguments": "iterable…（０個可）。各入力を評価。最短入力までの組の array を返す",
+    "returns": "array",
+    "description": "複数の iterable を最短入力の長さまで組み合わせます。０引数では空配列です。",
+    "source": "spoon;\nprint [zip [1, 2], [3, 4]];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-49",
+    "group": "構文関数",
+    "title": "throw",
+    "arguments": "error_name, payload…。各値を評価。error_name は string",
+    "returns": "通常の返値なし（例外）",
+    "description": "string の例外名と任意の payload を投げます。catch 内では <!> と <!!> で参照できます。",
+    "source": "spoon;\ntry {\n    throw \"ExampleError\", \"details\";\n} catch {\n    print [<!>];\n};\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-50",
+    "group": "構文関数",
+    "title": "try",
+    "arguments": "code, (`catch`, code)?, (`finally`, code)?。すべて未評価コード。catch/finally の少なくとも一つが必要、finally は最後",
+    "returns": "本体または catch の値",
+    "description": "例外処理と後処理を行います。catch/finally の少なくとも一方が必要で、finally は最後です。",
+    "source": "spoon;\ntry {\n    throw \"ExampleError\";\n} catch {\n    print [<!>];\n} finally {\n    print \"finished\";\n};\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-51",
+    "group": "構文関数",
+    "title": "type",
+    "arguments": "value / name, base, definition_code。一引数は評価した値の型オブジェクトを返す。三引数は name・base を評価。name は string、base は型オブジェクトまたは型名 string。未評価定義コードは object を返す",
+    "returns": "type",
+    "description": "１引数は値の型、３引数は名前付きユーザー型を定義します。定義コードはメンバー object を返し、既定の直前値は基底型メンバーのコピーです。",
+    "source": "spoon;\ntype \"Score\", [number], {;};\nvalue = [Score @ 42];\nprint [[type [value]] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-52",
+    "group": "構文関数",
+    "title": "file_open",
+    "arguments": "path, options, clause…?。path・options を評価。options は object。stream を返す",
+    "returns": "stream。ハンドラー付きでは null",
+    "description": "options の mode・encoding・newline でストリームを開きます。path=null はメモリ上の一時ストリームです。",
+    "source": "spoon;\nhandle = [file_open null, {mode: \"w+\"}];\nhandle.write(\"Spoon\");\nhandle.seek(0);\nprint [handle.read @];\nfile_close [handle];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-53",
+    "group": "構文関数",
+    "title": "file_close",
+    "arguments": "stream, clause…?。stream を評価。後述の I/O 節を指定可能",
+    "returns": "null",
+    "description": "ストリームを閉じます。閉じた後の読み書きは ValueError です。",
+    "source": "spoon;\nhandle = [file_open null, {mode: \"w+\"}];\nfile_close [handle];\nprint [handle.is_closed @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "syntax-54",
+    "group": "構文関数",
+    "title": "file_read",
+    "arguments": "path, options, clause…?。path・options を評価。options は object",
+    "returns": "string または binary。ハンドラー付きでは null",
+    "description": "ファイル全体を読みます。mode の b で binary、既定はテキストです。",
+    "source": "spoon;\nfile_write \"reference-demo.txt\", {}, \"Spoon\";\nprint [file_read \"reference-demo.txt\", {}];\n",
+    "environment": "CLI のパス指定例。ブラウザーではパスを LocalStorage:reference-demo.txt に置き換えます。"
+  },
+  {
+    "key": "syntax-55",
+    "group": "構文関数",
+    "title": "file_write",
+    "arguments": "path, options, data, clause…?。この順序で値を評価。options は object",
+    "returns": "書き込んだ string または binary。ハンドラー付きでは null",
+    "description": "指定したファイルへ data を書きます。mode・encoding・newline を options で指定します。",
+    "source": "spoon;\nfile_write \"reference-demo.txt\", {}, \"Spoon\";\nprint [file_read \"reference-demo.txt\", {}];\n",
+    "environment": "CLI のパス指定例。ブラウザーではパスを LocalStorage:reference-demo.txt に置き換えます。"
+  },
+  {
+    "key": "syntax-56",
+    "group": "構文関数",
+    "title": "file_request",
+    "arguments": "path, options, clause…?。path・options を評価。options は object",
+    "returns": "string または binary。ハンドラー付きでは null",
+    "description": "HTTP リソースを取得します。method・headers・data・contentType 等を指定できます。ブラウザーでは CORS 等の制約があります。",
+    "source": "spoon;\nresponse = [file_request \"http://127.0.0.1:8766/reference-data.txt\", {}];\nprint [response];\n",
+    "environment": "ローカル HTTP サーバーに reference-data.txt（内容 Spoon）を配置して実行します。"
+  },
+  {
+    "key": "constructor-null",
+    "group": "型コンストラクタ",
+    "title": "null()",
+    "arguments": "value省略可（null）",
+    "returns": "null",
+    "description": "null に変換します。",
+    "source": "spoon;\nprint [null @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "constructor-boolean",
+    "group": "型コンストラクタ",
+    "title": "boolean()",
+    "arguments": "value省略可（false）",
+    "returns": "boolean",
+    "description": "値を boolean に変換します。",
+    "source": "spoon;\nprint [boolean @ 1];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "constructor-number",
+    "group": "型コンストラクタ",
+    "title": "number()",
+    "arguments": "value省略可（0）, fmt省略可",
+    "returns": "number",
+    "description": "値を数値に変換します。",
+    "source": "spoon;\nprint [number @ \"42\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "constructor-string",
+    "group": "型コンストラクタ",
+    "title": "string()",
+    "arguments": "value省略可（空文字列）, fmt省略可",
+    "returns": "string",
+    "description": "値を文字列に変換します。",
+    "source": "spoon;\nprint [string @ 42];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "constructor-binary",
+    "group": "型コンストラクタ",
+    "title": "binary()",
+    "arguments": "value省略可（空binary）, encoding/数値変換オプション省略可",
+    "returns": "binary",
+    "description": "文字列・数値・バイト列を binary に変換します。",
+    "source": "spoon;\nprint [binary @ \"Spoon\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "constructor-array",
+    "group": "型コンストラクタ",
+    "title": "array()",
+    "arguments": "value省略可（空array）, types省略可",
+    "returns": "array",
+    "description": "iterable を配列に変換します。同種コピーは制約を保持し、異種変換は any・変更可能です。",
+    "source": "spoon;\nprint [array @ \"Spoon\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "constructor-object",
+    "group": "型コンストラクタ",
+    "title": "object()",
+    "arguments": "value省略可（空object）, types省略可",
+    "returns": "object",
+    "description": "ペア列から object を作ります。同種コピーは制約を保持します。",
+    "source": "spoon;\nprint [object @ [[\"\", \"name\", \"Spoon\"]]];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "constructor-namespace",
+    "group": "型コンストラクタ",
+    "title": "namespace()",
+    "arguments": "parent_or_values=null, constraints省略可",
+    "returns": "namespace",
+    "description": "親 namespace または初期値 object から名前空間を作ります。",
+    "source": "spoon;\nspace = [namespace @ {answer: 42}];\nprint [space answer];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "constructor-function",
+    "group": "型コンストラクタ",
+    "title": "function()",
+    "arguments": "function_value（必須）",
+    "returns": "function",
+    "description": "関数値を function として扱います。関数の新規定義には def を使います。",
+    "source": "spoon;\nidentity = def (item) {\n    return [item];\n};\ncall = [function @ [identity]];\nprint [call @ 42];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "constructor-type",
+    "group": "型コンストラクタ",
+    "title": "type()",
+    "arguments": "value（必須）",
+    "returns": "type",
+    "description": "値の型オブジェクトを返します。新しい型の定義は type 構文関数です。",
+    "source": "spoon;\nmeta = [type [number]];\nprint [[meta @ 42] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "constructor-native",
+    "group": "型コンストラクタ",
+    "title": "native()",
+    "arguments": "value（必須）",
+    "returns": "native",
+    "description": "Spoon 値をホスト値で包みます。関数ならホストから呼べる値へ変換します。",
+    "source": "spoon;\nvalue = [native @ [1, 2]];\nprint [native to_spoon @ [value]];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "constructor-iterator",
+    "group": "型コンストラクタ",
+    "title": "iterator()",
+    "arguments": "iterator_value（必須）",
+    "returns": "iterator",
+    "description": "既存 iterator を受け取ります。array 等の走査は to_iterator を使います。",
+    "source": "spoon;\nvalues = [iterator @ [range 1, 3]];\nprint [values.next @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "constructor-stream",
+    "group": "型コンストラクタ",
+    "title": "stream()",
+    "arguments": "stream_value（必須）",
+    "returns": "stream",
+    "description": "既存 stream を受け取ります。新規ファイルは file_open で開きます。",
+    "source": "spoon;\nhandle = [file_open null, {mode: \"w+\"}];\ncopy = [stream @ [handle]];\nprint [copy.is_readable @];\nfile_close [handle];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "definition-def",
+    "group": "関数定義と標準関数",
+    "title": "def",
+    "arguments": "parameters（未評価の宣言）, return_type省略可, code（未評価）",
+    "returns": "function",
+    "description": "引数・返値の型、既定値、可変長引数を宣言して関数を定義する演算子です。呼び出し時に新しい局所スコープを作ります。",
+    "source": "spoon;\nsquare = def (value :number) :number {\n    return [value] ** 2;\n};\nprint [square @ 4];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "function-gettext",
+    "group": "関数定義と標準関数",
+    "title": "gettext",
+    "arguments": "message（string）",
+    "returns": "string",
+    "description": "翻訳用の標準関数。既定では message をそのまま返します。%% がテンプレートの翻訳に使います。",
+    "source": "spoon;\nprint [gettext @ \"Hello, Spoon!\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-null-to_string",
+    "group": "null メソッド",
+    "title": "null.to_string",
+    "arguments": "…options（位置引数のみ）",
+    "returns": "string",
+    "description": "表示または指定形式の文字列に変換します。binary は encoding、number は fmt を使います。その他の型は対応しない変換オプションを受け付けません。native の通常の文字列化に失敗しても汎用表現を返します。",
+    "source": "spoon;\nvalue = null;\nprint [value.to_string @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-null-copy",
+    "group": "null メソッド",
+    "title": "null.copy",
+    "arguments": "引数なし",
+    "returns": "self と同じ型の浅いコピー",
+    "description": "浅いコピーを作ります。コンテナ内の要素は共有し、同種コピーでは内容型制約と frozen を保持します。",
+    "source": "spoon;\nvalue = null;\nprint [value.copy @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-null-init",
+    "group": "null メソッド",
+    "title": "null.init",
+    "arguments": "…values（位置引数のみ）",
+    "returns": "初期化された self",
+    "description": "コンストラクタが初期化フレーム内で自動的に呼ぶフックです。通常の既存値の再初期化には使えず、フレーム外・二重初期化は TypeError。例ではコピー型を構築して継承したフックを実行します。",
+    "source": "spoon;\nvalue = null;\ntype \"Example\", \"null\", {;};\nitem = [Example @ null];\nprint [[type [item]] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-null-init_type",
+    "group": "null メソッド",
+    "title": "null.init_type",
+    "arguments": "引数なし",
+    "returns": "初期化された型オブジェクト",
+    "description": "型定義時に一度呼ばれる初期化フックです。通常の値への直接呼び出しはできません。例では型を定義して継承したフックを実行します。",
+    "source": "spoon;\ntype \"Example\", \"null\", {;};\nprint [[Example] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-null-to_json_code",
+    "group": "null メソッド",
+    "title": "null.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON で表現できる値",
+    "description": "serialize=true では復元用コード、false では JSON 出力用コードを返します。function/type/iterator/stream/native は表示文字列になり、元の値を復元できません。循環コンテナは ValueError。",
+    "source": "spoon;\nvalue = null;\nprint [value.to_json_code @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-boolean-to_string",
+    "group": "boolean メソッド",
+    "title": "boolean.to_string",
+    "arguments": "…options（位置引数のみ）",
+    "returns": "string",
+    "description": "表示または指定形式の文字列に変換します。binary は encoding、number は fmt を使います。その他の型は対応しない変換オプションを受け付けません。native の通常の文字列化に失敗しても汎用表現を返します。",
+    "source": "spoon;\nvalue = true;\nprint [value.to_string @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-boolean-copy",
+    "group": "boolean メソッド",
+    "title": "boolean.copy",
+    "arguments": "引数なし",
+    "returns": "self と同じ型の浅いコピー",
+    "description": "浅いコピーを作ります。コンテナ内の要素は共有し、同種コピーでは内容型制約と frozen を保持します。",
+    "source": "spoon;\nvalue = true;\nprint [value.copy @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-boolean-init",
+    "group": "boolean メソッド",
+    "title": "boolean.init",
+    "arguments": "…values（位置引数のみ）",
+    "returns": "初期化された self",
+    "description": "コンストラクタが初期化フレーム内で自動的に呼ぶフックです。通常の既存値の再初期化には使えず、フレーム外・二重初期化は TypeError。例ではコピー型を構築して継承したフックを実行します。",
+    "source": "spoon;\nvalue = true;\ntype \"Example\", \"boolean\", {;};\nitem = [Example @ true];\nprint [[type [item]] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-boolean-init_type",
+    "group": "boolean メソッド",
+    "title": "boolean.init_type",
+    "arguments": "引数なし",
+    "returns": "初期化された型オブジェクト",
+    "description": "型定義時に一度呼ばれる初期化フックです。通常の値への直接呼び出しはできません。例では型を定義して継承したフックを実行します。",
+    "source": "spoon;\ntype \"Example\", \"boolean\", {;};\nprint [[Example] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-boolean-to_json_code",
+    "group": "boolean メソッド",
+    "title": "boolean.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON で表現できる値",
+    "description": "serialize=true では復元用コード、false では JSON 出力用コードを返します。function/type/iterator/stream/native は表示文字列になり、元の値を復元できません。循環コンテナは ValueError。",
+    "source": "spoon;\nvalue = true;\nprint [value.to_json_code @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-boolean-to_number",
+    "group": "boolean メソッド",
+    "title": "boolean.to_number",
+    "arguments": "引数なし",
+    "returns": "number",
+    "description": "boolean は 0/1、string は指定形式または既定の数値文字列、binary は最大８バイトを数値へ変換します。形式・変換不能な入力は ValueError、型違反は TypeError です。",
+    "source": "spoon;\nvalue = true;\nprint [value.to_number @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-number-to_string",
+    "group": "number メソッド",
+    "title": "number.to_string",
+    "arguments": "fmt（省略可）",
+    "returns": "string",
+    "description": "表示または指定形式の文字列に変換します。binary は encoding、number は fmt を使います。その他の型は対応しない変換オプションを受け付けません。native の通常の文字列化に失敗しても汎用表現を返します。",
+    "source": "spoon;\nvalue = -12.5;\nprint [value.to_string @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-number-copy",
+    "group": "number メソッド",
+    "title": "number.copy",
+    "arguments": "引数なし",
+    "returns": "self と同じ型の浅いコピー",
+    "description": "浅いコピーを作ります。コンテナ内の要素は共有し、同種コピーでは内容型制約と frozen を保持します。",
+    "source": "spoon;\nvalue = -12.5;\nprint [value.copy @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-number-init",
+    "group": "number メソッド",
+    "title": "number.init",
+    "arguments": "…values（位置引数のみ）",
+    "returns": "初期化された self",
+    "description": "コンストラクタが初期化フレーム内で自動的に呼ぶフックです。通常の既存値の再初期化には使えず、フレーム外・二重初期化は TypeError。例ではコピー型を構築して継承したフックを実行します。",
+    "source": "spoon;\nvalue = -12.5;\ntype \"Example\", \"number\", {;};\nitem = [Example @ 42];\nprint [[type [item]] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-number-init_type",
+    "group": "number メソッド",
+    "title": "number.init_type",
+    "arguments": "引数なし",
+    "returns": "初期化された型オブジェクト",
+    "description": "型定義時に一度呼ばれる初期化フックです。通常の値への直接呼び出しはできません。例では型を定義して継承したフックを実行します。",
+    "source": "spoon;\ntype \"Example\", \"number\", {;};\nprint [[Example] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-number-to_json_code",
+    "group": "number メソッド",
+    "title": "number.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON で表現できる値",
+    "description": "serialize=true では復元用コード、false では JSON 出力用コードを返します。function/type/iterator/stream/native は表示文字列になり、元の値を復元できません。循環コンテナは ValueError。",
+    "source": "spoon;\nvalue = -12.5;\nprint [value.to_json_code @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-number-round",
+    "group": "number メソッド",
+    "title": "number.round",
+    "arguments": "precision=0, mode=\"half_away_from_zero\"",
+    "returns": "number",
+    "description": "小数点以下 precision 桁に丸めます。負の precision は整数部の桁を丸めます。mode は half_away_from_zero・half_towards_zero・half_even。NaN/Infinity はそのまま返します。",
+    "source": "spoon;\nvalue = -12.5;\nprint [value.round @ 0];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-number-int",
+    "group": "number メソッド",
+    "title": "number.int",
+    "arguments": "引数なし",
+    "returns": "number",
+    "description": "小数部を０方向へ切り捨てます。NaN/Infinity は ValueError です。",
+    "source": "spoon;\nvalue = -12.5;\nprint [value.int @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-number-abs",
+    "group": "number メソッド",
+    "title": "number.abs",
+    "arguments": "引数なし",
+    "returns": "number",
+    "description": "数値の絶対値を返します。",
+    "source": "spoon;\nvalue = -12.5;\nprint [value.abs @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-number-to_binary",
+    "group": "number メソッド",
+    "title": "number.to_binary",
+    "arguments": "…options（位置引数のみ）",
+    "returns": "binary",
+    "description": "number または string を binary に変換します。number は signed と big/little または big16/little16/big32/little32/big64/little64 のオプション文字列を指定します。既定は unsigned/little の最小幅。string は文字エンコーディング名を指定します。",
+    "source": "spoon;\nvalue = 42;\nprint [value.to_binary @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-to_string",
+    "group": "string メソッド",
+    "title": "string.to_string",
+    "arguments": "…options（位置引数のみ）",
+    "returns": "string",
+    "description": "表示または指定形式の文字列に変換します。binary は encoding、number は fmt を使います。その他の型は対応しない変換オプションを受け付けません。native の通常の文字列化に失敗しても汎用表現を返します。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.to_string @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-copy",
+    "group": "string メソッド",
+    "title": "string.copy",
+    "arguments": "引数なし",
+    "returns": "self と同じ型の浅いコピー",
+    "description": "浅いコピーを作ります。コンテナ内の要素は共有し、同種コピーでは内容型制約と frozen を保持します。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.copy @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-length",
+    "group": "string メソッド",
+    "title": "string.length",
+    "arguments": "引数なし",
+    "returns": "number（整数）",
+    "description": "要素数を返します。string は Unicode コードポイント数、binary はバイト数、object/namespace は公開された項目数です。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.length @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-is_empty",
+    "group": "string メソッド",
+    "title": "string.is_empty",
+    "arguments": "引数なし",
+    "returns": "boolean",
+    "description": "要素数が０なら true を返します。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.is_empty @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-init",
+    "group": "string メソッド",
+    "title": "string.init",
+    "arguments": "…values（位置引数のみ）",
+    "returns": "初期化された self",
+    "description": "コンストラクタが初期化フレーム内で自動的に呼ぶフックです。通常の既存値の再初期化には使えず、フレーム外・二重初期化は TypeError。例ではコピー型を構築して継承したフックを実行します。",
+    "source": "spoon;\nvalue = \"Spoon\";\ntype \"Example\", \"string\", {;};\nitem = [Example @ \"Spoon\"];\nprint [[type [item]] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-init_type",
+    "group": "string メソッド",
+    "title": "string.init_type",
+    "arguments": "引数なし",
+    "returns": "初期化された型オブジェクト",
+    "description": "型定義時に一度呼ばれる初期化フックです。通常の値への直接呼び出しはできません。例では型を定義して継承したフックを実行します。",
+    "source": "spoon;\ntype \"Example\", \"string\", {;};\nprint [[Example] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-to_json_code",
+    "group": "string メソッド",
+    "title": "string.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON で表現できる値",
+    "description": "serialize=true では復元用コード、false では JSON 出力用コードを返します。function/type/iterator/stream/native は表示文字列になり、元の値を復元できません。循環コンテナは ValueError。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.to_json_code @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-to_iterator",
+    "group": "string メソッド",
+    "title": "string.to_iterator",
+    "arguments": "引数なし",
+    "returns": "iterator",
+    "description": "値を走査する iterator を返します。object/namespace は [key,value]、stream は行を走査します。１回限りの入力を繰り返し走査できるようにする操作ではありません。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [[value.to_iterator @].to_array @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-is_reiterable",
+    "group": "string メソッド",
+    "title": "string.is_reiterable",
+    "arguments": "引数なし",
+    "returns": "boolean",
+    "description": "走査を初めから繰り返せるかを返します。range は true、１回限りの iterator は false です。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.is_reiterable @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-to_array",
+    "group": "string メソッド",
+    "title": "string.to_array",
+    "arguments": "引数なし",
+    "returns": "新しい array",
+    "description": "string は文字列の各文字、binary は各バイト、object/namespace は [key,value] ペアへ変換します。iterator は残りを消費し、stream は残りの行を読みます。異種変換は内容型 any・変更可能です。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.to_array @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-to_binary",
+    "group": "string メソッド",
+    "title": "string.to_binary",
+    "arguments": "…options（位置引数のみ）",
+    "returns": "binary",
+    "description": "number または string を binary に変換します。number は signed と big/little または big16/little16/big32/little32/big64/little64 のオプション文字列を指定します。既定は unsigned/little の最小幅。string は文字エンコーディング名を指定します。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.to_binary @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-to_number",
+    "group": "string メソッド",
+    "title": "string.to_number",
+    "arguments": "fmt（省略可）",
+    "returns": "number",
+    "description": "boolean は 0/1、string は指定形式または既定の数値文字列、binary は最大８バイトを数値へ変換します。形式・変換不能な入力は ValueError、型違反は TypeError です。",
+    "source": "spoon;\nvalue = \"42\";\nprint [value.to_number @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-normalize",
+    "group": "string メソッド",
+    "title": "string.normalize",
+    "arguments": "form=\"NFC\"",
+    "returns": "string",
+    "description": "NFC/NFD/NFKC/NFKD で Unicode 正規化します。省略時のみ NFC。空文字列でも form を検査し、string 以外は TypeError、未知の形式は ValueError です。",
+    "source": "spoon;\nvalue = \"e\\u0301\";\nprint [value.normalize @ \"NFC\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-encode",
+    "group": "string メソッド",
+    "title": "string.encode",
+    "arguments": "encoding=\"unicode_escape\"",
+    "returns": "string",
+    "description": "unicode_escape・html_escape・percent_encode でテキストを符号化します。HTML は構文文字と非 ASCII 文字を数値参照にします。",
+    "source": "spoon;\nvalue = \"<Spoon>\";\nprint [value.encode @ \"html_escape\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-decode",
+    "group": "string メソッド",
+    "title": "string.decode",
+    "arguments": "encoding=\"unicode_escape\"",
+    "returns": "string",
+    "description": "unicode_escape・html_escape・percent_encode を復元します。HTML は９種類の名前付き参照と数値参照。未知の名前は保持し、不正な数値参照は U+FFFD にします。",
+    "source": "spoon;\nvalue = \"&lt;Spoon&gt;\";\nprint [value.decode @ \"html_escape\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-get",
+    "group": "string メソッド",
+    "title": "string.get",
+    "arguments": "index（必須）, default=null",
+    "returns": "要素の値、または default",
+    "description": "要素を取得します。配列・文字列・binary の負の添字は末尾相対です。範囲外・欠如キーでは default を返し、既存の null はそのまま返します。binary の要素は１バイトの binary です。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.get @ 1];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-index",
+    "group": "string メソッド",
+    "title": "string.index",
+    "arguments": "sub（必須）, position=0",
+    "returns": "number（位置、なければ -1）",
+    "description": "position から前方検索します。array は深い等値、string/binary は部分一致です。null の position は末尾を表します。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.index @ \"o\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-index_last",
+    "group": "string メソッド",
+    "title": "string.index_last",
+    "arguments": "sub（必須）, position=null",
+    "returns": "number（位置、なければ -1）",
+    "description": "一致開始位置が position 以下の最後の一致を探します。null は末尾。string は文字位置、binary はバイト位置です。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.index_last @ \"o\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-find",
+    "group": "string メソッド",
+    "title": "string.find",
+    "arguments": "sub（必須）, position=0",
+    "returns": "boolean",
+    "description": "position 以降に一致があるかを返します。array は深い等値、string/binary は部分一致です。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.find @ \"o\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-count",
+    "group": "string メソッド",
+    "title": "string.count",
+    "arguments": "sub（必須）",
+    "returns": "number（整数）",
+    "description": "一致数を返します。string/binary は重ならない部分一致数で、空の検索値の数は length+1 です。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.count @ \"o\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-slice",
+    "group": "string メソッド",
+    "title": "string.slice",
+    "arguments": "start=null, end=null, step=1",
+    "returns": "同じ種類の新しい値",
+    "description": "start 以上 end 未満を step 刻みで抽出します。負の境界と負の step に対応し、範囲外は切り詰めます。step=0 は ValueError です。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.slice @ 1, 4];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-reverse",
+    "group": "string メソッド",
+    "title": "string.reverse",
+    "arguments": "引数なし",
+    "returns": "同じ種類の新しい値",
+    "description": "要素・文字・バイトを逆順にします。元の値は変更しません。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.reverse @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-repeat",
+    "group": "string メソッド",
+    "title": "string.repeat",
+    "arguments": "count（必須）",
+    "returns": "同じ種類の新しい値",
+    "description": "整数 count 回繰り返します。０以下は空。array の要素はコピーせず共有します。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.repeat @ 2];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-chunk",
+    "group": "string メソッド",
+    "title": "string.chunk",
+    "arguments": "size（必須）, padding（省略可）",
+    "returns": "array",
+    "description": "正の整数 size ごとに分割します。末尾の端数も残し、padding を指定した場合は補います。string の padding は１文字、binary は１バイト、array は任意値です。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.chunk @ 2];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-chunk_exact",
+    "group": "string メソッド",
+    "title": "string.chunk_exact",
+    "arguments": "size（必須）",
+    "returns": "array",
+    "description": "正の整数 size ごとに分割し、末尾の端数は捨てます。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.chunk_exact @ 2];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-starts_with",
+    "group": "string メソッド",
+    "title": "string.starts_with",
+    "arguments": "prefix（必須）, position=0",
+    "returns": "boolean",
+    "description": "position から prefix と一致するかを返します。position は有限整数で、明示した null は TypeError です。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.starts_with @ \"Sp\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-ends_with",
+    "group": "string メソッド",
+    "title": "string.ends_with",
+    "arguments": "suffix（必須）, end_position=null",
+    "returns": "boolean",
+    "description": "end_position の直前が suffix と一致するかを返します。null は全長です。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.ends_with @ \"on\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-trim",
+    "group": "string メソッド",
+    "title": "string.trim",
+    "arguments": "chars=null",
+    "returns": "同じ種類の新しい値",
+    "description": "両端から chars の文字集合に含まれる文字を除きます。null は既定の空白集合です。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.trim @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-trim_start",
+    "group": "string メソッド",
+    "title": "string.trim_start",
+    "arguments": "chars=null",
+    "returns": "同じ種類の新しい値",
+    "description": "先頭から chars に含まれる文字を除きます。null は既定の空白集合です。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.trim_start @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-trim_end",
+    "group": "string メソッド",
+    "title": "string.trim_end",
+    "arguments": "chars=null",
+    "returns": "同じ種類の新しい値",
+    "description": "末尾から chars に含まれる文字を除きます。null は既定の空白集合です。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.trim_end @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-remove_prefix",
+    "group": "string メソッド",
+    "title": "string.remove_prefix",
+    "arguments": "prefix（必須）",
+    "returns": "同じ種類の新しい値",
+    "description": "完全一致する接頭辞 prefix を一度だけ除きます。一致しない場合は内容を保ちます。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.remove_prefix @ \"Sp\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-remove_suffix",
+    "group": "string メソッド",
+    "title": "string.remove_suffix",
+    "arguments": "suffix（必須）",
+    "returns": "同じ種類の新しい値",
+    "description": "完全一致する接尾辞 suffix を一度だけ除きます。一致しない場合は内容を保ちます。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.remove_suffix @ \"on\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-replace",
+    "group": "string メソッド",
+    "title": "string.replace",
+    "arguments": "old（必須）, new（必須）, count=null",
+    "returns": "同じ種類の新しい値",
+    "description": "リテラル old を new に置換します。count=null は全件、０は変更なし。count は非負整数です。正規表現は使いません。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.replace @ \"o\", \"0\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-split",
+    "group": "string メソッド",
+    "title": "string.split",
+    "arguments": "separator（必須）, maxsplit=null",
+    "returns": "array",
+    "description": "空でない separator で左から分割します。maxsplit=null は無制限、０は元の値１個の配列です。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.split @ \"o\", 1];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-split_last",
+    "group": "string メソッド",
+    "title": "string.split_last",
+    "arguments": "separator（必須）, maxsplit=null",
+    "returns": "array",
+    "description": "空でない separator で右から分割します。返す配列の要素は元の並び順です。maxsplit は分割回数の上限です。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.split_last @ \"o\", 1];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-partition",
+    "group": "string メソッド",
+    "title": "string.partition",
+    "arguments": "separator（必須）",
+    "returns": "array（３要素）",
+    "description": "最初の separator の前・区切り・後に分けます。区切りがなければ [元の値, 空, 空] です。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.partition @ \"o\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-partition_last",
+    "group": "string メソッド",
+    "title": "string.partition_last",
+    "arguments": "separator（必須）",
+    "returns": "array（３要素）",
+    "description": "最後の separator の前・区切り・後に分けます。区切りがなければ [空, 空, 元の値] です。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.partition_last @ \"o\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-pad_start",
+    "group": "string メソッド",
+    "title": "string.pad_start",
+    "arguments": "width（必須）, fillchar=null",
+    "returns": "同じ種類の新しい値",
+    "description": "幅 width に達するまで先頭を fillchar で埋めます。null はスペース。fillchar は１文字/１バイトです。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.pad_start @ 8, \".\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-pad_end",
+    "group": "string メソッド",
+    "title": "string.pad_end",
+    "arguments": "width（必須）, fillchar=null",
+    "returns": "同じ種類の新しい値",
+    "description": "幅 width に達するまで末尾を fillchar で埋めます。元の長さより小さい width では切り詰めません。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.pad_end @ 8, \".\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-center",
+    "group": "string メソッド",
+    "title": "string.center",
+    "arguments": "width（必須）, fillchar=null",
+    "returns": "同じ種類の新しい値",
+    "description": "幅 width の中央に配置します。余りが奇数で幅も奇数なら左に１つ多く、それ以外は右に１つ多く置きます。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.center @ 8, \".\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-lower",
+    "group": "string メソッド",
+    "title": "string.lower",
+    "arguments": "引数なし",
+    "returns": "同じ種類の新しい値",
+    "description": "小文字へ変換します。string は Unicode、binary は ASCII の A–Z のみを変換します。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.lower @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-string-upper",
+    "group": "string メソッド",
+    "title": "string.upper",
+    "arguments": "引数なし",
+    "returns": "同じ種類の新しい値",
+    "description": "大文字へ変換します。string は Unicode、binary は ASCII の a–z のみを変換します。",
+    "source": "spoon;\nvalue = \"Spoon\";\nprint [value.upper @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-to_string",
+    "group": "binary メソッド",
+    "title": "binary.to_string",
+    "arguments": "encoding=\"byte_escape\"",
+    "returns": "string",
+    "description": "表示または指定形式の文字列に変換します。binary は encoding、number は fmt を使います。その他の型は対応しない変換オプションを受け付けません。native の通常の文字列化に失敗しても汎用表現を返します。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.to_string @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-copy",
+    "group": "binary メソッド",
+    "title": "binary.copy",
+    "arguments": "引数なし",
+    "returns": "self と同じ型の浅いコピー",
+    "description": "浅いコピーを作ります。コンテナ内の要素は共有し、同種コピーでは内容型制約と frozen を保持します。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.copy @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-length",
+    "group": "binary メソッド",
+    "title": "binary.length",
+    "arguments": "引数なし",
+    "returns": "number（整数）",
+    "description": "要素数を返します。string は Unicode コードポイント数、binary はバイト数、object/namespace は公開された項目数です。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.length @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-is_empty",
+    "group": "binary メソッド",
+    "title": "binary.is_empty",
+    "arguments": "引数なし",
+    "returns": "boolean",
+    "description": "要素数が０なら true を返します。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.is_empty @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-init",
+    "group": "binary メソッド",
+    "title": "binary.init",
+    "arguments": "…values（位置引数のみ）",
+    "returns": "初期化された self",
+    "description": "コンストラクタが初期化フレーム内で自動的に呼ぶフックです。通常の既存値の再初期化には使えず、フレーム外・二重初期化は TypeError。例ではコピー型を構築して継承したフックを実行します。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\ntype \"Example\", \"binary\", {;};\nitem = [Example @ \"abc\"];\nprint [[type [item]] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-init_type",
+    "group": "binary メソッド",
+    "title": "binary.init_type",
+    "arguments": "引数なし",
+    "returns": "初期化された型オブジェクト",
+    "description": "型定義時に一度呼ばれる初期化フックです。通常の値への直接呼び出しはできません。例では型を定義して継承したフックを実行します。",
+    "source": "spoon;\ntype \"Example\", \"binary\", {;};\nprint [[Example] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-to_json_code",
+    "group": "binary メソッド",
+    "title": "binary.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON で表現できる値",
+    "description": "serialize=true では復元用コード、false では JSON 出力用コードを返します。function/type/iterator/stream/native は表示文字列になり、元の値を復元できません。循環コンテナは ValueError。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.to_json_code @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-to_iterator",
+    "group": "binary メソッド",
+    "title": "binary.to_iterator",
+    "arguments": "引数なし",
+    "returns": "iterator",
+    "description": "値を走査する iterator を返します。object/namespace は [key,value]、stream は行を走査します。１回限りの入力を繰り返し走査できるようにする操作ではありません。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [[value.to_iterator @].to_array @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-is_reiterable",
+    "group": "binary メソッド",
+    "title": "binary.is_reiterable",
+    "arguments": "引数なし",
+    "returns": "boolean",
+    "description": "走査を初めから繰り返せるかを返します。range は true、１回限りの iterator は false です。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.is_reiterable @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-to_array",
+    "group": "binary メソッド",
+    "title": "binary.to_array",
+    "arguments": "引数なし",
+    "returns": "新しい array",
+    "description": "string は文字列の各文字、binary は各バイト、object/namespace は [key,value] ペアへ変換します。iterator は残りを消費し、stream は残りの行を読みます。異種変換は内容型 any・変更可能です。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.to_array @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-to_number",
+    "group": "binary メソッド",
+    "title": "binary.to_number",
+    "arguments": "…options（位置引数のみ）",
+    "returns": "number",
+    "description": "boolean は 0/1、string は指定形式または既定の数値文字列、binary は最大８バイトを数値へ変換します。形式・変換不能な入力は ValueError、型違反は TypeError です。",
+    "source": "spoon;\nvalue = [binary @ \"\\x2a\"];\nprint [value.to_number @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-get",
+    "group": "binary メソッド",
+    "title": "binary.get",
+    "arguments": "index（必須）, default=null",
+    "returns": "要素の値、または default",
+    "description": "要素を取得します。配列・文字列・binary の負の添字は末尾相対です。範囲外・欠如キーでは default を返し、既存の null はそのまま返します。binary の要素は１バイトの binary です。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.get @ 1];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-index",
+    "group": "binary メソッド",
+    "title": "binary.index",
+    "arguments": "sub（必須）, position=0",
+    "returns": "number（位置、なければ -1）",
+    "description": "position から前方検索します。array は深い等値、string/binary は部分一致です。null の position は末尾を表します。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.index @ \"o\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-index_last",
+    "group": "binary メソッド",
+    "title": "binary.index_last",
+    "arguments": "sub（必須）, position=null",
+    "returns": "number（位置、なければ -1）",
+    "description": "一致開始位置が position 以下の最後の一致を探します。null は末尾。string は文字位置、binary はバイト位置です。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.index_last @ \"o\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-find",
+    "group": "binary メソッド",
+    "title": "binary.find",
+    "arguments": "sub（必須）, position=0",
+    "returns": "boolean",
+    "description": "position 以降に一致があるかを返します。array は深い等値、string/binary は部分一致です。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.find @ \"o\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-count",
+    "group": "binary メソッド",
+    "title": "binary.count",
+    "arguments": "sub（必須）",
+    "returns": "number（整数）",
+    "description": "一致数を返します。string/binary は重ならない部分一致数で、空の検索値の数は length+1 です。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.count @ \"o\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-slice",
+    "group": "binary メソッド",
+    "title": "binary.slice",
+    "arguments": "start=null, end=null, step=1",
+    "returns": "同じ種類の新しい値",
+    "description": "start 以上 end 未満を step 刻みで抽出します。負の境界と負の step に対応し、範囲外は切り詰めます。step=0 は ValueError です。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.slice @ 1, 4];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-reverse",
+    "group": "binary メソッド",
+    "title": "binary.reverse",
+    "arguments": "引数なし",
+    "returns": "同じ種類の新しい値",
+    "description": "要素・文字・バイトを逆順にします。元の値は変更しません。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.reverse @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-repeat",
+    "group": "binary メソッド",
+    "title": "binary.repeat",
+    "arguments": "count（必須）",
+    "returns": "同じ種類の新しい値",
+    "description": "整数 count 回繰り返します。０以下は空。array の要素はコピーせず共有します。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.repeat @ 2];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-chunk",
+    "group": "binary メソッド",
+    "title": "binary.chunk",
+    "arguments": "size（必須）, padding（省略可）",
+    "returns": "array",
+    "description": "正の整数 size ごとに分割します。末尾の端数も残し、padding を指定した場合は補います。string の padding は１文字、binary は１バイト、array は任意値です。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.chunk @ 2];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-chunk_exact",
+    "group": "binary メソッド",
+    "title": "binary.chunk_exact",
+    "arguments": "size（必須）",
+    "returns": "array",
+    "description": "正の整数 size ごとに分割し、末尾の端数は捨てます。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.chunk_exact @ 2];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-starts_with",
+    "group": "binary メソッド",
+    "title": "binary.starts_with",
+    "arguments": "prefix（必須）, position=0",
+    "returns": "boolean",
+    "description": "position から prefix と一致するかを返します。position は有限整数で、明示した null は TypeError です。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.starts_with @ \"Sp\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-ends_with",
+    "group": "binary メソッド",
+    "title": "binary.ends_with",
+    "arguments": "suffix（必須）, end_position=null",
+    "returns": "boolean",
+    "description": "end_position の直前が suffix と一致するかを返します。null は全長です。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.ends_with @ \"on\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-trim",
+    "group": "binary メソッド",
+    "title": "binary.trim",
+    "arguments": "chars=null",
+    "returns": "同じ種類の新しい値",
+    "description": "両端から chars の文字集合に含まれる文字を除きます。null は既定の空白集合です。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.trim @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-trim_start",
+    "group": "binary メソッド",
+    "title": "binary.trim_start",
+    "arguments": "chars=null",
+    "returns": "同じ種類の新しい値",
+    "description": "先頭から chars に含まれる文字を除きます。null は既定の空白集合です。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.trim_start @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-trim_end",
+    "group": "binary メソッド",
+    "title": "binary.trim_end",
+    "arguments": "chars=null",
+    "returns": "同じ種類の新しい値",
+    "description": "末尾から chars に含まれる文字を除きます。null は既定の空白集合です。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.trim_end @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-remove_prefix",
+    "group": "binary メソッド",
+    "title": "binary.remove_prefix",
+    "arguments": "prefix（必須）",
+    "returns": "同じ種類の新しい値",
+    "description": "完全一致する接頭辞 prefix を一度だけ除きます。一致しない場合は内容を保ちます。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.remove_prefix @ \"Sp\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-remove_suffix",
+    "group": "binary メソッド",
+    "title": "binary.remove_suffix",
+    "arguments": "suffix（必須）",
+    "returns": "同じ種類の新しい値",
+    "description": "完全一致する接尾辞 suffix を一度だけ除きます。一致しない場合は内容を保ちます。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.remove_suffix @ \"on\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-replace",
+    "group": "binary メソッド",
+    "title": "binary.replace",
+    "arguments": "old（必須）, new（必須）, count=null",
+    "returns": "同じ種類の新しい値",
+    "description": "リテラル old を new に置換します。count=null は全件、０は変更なし。count は非負整数です。正規表現は使いません。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.replace @ \"o\", \"0\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-split",
+    "group": "binary メソッド",
+    "title": "binary.split",
+    "arguments": "separator（必須）, maxsplit=null",
+    "returns": "array",
+    "description": "空でない separator で左から分割します。maxsplit=null は無制限、０は元の値１個の配列です。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.split @ \"o\", 1];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-split_last",
+    "group": "binary メソッド",
+    "title": "binary.split_last",
+    "arguments": "separator（必須）, maxsplit=null",
+    "returns": "array",
+    "description": "空でない separator で右から分割します。返す配列の要素は元の並び順です。maxsplit は分割回数の上限です。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.split_last @ \"o\", 1];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-partition",
+    "group": "binary メソッド",
+    "title": "binary.partition",
+    "arguments": "separator（必須）",
+    "returns": "array（３要素）",
+    "description": "最初の separator の前・区切り・後に分けます。区切りがなければ [元の値, 空, 空] です。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.partition @ \"o\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-partition_last",
+    "group": "binary メソッド",
+    "title": "binary.partition_last",
+    "arguments": "separator（必須）",
+    "returns": "array（３要素）",
+    "description": "最後の separator の前・区切り・後に分けます。区切りがなければ [空, 空, 元の値] です。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.partition_last @ \"o\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-pad_start",
+    "group": "binary メソッド",
+    "title": "binary.pad_start",
+    "arguments": "width（必須）, fillchar=null",
+    "returns": "同じ種類の新しい値",
+    "description": "幅 width に達するまで先頭を fillchar で埋めます。null はスペース。fillchar は１文字/１バイトです。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.pad_start @ 8, \".\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-pad_end",
+    "group": "binary メソッド",
+    "title": "binary.pad_end",
+    "arguments": "width（必須）, fillchar=null",
+    "returns": "同じ種類の新しい値",
+    "description": "幅 width に達するまで末尾を fillchar で埋めます。元の長さより小さい width では切り詰めません。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.pad_end @ 8, \".\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-center",
+    "group": "binary メソッド",
+    "title": "binary.center",
+    "arguments": "width（必須）, fillchar=null",
+    "returns": "同じ種類の新しい値",
+    "description": "幅 width の中央に配置します。余りが奇数で幅も奇数なら左に１つ多く、それ以外は右に１つ多く置きます。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.center @ 8, \".\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-lower",
+    "group": "binary メソッド",
+    "title": "binary.lower",
+    "arguments": "引数なし",
+    "returns": "同じ種類の新しい値",
+    "description": "小文字へ変換します。string は Unicode、binary は ASCII の A–Z のみを変換します。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.lower @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-binary-upper",
+    "group": "binary メソッド",
+    "title": "binary.upper",
+    "arguments": "引数なし",
+    "returns": "同じ種類の新しい値",
+    "description": "大文字へ変換します。string は Unicode、binary は ASCII の a–z のみを変換します。",
+    "source": "spoon;\nvalue = [binary @ \"Spoon\"];\nprint [value.upper @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-to_string",
+    "group": "array メソッド",
+    "title": "array.to_string",
+    "arguments": "…options（位置引数のみ）",
+    "returns": "string",
+    "description": "表示または指定形式の文字列に変換します。binary は encoding、number は fmt を使います。その他の型は対応しない変換オプションを受け付けません。native の通常の文字列化に失敗しても汎用表現を返します。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.to_string @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-copy",
+    "group": "array メソッド",
+    "title": "array.copy",
+    "arguments": "引数なし",
+    "returns": "self と同じ型の浅いコピー",
+    "description": "浅いコピーを作ります。コンテナ内の要素は共有し、同種コピーでは内容型制約と frozen を保持します。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.copy @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-length",
+    "group": "array メソッド",
+    "title": "array.length",
+    "arguments": "引数なし",
+    "returns": "number（整数）",
+    "description": "要素数を返します。string は Unicode コードポイント数、binary はバイト数、object/namespace は公開された項目数です。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.length @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-is_empty",
+    "group": "array メソッド",
+    "title": "array.is_empty",
+    "arguments": "引数なし",
+    "returns": "boolean",
+    "description": "要素数が０なら true を返します。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.is_empty @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-set_type",
+    "group": "array メソッド",
+    "title": "array.set_type",
+    "arguments": "…types（位置引数のみ）",
+    "returns": "self",
+    "description": "array/object の内容型制約や frozen、namespace の変数別制約、ユーザー型の frozen を設定します。既存内容も検査し、失敗時は元の制約と内容を保ちます。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nvalue.set_type(\"number\");\nprint \"constraint set\";\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-init",
+    "group": "array メソッド",
+    "title": "array.init",
+    "arguments": "…values（位置引数のみ）",
+    "returns": "初期化された self",
+    "description": "コンストラクタが初期化フレーム内で自動的に呼ぶフックです。通常の既存値の再初期化には使えず、フレーム外・二重初期化は TypeError。例ではコピー型を構築して継承したフックを実行します。",
+    "source": "spoon;\nvalue = [3, 1, 2];\ntype \"Example\", \"array\", {;};\nitem = [Example @ [1, 2]];\nprint [[type [item]] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-init_type",
+    "group": "array メソッド",
+    "title": "array.init_type",
+    "arguments": "引数なし",
+    "returns": "初期化された型オブジェクト",
+    "description": "型定義時に一度呼ばれる初期化フックです。通常の値への直接呼び出しはできません。例では型を定義して継承したフックを実行します。",
+    "source": "spoon;\ntype \"Example\", \"array\", {;};\nprint [[Example] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-to_json_code",
+    "group": "array メソッド",
+    "title": "array.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON で表現できる値",
+    "description": "serialize=true では復元用コード、false では JSON 出力用コードを返します。function/type/iterator/stream/native は表示文字列になり、元の値を復元できません。循環コンテナは ValueError。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.to_json_code @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-to_iterator",
+    "group": "array メソッド",
+    "title": "array.to_iterator",
+    "arguments": "引数なし",
+    "returns": "iterator",
+    "description": "値を走査する iterator を返します。object/namespace は [key,value]、stream は行を走査します。１回限りの入力を繰り返し走査できるようにする操作ではありません。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [[value.to_iterator @].to_array @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-is_reiterable",
+    "group": "array メソッド",
+    "title": "array.is_reiterable",
+    "arguments": "引数なし",
+    "returns": "boolean",
+    "description": "走査を初めから繰り返せるかを返します。range は true、１回限りの iterator は false です。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.is_reiterable @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-to_object",
+    "group": "array メソッド",
+    "title": "array.to_object",
+    "arguments": "引数なし",
+    "returns": "新しい object",
+    "description": "[key,value] ペアの列を object に変換します。namespace はその値をコピーします。異種変換は内容型 any・変更可能です。",
+    "source": "spoon;\nvalue = [[\"\", \"a\", 1], [\"\", \"b\", 2]];\nprint [value.to_object @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-get",
+    "group": "array メソッド",
+    "title": "array.get",
+    "arguments": "index（必須）, default=null",
+    "returns": "要素の値、または default",
+    "description": "要素を取得します。配列・文字列・binary の負の添字は末尾相対です。範囲外・欠如キーでは default を返し、既存の null はそのまま返します。binary の要素は１バイトの binary です。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.get @ 1];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-index",
+    "group": "array メソッド",
+    "title": "array.index",
+    "arguments": "value（必須）, position=0",
+    "returns": "number（位置、なければ -1）",
+    "description": "position から前方検索します。array は深い等値、string/binary は部分一致です。null の position は末尾を表します。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.index @ 1];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-index_last",
+    "group": "array メソッド",
+    "title": "array.index_last",
+    "arguments": "value（必須）, position=null",
+    "returns": "number（位置、なければ -1）",
+    "description": "一致開始位置が position 以下の最後の一致を探します。null は末尾。string は文字位置、binary はバイト位置です。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.index_last @ 1];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-find",
+    "group": "array メソッド",
+    "title": "array.find",
+    "arguments": "value（必須）, position=0",
+    "returns": "boolean",
+    "description": "position 以降に一致があるかを返します。array は深い等値、string/binary は部分一致です。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.find @ 1];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-count",
+    "group": "array メソッド",
+    "title": "array.count",
+    "arguments": "value（必須）",
+    "returns": "number（整数）",
+    "description": "一致数を返します。string/binary は重ならない部分一致数で、空の検索値の数は length+1 です。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.count @ 1];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-slice",
+    "group": "array メソッド",
+    "title": "array.slice",
+    "arguments": "start=null, end=null, step=1",
+    "returns": "同じ種類の新しい値",
+    "description": "start 以上 end 未満を step 刻みで抽出します。負の境界と負の step に対応し、範囲外は切り詰めます。step=0 は ValueError です。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.slice @ 1, 4];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-reverse",
+    "group": "array メソッド",
+    "title": "array.reverse",
+    "arguments": "引数なし",
+    "returns": "同じ種類の新しい値",
+    "description": "要素・文字・バイトを逆順にします。元の値は変更しません。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.reverse @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-repeat",
+    "group": "array メソッド",
+    "title": "array.repeat",
+    "arguments": "count（必須）",
+    "returns": "同じ種類の新しい値",
+    "description": "整数 count 回繰り返します。０以下は空。array の要素はコピーせず共有します。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.repeat @ 2];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-chunk",
+    "group": "array メソッド",
+    "title": "array.chunk",
+    "arguments": "size（必須）, padding（省略可）",
+    "returns": "array",
+    "description": "正の整数 size ごとに分割します。末尾の端数も残し、padding を指定した場合は補います。string の padding は１文字、binary は１バイト、array は任意値です。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.chunk @ 2];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-chunk_exact",
+    "group": "array メソッド",
+    "title": "array.chunk_exact",
+    "arguments": "size（必須）",
+    "returns": "array",
+    "description": "正の整数 size ごとに分割し、末尾の端数は捨てます。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.chunk_exact @ 2];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-sort",
+    "group": "array メソッド",
+    "title": "array.sort",
+    "arguments": "compare（省略可）",
+    "returns": "新しい array",
+    "description": "安定ソートを行います。compare は２引数で負/零/正の number を返し、一貫した順序を定義する必要があります。省略時は <=>。元の配列を変更しません。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.sort @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-map",
+    "group": "array メソッド",
+    "title": "array.map",
+    "arguments": "callback（必須）",
+    "returns": "新しい array",
+    "description": "callback に要素を１つずつ渡し、返値を集めます。",
+    "source": "spoon;\nvalue = [3, 1, 2];\ncallback = def (item) {\n    return [item] * 2;\n};\nprint [value.map @ [callback]];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-filter",
+    "group": "array メソッド",
+    "title": "array.filter",
+    "arguments": "callback（必須）",
+    "returns": "新しい array",
+    "description": "callback が boolean の true を返す要素を残します。",
+    "source": "spoon;\nvalue = [3, 1, 2];\ncallback = def (item) {\n    return [item] > 1;\n};\nprint [value.filter @ [callback]];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-each",
+    "group": "array メソッド",
+    "title": "array.each",
+    "arguments": "callback（必須）",
+    "returns": "最後の callback の値、空なら null",
+    "description": "callback に要素を１つずつ渡します。配列自体を更新する操作ではありません。",
+    "source": "spoon;\nvalue = [3, 1, 2];\ncallback = def (item) {\n    print [item];\n};\nprint [value.each @ [callback]];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-join",
+    "group": "array メソッド",
+    "title": "array.join",
+    "arguments": "separator=\"\"",
+    "returns": "string",
+    "description": "各要素の表示文字列を separator で結合します。separator は string が必須で、省略時だけ空文字列です。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.join @ \",\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-push",
+    "group": "array メソッド",
+    "title": "array.push",
+    "arguments": "value（必須）",
+    "returns": "self",
+    "description": "末尾へ value を追加します。型制約・凍結を検査します。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.push @ 4];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-insert",
+    "group": "array メソッド",
+    "title": "array.insert",
+    "arguments": "value（必須）, index=0",
+    "returns": "self",
+    "description": "index の位置に value を挿入します。index=length は末尾挿入、既定は０です。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.insert @ 9, 1];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-remove",
+    "group": "array メソッド",
+    "title": "array.remove",
+    "arguments": "index=0",
+    "returns": "削除した値。object の欠如キーでは default",
+    "description": "array は index の要素、object は key の値を削除して返します。凍結を先に検査し、失敗時は内容を変更しません。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.remove @ 1];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-extend",
+    "group": "array メソッド",
+    "title": "array.extend",
+    "arguments": "other（必須）, index=null",
+    "returns": "self",
+    "description": "other の要素を index に挿入します。null は末尾。採用する全要素を検査してから反映します。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.extend @ [4, 5]];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-delete",
+    "group": "array メソッド",
+    "title": "array.delete",
+    "arguments": "start=null, end=null",
+    "returns": "self",
+    "description": "array は start 以上 end 未満、object は指定 key を削除します。object のキー欠如は KeyError。凍結 object はキーの有無より先に TypeError です。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.delete @ 0, 1];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-pop",
+    "group": "array メソッド",
+    "title": "array.pop",
+    "arguments": "引数なし",
+    "returns": "削除した末尾の値",
+    "description": "末尾の要素を削除します。凍結は TypeError、空の変更可能な配列は IndexError です。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.pop @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-clear",
+    "group": "array メソッド",
+    "title": "array.clear",
+    "arguments": "引数なし",
+    "returns": "self",
+    "description": "全項目を削除します。凍結値は TypeError です。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.clear @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-sum",
+    "group": "array メソッド",
+    "title": "array.sum",
+    "arguments": "引数なし",
+    "returns": "number",
+    "description": "number 要素の合計を返します。空配列は０です。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.sum @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-min",
+    "group": "array メソッド",
+    "title": "array.min",
+    "arguments": "引数なし",
+    "returns": "number",
+    "description": "number 要素の最小値。空配列は ValueError です。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.min @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-array-max",
+    "group": "array メソッド",
+    "title": "array.max",
+    "arguments": "引数なし",
+    "returns": "number",
+    "description": "number 要素の最大値。空配列は ValueError です。",
+    "source": "spoon;\nvalue = [3, 1, 2];\nprint [value.max @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-to_string",
+    "group": "object メソッド",
+    "title": "object.to_string",
+    "arguments": "…options（位置引数のみ）",
+    "returns": "string",
+    "description": "表示または指定形式の文字列に変換します。binary は encoding、number は fmt を使います。その他の型は対応しない変換オプションを受け付けません。native の通常の文字列化に失敗しても汎用表現を返します。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.to_string @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-copy",
+    "group": "object メソッド",
+    "title": "object.copy",
+    "arguments": "引数なし",
+    "returns": "self と同じ型の浅いコピー",
+    "description": "浅いコピーを作ります。コンテナ内の要素は共有し、同種コピーでは内容型制約と frozen を保持します。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.copy @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-length",
+    "group": "object メソッド",
+    "title": "object.length",
+    "arguments": "引数なし",
+    "returns": "number（整数）",
+    "description": "要素数を返します。string は Unicode コードポイント数、binary はバイト数、object/namespace は公開された項目数です。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.length @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-is_empty",
+    "group": "object メソッド",
+    "title": "object.is_empty",
+    "arguments": "引数なし",
+    "returns": "boolean",
+    "description": "要素数が０なら true を返します。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.is_empty @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-set_type",
+    "group": "object メソッド",
+    "title": "object.set_type",
+    "arguments": "…types（位置引数のみ）",
+    "returns": "self",
+    "description": "array/object の内容型制約や frozen、namespace の変数別制約、ユーザー型の frozen を設定します。既存内容も検査し、失敗時は元の制約と内容を保ちます。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nvalue.set_type([\"\", \"string\", \"number\"]);\nprint \"constraint set\";\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-init",
+    "group": "object メソッド",
+    "title": "object.init",
+    "arguments": "…values（位置引数のみ）",
+    "returns": "初期化された self",
+    "description": "コンストラクタが初期化フレーム内で自動的に呼ぶフックです。通常の既存値の再初期化には使えず、フレーム外・二重初期化は TypeError。例ではコピー型を構築して継承したフックを実行します。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\ntype \"Example\", \"object\", {;};\nitem = [Example @ {a: 1}];\nprint [[type [item]] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-init_type",
+    "group": "object メソッド",
+    "title": "object.init_type",
+    "arguments": "引数なし",
+    "returns": "初期化された型オブジェクト",
+    "description": "型定義時に一度呼ばれる初期化フックです。通常の値への直接呼び出しはできません。例では型を定義して継承したフックを実行します。",
+    "source": "spoon;\ntype \"Example\", \"object\", {;};\nprint [[Example] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-to_json_code",
+    "group": "object メソッド",
+    "title": "object.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON で表現できる値",
+    "description": "serialize=true では復元用コード、false では JSON 出力用コードを返します。function/type/iterator/stream/native は表示文字列になり、元の値を復元できません。循環コンテナは ValueError。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.to_json_code @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-to_iterator",
+    "group": "object メソッド",
+    "title": "object.to_iterator",
+    "arguments": "引数なし",
+    "returns": "iterator",
+    "description": "値を走査する iterator を返します。object/namespace は [key,value]、stream は行を走査します。１回限りの入力を繰り返し走査できるようにする操作ではありません。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [[value.to_iterator @].to_array @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-is_reiterable",
+    "group": "object メソッド",
+    "title": "object.is_reiterable",
+    "arguments": "引数なし",
+    "returns": "boolean",
+    "description": "走査を初めから繰り返せるかを返します。range は true、１回限りの iterator は false です。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.is_reiterable @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-to_array",
+    "group": "object メソッド",
+    "title": "object.to_array",
+    "arguments": "引数なし",
+    "returns": "新しい array",
+    "description": "string は文字列の各文字、binary は各バイト、object/namespace は [key,value] ペアへ変換します。iterator は残りを消費し、stream は残りの行を読みます。異種変換は内容型 any・変更可能です。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.to_array @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-get",
+    "group": "object メソッド",
+    "title": "object.get",
+    "arguments": "key（必須）, default=null",
+    "returns": "要素の値、または default",
+    "description": "要素を取得します。配列・文字列・binary の負の添字は末尾相対です。範囲外・欠如キーでは default を返し、既存の null はそのまま返します。binary の要素は１バイトの binary です。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.get @ \"name\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-has_key",
+    "group": "object メソッド",
+    "title": "object.has_key",
+    "arguments": "key（必須）",
+    "returns": "boolean",
+    "description": "string の key が存在するかを返します。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.has_key @ \"name\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-set_default",
+    "group": "object メソッド",
+    "title": "object.set_default",
+    "arguments": "key（必須）, value（必須）",
+    "returns": "既存値、または追加した value",
+    "description": "key がない場合だけ value を格納します。既存の null も定義済みとして扱います。既存キーでは新しい値の型検査や書き込みをしません。value 自体の評価は常に行います。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.set_default @ \"language\", \"JSON\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-remove",
+    "group": "object メソッド",
+    "title": "object.remove",
+    "arguments": "key（必須）, default=null",
+    "returns": "削除した値。object の欠如キーでは default",
+    "description": "array は index の要素、object は key の値を削除して返します。凍結を先に検査し、失敗時は内容を変更しません。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.remove @ \"name\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-delete",
+    "group": "object メソッド",
+    "title": "object.delete",
+    "arguments": "key（必須）",
+    "returns": "self",
+    "description": "array は start 以上 end 未満、object は指定 key を削除します。object のキー欠如は KeyError。凍結 object はキーの有無より先に TypeError です。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.delete @ \"name\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-update",
+    "group": "object メソッド",
+    "title": "object.update",
+    "arguments": "iterable（必須）",
+    "returns": "self",
+    "description": "ペア列または string キーの iterable で更新します。キーだけなら null、同じキーは右優先。全検証後に反映し、入力の消費や副作用は巻き戻しません。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.update @ {year: 2027}];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-keys_equal",
+    "group": "object メソッド",
+    "title": "object.keys_equal",
+    "arguments": "other（必須）",
+    "returns": "boolean",
+    "description": "値と順序を無視し、キー集合が等しいかを返します。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.keys_equal @ {name: null, year: null}];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-is_subset",
+    "group": "object メソッド",
+    "title": "object.is_subset",
+    "arguments": "other（必須）",
+    "returns": "boolean",
+    "description": "self の全キーが other に含まれるかを返します。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.is_subset @ {name: null, year: null, other: null}];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-is_superset",
+    "group": "object メソッド",
+    "title": "object.is_superset",
+    "arguments": "other（必須）",
+    "returns": "boolean",
+    "description": "other の全キーが self に含まれるかを返します。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.is_superset @ {name: null}];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-is_disjoint",
+    "group": "object メソッド",
+    "title": "object.is_disjoint",
+    "arguments": "other（必須）",
+    "returns": "boolean",
+    "description": "other と共通キーがないかを返します。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.is_disjoint @ {other: null}];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-union",
+    "group": "object メソッド",
+    "title": "object.union",
+    "arguments": "…others（位置引数のみ）",
+    "returns": "新しい object",
+    "description": "キーの和集合を返します。重複するキーの値は左優先です。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.union @ {other: 1}];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-union_update",
+    "group": "object メソッド",
+    "title": "object.union_update",
+    "arguments": "…others（位置引数のみ）",
+    "returns": "self",
+    "description": "和集合で更新します。既存キーの値を優先します。採用する値を全検証してから反映します。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.union_update @ {other: 1}];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-intersection",
+    "group": "object メソッド",
+    "title": "object.intersection",
+    "arguments": "…others（位置引数のみ）",
+    "returns": "新しい object",
+    "description": "全入力に共通するキーと self の値を返します。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.intersection @ {name: null}];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-intersection_update",
+    "group": "object メソッド",
+    "title": "object.intersection_update",
+    "arguments": "…others（位置引数のみ）",
+    "returns": "self",
+    "description": "全入力に共通するキーだけを残します。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.intersection_update @ {name: null}];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-difference",
+    "group": "object メソッド",
+    "title": "object.difference",
+    "arguments": "…others（位置引数のみ）",
+    "returns": "新しい object",
+    "description": "相手のキーを除いた値を返します。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.difference @ {name: null}];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-difference_update",
+    "group": "object メソッド",
+    "title": "object.difference_update",
+    "arguments": "…others（位置引数のみ）",
+    "returns": "self",
+    "description": "相手のキーを除きます。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.difference_update @ {name: null}];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-symmetric_difference",
+    "group": "object メソッド",
+    "title": "object.symmetric_difference",
+    "arguments": "other（必須）",
+    "returns": "新しい object",
+    "description": "一方だけに存在するキーを返します。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.symmetric_difference @ {year: null, other: 1}];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-symmetric_difference_update",
+    "group": "object メソッド",
+    "title": "object.symmetric_difference_update",
+    "arguments": "other（必須）",
+    "returns": "self",
+    "description": "片方だけにあるキーを残して更新します。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.symmetric_difference_update @ {year: null, other: 1}];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-keys",
+    "group": "object メソッド",
+    "title": "object.keys",
+    "arguments": "引数なし",
+    "returns": "新しい array",
+    "description": "キーを配列で返します。ライブビューではありません。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.keys @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-values",
+    "group": "object メソッド",
+    "title": "object.values",
+    "arguments": "引数なし",
+    "returns": "新しい array",
+    "description": "値を配列で返します。ライブビューではありません。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.values @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-items",
+    "group": "object メソッド",
+    "title": "object.items",
+    "arguments": "引数なし",
+    "returns": "新しい array",
+    "description": "[key,value] ペアを配列で返します。ライブビューではありません。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.items @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-object-clear",
+    "group": "object メソッド",
+    "title": "object.clear",
+    "arguments": "引数なし",
+    "returns": "self",
+    "description": "全項目を削除します。凍結値は TypeError です。",
+    "source": "spoon;\nvalue = {name: \"Spoon\", year: 2026};\nprint [value.clear @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-namespace-to_string",
+    "group": "namespace メソッド",
+    "title": "namespace.to_string",
+    "arguments": "…options（位置引数のみ）",
+    "returns": "string",
+    "description": "表示または指定形式の文字列に変換します。binary は encoding、number は fmt を使います。その他の型は対応しない変換オプションを受け付けません。native の通常の文字列化に失敗しても汎用表現を返します。",
+    "source": "spoon;\nvalue = [namespace @ {name: \"Spoon\"}];\nprint [value.to_string @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-namespace-copy",
+    "group": "namespace メソッド",
+    "title": "namespace.copy",
+    "arguments": "引数なし",
+    "returns": "self と同じ型の浅いコピー",
+    "description": "浅いコピーを作ります。コンテナ内の要素は共有し、同種コピーでは内容型制約と frozen を保持します。",
+    "source": "spoon;\nvalue = [namespace @ {name: \"Spoon\"}];\nprint [value.copy @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-namespace-length",
+    "group": "namespace メソッド",
+    "title": "namespace.length",
+    "arguments": "引数なし",
+    "returns": "number（整数）",
+    "description": "要素数を返します。string は Unicode コードポイント数、binary はバイト数、object/namespace は公開された項目数です。",
+    "source": "spoon;\nvalue = [namespace @ {name: \"Spoon\"}];\nprint [value.length @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-namespace-set_type",
+    "group": "namespace メソッド",
+    "title": "namespace.set_type",
+    "arguments": "…types（位置引数のみ）",
+    "returns": "self",
+    "description": "array/object の内容型制約や frozen、namespace の変数別制約、ユーザー型の frozen を設定します。既存内容も検査し、失敗時は元の制約と内容を保ちます。",
+    "source": "spoon;\nvalue = [namespace @ {name: \"Spoon\"}];\nvalue.set_type({name: \"string\"});\nprint \"constraint set\";\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-namespace-init",
+    "group": "namespace メソッド",
+    "title": "namespace.init",
+    "arguments": "…values（位置引数のみ）",
+    "returns": "初期化された self",
+    "description": "コンストラクタが初期化フレーム内で自動的に呼ぶフックです。通常の既存値の再初期化には使えず、フレーム外・二重初期化は TypeError。例ではコピー型を構築して継承したフックを実行します。",
+    "source": "spoon;\nvalue = [namespace @ {name: \"Spoon\"}];\ntype \"Example\", \"namespace\", {;};\nitem = [Example @ {a: 1}];\nprint [[type [item]] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-namespace-init_type",
+    "group": "namespace メソッド",
+    "title": "namespace.init_type",
+    "arguments": "引数なし",
+    "returns": "初期化された型オブジェクト",
+    "description": "型定義時に一度呼ばれる初期化フックです。通常の値への直接呼び出しはできません。例では型を定義して継承したフックを実行します。",
+    "source": "spoon;\ntype \"Example\", \"namespace\", {;};\nprint [[Example] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-namespace-to_json_code",
+    "group": "namespace メソッド",
+    "title": "namespace.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON で表現できる値",
+    "description": "serialize=true では復元用コード、false では JSON 出力用コードを返します。function/type/iterator/stream/native は表示文字列になり、元の値を復元できません。循環コンテナは ValueError。",
+    "source": "spoon;\nvalue = [namespace @ {name: \"Spoon\"}];\nprint [value.to_json_code @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-namespace-to_iterator",
+    "group": "namespace メソッド",
+    "title": "namespace.to_iterator",
+    "arguments": "引数なし",
+    "returns": "iterator",
+    "description": "値を走査する iterator を返します。object/namespace は [key,value]、stream は行を走査します。１回限りの入力を繰り返し走査できるようにする操作ではありません。",
+    "source": "spoon;\nvalue = [namespace @ {name: \"Spoon\"}];\nprint [[value.to_iterator @].to_array @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-namespace-is_reiterable",
+    "group": "namespace メソッド",
+    "title": "namespace.is_reiterable",
+    "arguments": "引数なし",
+    "returns": "boolean",
+    "description": "走査を初めから繰り返せるかを返します。range は true、１回限りの iterator は false です。",
+    "source": "spoon;\nvalue = [namespace @ {name: \"Spoon\"}];\nprint [value.is_reiterable @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-namespace-to_array",
+    "group": "namespace メソッド",
+    "title": "namespace.to_array",
+    "arguments": "引数なし",
+    "returns": "新しい array",
+    "description": "string は文字列の各文字、binary は各バイト、object/namespace は [key,value] ペアへ変換します。iterator は残りを消費し、stream は残りの行を読みます。異種変換は内容型 any・変更可能です。",
+    "source": "spoon;\nvalue = [namespace @ {name: \"Spoon\"}];\nprint [value.to_array @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-namespace-to_object",
+    "group": "namespace メソッド",
+    "title": "namespace.to_object",
+    "arguments": "引数なし",
+    "returns": "新しい object",
+    "description": "[key,value] ペアの列を object に変換します。namespace はその値をコピーします。異種変換は内容型 any・変更可能です。",
+    "source": "spoon;\nvalue = [namespace @ {name: \"Spoon\"}];\nprint [value.to_object @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-function-to_string",
+    "group": "function メソッド",
+    "title": "function.to_string",
+    "arguments": "…options（位置引数のみ）",
+    "returns": "string",
+    "description": "表示または指定形式の文字列に変換します。binary は encoding、number は fmt を使います。その他の型は対応しない変換オプションを受け付けません。native の通常の文字列化に失敗しても汎用表現を返します。",
+    "source": "spoon;\nvalue = def (item) {\n    return [item];\n};\nprint [value.to_string @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-function-init",
+    "group": "function メソッド",
+    "title": "function.init",
+    "arguments": "…values（位置引数のみ）",
+    "returns": "初期化された self",
+    "description": "コンストラクタが初期化フレーム内で自動的に呼ぶフックです。通常の既存値の再初期化には使えず、フレーム外・二重初期化は TypeError。例ではコピー型を構築して継承したフックを実行します。",
+    "source": "spoon;\nvalue = def (item) {\n    return [item];\n};\ntype \"Example\", \"function\", {;};\nitem = [Example @ [value]];\nprint [[type [item]] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-function-init_type",
+    "group": "function メソッド",
+    "title": "function.init_type",
+    "arguments": "引数なし",
+    "returns": "初期化された型オブジェクト",
+    "description": "型定義時に一度呼ばれる初期化フックです。通常の値への直接呼び出しはできません。例では型を定義して継承したフックを実行します。",
+    "source": "spoon;\ntype \"Example\", \"function\", {;};\nprint [[Example] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-function-to_json_code",
+    "group": "function メソッド",
+    "title": "function.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON で表現できる値",
+    "description": "serialize=true では復元用コード、false では JSON 出力用コードを返します。function/type/iterator/stream/native は表示文字列になり、元の値を復元できません。循環コンテナは ValueError。",
+    "source": "spoon;\nvalue = def (item) {\n    return [item];\n};\nprint [value.to_json_code @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-type-to_string",
+    "group": "type メソッド",
+    "title": "type.to_string",
+    "arguments": "…options（位置引数のみ）",
+    "returns": "string",
+    "description": "表示または指定形式の文字列に変換します。binary は encoding、number は fmt を使います。その他の型は対応しない変換オプションを受け付けません。native の通常の文字列化に失敗しても汎用表現を返します。",
+    "source": "spoon;\ntype \"Score\", [number], {;};\nvalue = [Score];\nprint [value.to_string @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-type-copy",
+    "group": "type メソッド",
+    "title": "type.copy",
+    "arguments": "引数なし",
+    "returns": "self と同じ型の浅いコピー",
+    "description": "浅いコピーを作ります。コンテナ内の要素は共有し、同種コピーでは内容型制約と frozen を保持します。",
+    "source": "spoon;\ntype \"Score\", [number], {;};\nvalue = [Score];\nprint [value.copy @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-type-set_type",
+    "group": "type メソッド",
+    "title": "type.set_type",
+    "arguments": "type_spec（必須）",
+    "returns": "self",
+    "description": "array/object の内容型制約や frozen、namespace の変数別制約、ユーザー型の frozen を設定します。既存内容も検査し、失敗時は元の制約と内容を保ちます。",
+    "source": "spoon;\ntype \"Score\", [number], {;};\nvalue = [Score];\nvalue.set_type(\"frozen\");\nprint \"constraint set\";\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-type-init",
+    "group": "type メソッド",
+    "title": "type.init",
+    "arguments": "…values（位置引数のみ）",
+    "returns": "初期化された self",
+    "description": "コンストラクタが初期化フレーム内で自動的に呼ぶフックです。通常の既存値の再初期化には使えず、フレーム外・二重初期化は TypeError。例ではコピー型を構築して継承したフックを実行します。",
+    "source": "spoon;\ntype \"Score\", [number], {;};\nvalue = [Score];\ntype \"Example\", \"type\", {;};\nitem = [Example @ [number]];\nprint [[type [item]] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-type-init_type",
+    "group": "type メソッド",
+    "title": "type.init_type",
+    "arguments": "引数なし",
+    "returns": "初期化された型オブジェクト",
+    "description": "型定義時に一度呼ばれる初期化フックです。通常の値への直接呼び出しはできません。例では型を定義して継承したフックを実行します。",
+    "source": "spoon;\ntype \"Example\", \"type\", {;};\nprint [[Example] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-type-to_json_code",
+    "group": "type メソッド",
+    "title": "type.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON で表現できる値",
+    "description": "serialize=true では復元用コード、false では JSON 出力用コードを返します。function/type/iterator/stream/native は表示文字列になり、元の値を復元できません。循環コンテナは ValueError。",
+    "source": "spoon;\ntype \"Score\", [number], {;};\nvalue = [Score];\nprint [value.to_json_code @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-native-to_string",
+    "group": "native メソッド",
+    "title": "native.to_string",
+    "arguments": "…options（位置引数のみ）",
+    "returns": "string",
+    "description": "表示または指定形式の文字列に変換します。binary は encoding、number は fmt を使います。その他の型は対応しない変換オプションを受け付けません。native の通常の文字列化に失敗しても汎用表現を返します。",
+    "source": "spoon;\nvalue = [native @ [1, 2, 3]];\nprint [native to_string @ [value]];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-native-init",
+    "group": "native メソッド",
+    "title": "native.init",
+    "arguments": "…values（位置引数のみ）",
+    "returns": "初期化された self",
+    "description": "コンストラクタが初期化フレーム内で自動的に呼ぶフックです。通常の既存値の再初期化には使えず、フレーム外・二重初期化は TypeError。例ではコピー型を構築して継承したフックを実行します。",
+    "source": "spoon;\nvalue = [native @ [1, 2, 3]];\ntype \"Example\", \"native\", {;};\nitem = [Example @ [value]];\nprint [[type [item]] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-native-init_type",
+    "group": "native メソッド",
+    "title": "native.init_type",
+    "arguments": "引数なし",
+    "returns": "初期化された型オブジェクト",
+    "description": "型定義時に一度呼ばれる初期化フックです。通常の値への直接呼び出しはできません。例では型を定義して継承したフックを実行します。",
+    "source": "spoon;\ntype \"Example\", \"native\", {;};\nprint [[Example] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-native-to_json_code",
+    "group": "native メソッド",
+    "title": "native.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON で表現できる値",
+    "description": "serialize=true では復元用コード、false では JSON 出力用コードを返します。function/type/iterator/stream/native は表示文字列になり、元の値を復元できません。循環コンテナは ValueError。",
+    "source": "spoon;\nvalue = [native @ [1, 2, 3]];\nprint [native to_json_code @ [value]];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-native-can_convert",
+    "group": "native メソッド",
+    "title": "native.can_convert",
+    "arguments": "…types（位置引数のみ）",
+    "returns": "boolean",
+    "description": "native が指定した Spoon 型へ変換可能か調べます。判定対象の型は位置引数で指定します。",
+    "source": "spoon;\nvalue = [native @ [1, 2, 3]];\nprint [native can_convert @ [value], \"array\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-native-is_array",
+    "group": "native メソッド",
+    "title": "native.is_array",
+    "arguments": "引数なし",
+    "returns": "boolean",
+    "description": "包んだホスト値が配列かを返します。",
+    "source": "spoon;\nvalue = [native @ [1, 2, 3]];\nprint [native is_array @ [value]];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-native-is_object",
+    "group": "native メソッド",
+    "title": "native.is_object",
+    "arguments": "引数なし",
+    "returns": "boolean",
+    "description": "包んだホスト値が object 相当かを返します。",
+    "source": "spoon;\nvalue = [native @ [1, 2, 3]];\nprint [native is_object @ [value]];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-native-is_callable",
+    "group": "native メソッド",
+    "title": "native.is_callable",
+    "arguments": "引数なし",
+    "returns": "boolean",
+    "description": "包んだホスト値が呼び出し可能かを返します。",
+    "source": "spoon;\nvalue = [native @ [1, 2, 3]];\nprint [native is_callable @ [value]];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-native-to_spoon",
+    "group": "native メソッド",
+    "title": "native.to_spoon",
+    "arguments": "引数なし",
+    "returns": "変換された Spoon 値",
+    "description": "ホスト値を対応する Spoon 値へ変換します。変換不能な値はエラー。ホスト固有のテキスト・配列参照の制約は各版の使い方を参照してください。",
+    "source": "spoon;\nvalue = [native @ [1, 2, 3]];\nprint [native to_spoon @ [value]];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-native-to_iterator",
+    "group": "native メソッド",
+    "title": "native.to_iterator",
+    "arguments": "引数なし",
+    "returns": "iterator",
+    "description": "値を走査する iterator を返します。object/namespace は [key,value]、stream は行を走査します。１回限りの入力を繰り返し走査できるようにする操作ではありません。",
+    "source": "spoon;\nvalue = [native @ [1, 2, 3]];\nprint [[native to_iterator @ [value]].to_array @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-iterator-to_string",
+    "group": "iterator メソッド",
+    "title": "iterator.to_string",
+    "arguments": "…options（位置引数のみ）",
+    "returns": "string",
+    "description": "表示または指定形式の文字列に変換します。binary は encoding、number は fmt を使います。その他の型は対応しない変換オプションを受け付けません。native の通常の文字列化に失敗しても汎用表現を返します。",
+    "source": "spoon;\nvalue = [range 1, 4];\nprint [value.to_string @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-iterator-init",
+    "group": "iterator メソッド",
+    "title": "iterator.init",
+    "arguments": "…values（位置引数のみ）",
+    "returns": "初期化された self",
+    "description": "コンストラクタが初期化フレーム内で自動的に呼ぶフックです。通常の既存値の再初期化には使えず、フレーム外・二重初期化は TypeError。例ではコピー型を構築して継承したフックを実行します。",
+    "source": "spoon;\nvalue = [range 1, 4];\ntype \"Example\", \"iterator\", {;};\nitem = [Example @ [value]];\nprint [[type [item]] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-iterator-init_type",
+    "group": "iterator メソッド",
+    "title": "iterator.init_type",
+    "arguments": "引数なし",
+    "returns": "初期化された型オブジェクト",
+    "description": "型定義時に一度呼ばれる初期化フックです。通常の値への直接呼び出しはできません。例では型を定義して継承したフックを実行します。",
+    "source": "spoon;\ntype \"Example\", \"iterator\", {;};\nprint [[Example] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-iterator-to_json_code",
+    "group": "iterator メソッド",
+    "title": "iterator.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON で表現できる値",
+    "description": "serialize=true では復元用コード、false では JSON 出力用コードを返します。function/type/iterator/stream/native は表示文字列になり、元の値を復元できません。循環コンテナは ValueError。",
+    "source": "spoon;\nvalue = [range 1, 4];\nprint [value.to_json_code @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-iterator-to_iterator",
+    "group": "iterator メソッド",
+    "title": "iterator.to_iterator",
+    "arguments": "引数なし",
+    "returns": "iterator",
+    "description": "値を走査する iterator を返します。object/namespace は [key,value]、stream は行を走査します。１回限りの入力を繰り返し走査できるようにする操作ではありません。",
+    "source": "spoon;\nvalue = [range 1, 4];\nprint [[value.to_iterator @].to_array @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-iterator-is_reiterable",
+    "group": "iterator メソッド",
+    "title": "iterator.is_reiterable",
+    "arguments": "引数なし",
+    "returns": "boolean",
+    "description": "走査を初めから繰り返せるかを返します。range は true、１回限りの iterator は false です。",
+    "source": "spoon;\nvalue = [range 1, 4];\nprint [value.is_reiterable @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-iterator-to_array",
+    "group": "iterator メソッド",
+    "title": "iterator.to_array",
+    "arguments": "引数なし",
+    "returns": "新しい array",
+    "description": "string は文字列の各文字、binary は各バイト、object/namespace は [key,value] ペアへ変換します。iterator は残りを消費し、stream は残りの行を読みます。異種変換は内容型 any・変更可能です。",
+    "source": "spoon;\nvalue = [range 1, 4];\nprint [value.to_array @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-iterator-to_object",
+    "group": "iterator メソッド",
+    "title": "iterator.to_object",
+    "arguments": "引数なし",
+    "returns": "新しい object",
+    "description": "[key,value] ペアの列を object に変換します。namespace はその値をコピーします。異種変換は内容型 any・変更可能です。",
+    "source": "spoon;\nvalue = [[\"\", \"a\", 1], [\"\", \"b\", 2]].to_iterator();\nprint [value.to_object @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-iterator-next",
+    "group": "iterator メソッド",
+    "title": "iterator.next",
+    "arguments": "引数なし",
+    "returns": "次の値",
+    "description": "次の１要素を取得します。終了時は StopIteration。消費した位置は巻き戻しません。",
+    "source": "spoon;\nvalue = [range 1, 4];\nprint [value.next @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-stream-to_string",
+    "group": "stream メソッド",
+    "title": "stream.to_string",
+    "arguments": "…options（位置引数のみ）",
+    "returns": "string",
+    "description": "表示または指定形式の文字列に変換します。binary は encoding、number は fmt を使います。その他の型は対応しない変換オプションを受け付けません。native の通常の文字列化に失敗しても汎用表現を返します。",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.to_string @];\nfile_close [value];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-stream-init",
+    "group": "stream メソッド",
+    "title": "stream.init",
+    "arguments": "…values（位置引数のみ）",
+    "returns": "初期化された self",
+    "description": "コンストラクタが初期化フレーム内で自動的に呼ぶフックです。通常の既存値の再初期化には使えず、フレーム外・二重初期化は TypeError。例ではコピー型を構築して継承したフックを実行します。",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\ntype \"Example\", \"stream\", {;};\nitem = [Example @ [value]];\nprint [[type [item]] type_name];\nfile_close [value];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-stream-init_type",
+    "group": "stream メソッド",
+    "title": "stream.init_type",
+    "arguments": "引数なし",
+    "returns": "初期化された型オブジェクト",
+    "description": "型定義時に一度呼ばれる初期化フックです。通常の値への直接呼び出しはできません。例では型を定義して継承したフックを実行します。",
+    "source": "spoon;\ntype \"Example\", \"stream\", {;};\nprint [[Example] type_name];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-stream-to_json_code",
+    "group": "stream メソッド",
+    "title": "stream.to_json_code",
+    "arguments": "serialize=true",
+    "returns": "JSON で表現できる値",
+    "description": "serialize=true では復元用コード、false では JSON 出力用コードを返します。function/type/iterator/stream/native は表示文字列になり、元の値を復元できません。循環コンテナは ValueError。",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.to_json_code @];\nfile_close [value];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-stream-to_iterator",
+    "group": "stream メソッド",
+    "title": "stream.to_iterator",
+    "arguments": "引数なし",
+    "returns": "iterator",
+    "description": "値を走査する iterator を返します。object/namespace は [key,value]、stream は行を走査します。１回限りの入力を繰り返し走査できるようにする操作ではありません。",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [[value.to_iterator @].to_array @];\nfile_close [value];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-stream-to_array",
+    "group": "stream メソッド",
+    "title": "stream.to_array",
+    "arguments": "引数なし",
+    "returns": "新しい array",
+    "description": "string は文字列の各文字、binary は各バイト、object/namespace は [key,value] ペアへ変換します。iterator は残りを消費し、stream は残りの行を読みます。異種変換は内容型 any・変更可能です。",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.to_array @];\nfile_close [value];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-stream-read",
+    "group": "stream メソッド",
+    "title": "stream.read",
+    "arguments": "size=-1",
+    "returns": "string または binary",
+    "description": "現在位置から size 分を読み、位置を進めます。-1 は残り全部。テキストは文字、binary はバイト単位です。",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.read @ 5];\nfile_close [value];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-stream-read_line",
+    "group": "stream メソッド",
+    "title": "stream.read_line",
+    "arguments": "size=-1",
+    "returns": "string",
+    "description": "現在位置から１行を読みます。改行も含み、size=-1 は上限なし。binary ストリームも指定 encoding でテキストへ変換します。",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.read_line @];\nfile_close [value];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-stream-write",
+    "group": "stream メソッド",
+    "title": "stream.write",
+    "arguments": "data（必須）",
+    "returns": "number（書いた文字数またはバイト数）",
+    "description": "現在位置に data を書いて位置を進めます。読み取り専用ストリームは UnsupportedOperation です。",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.write @ \"Hello\"];\nfile_close [value];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-stream-write_all",
+    "group": "stream メソッド",
+    "title": "stream.write_all",
+    "arguments": "data（必須）",
+    "returns": "number（書いた文字数またはバイト数）",
+    "description": "全体を data で置き換えます。位置は０へ戻ります。追記モードでは使えません。",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.write_all @ \"Hello\"];\nfile_close [value];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-stream-seek",
+    "group": "stream メソッド",
+    "title": "stream.seek",
+    "arguments": "offset（必須）",
+    "returns": "number（新しい位置）",
+    "description": "先頭から offset の位置へ移動します。負数は ValueError です。",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.seek @ 2];\nfile_close [value];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-stream-truncate",
+    "group": "stream メソッド",
+    "title": "stream.truncate",
+    "arguments": "size（必須）",
+    "returns": "number（切り詰め後の長さ）",
+    "description": "全体を size に切り詰めます。書き込み可能なストリームが必要です。",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.truncate @ 5];\nfile_close [value];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-stream-read_all",
+    "group": "stream メソッド",
+    "title": "stream.read_all",
+    "arguments": "引数なし",
+    "returns": "string または binary",
+    "description": "先頭から全体を読みます。現在位置は元のまま保持します。",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.read_all @];\nfile_close [value];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-stream-flush",
+    "group": "stream メソッド",
+    "title": "stream.flush",
+    "arguments": "引数なし",
+    "returns": "null",
+    "description": "ホストのバッファーを反映します。閉じたストリームは ValueError です。",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.flush @];\nfile_close [value];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-stream-tell",
+    "group": "stream メソッド",
+    "title": "stream.tell",
+    "arguments": "引数なし",
+    "returns": "number（現在位置）",
+    "description": "現在の文字位置またはバイト位置を返します。",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.tell @];\nfile_close [value];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-stream-is_closed",
+    "group": "stream メソッド",
+    "title": "stream.is_closed",
+    "arguments": "引数なし",
+    "returns": "boolean",
+    "description": "閉じたストリームかどうかを返します。閉じた後でもこの判定は利用できます。",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.is_closed @];\nfile_close [value];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-stream-is_readable",
+    "group": "stream メソッド",
+    "title": "stream.is_readable",
+    "arguments": "引数なし",
+    "returns": "boolean",
+    "description": "読み取り可能かを返します。閉じた後は ValueError です。",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.is_readable @];\nfile_close [value];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-stream-is_writable",
+    "group": "stream メソッド",
+    "title": "stream.is_writable",
+    "arguments": "引数なし",
+    "returns": "boolean",
+    "description": "書き込み可能かを返します。閉じた後は ValueError です。",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.is_writable @];\nfile_close [value];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "method-stream-is_seekable",
+    "group": "stream メソッド",
+    "title": "stream.is_seekable",
+    "arguments": "引数なし",
+    "returns": "boolean",
+    "description": "位置の移動が可能かを返します。閉じた後は ValueError です。",
+    "source": "spoon;\nvalue = [file_open null, {mode: \"w+\"}];\nvalue.write(\"Spoon\\nJSON\\n\");\nvalue.seek(0);\nprint [value.is_seekable @];\nfile_close [value];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "regexp-init",
+    "group": "regexp モジュール",
+    "title": "regexp.init",
+    "arguments": "pattern（string）, flags=\"\"（i/m）",
+    "returns": "self",
+    "description": "正規表現を構築します。flags は i（大文字小文字を区別しない）と m（複数行）。文法は各ホストに従います。",
+    "source": "spoon;\nimport \"regexp\" * => [rx];\npattern = [rx regexp @ `[0-9]+`];\nprint [pattern.test @ \"Spoon 2026\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "regexp-match",
+    "group": "regexp モジュール",
+    "title": "regexp.match",
+    "arguments": "text（string）, index=0",
+    "returns": "string または null",
+    "description": "index から最初の一致文字列を探します。不一致は null。",
+    "source": "spoon;\nimport \"regexp\" * => [rx];\npattern = [rx regexp @ `[0-9]+`];\nprint [pattern.match @ \"Spoon 2026\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "regexp-test",
+    "group": "regexp モジュール",
+    "title": "regexp.test",
+    "arguments": "text（string）, index=0",
+    "returns": "boolean",
+    "description": "一致の有無を返します。",
+    "source": "spoon;\nimport \"regexp\" * => [rx];\npattern = [rx regexp @ `[0-9]+`];\nprint [pattern.test @ \"Spoon 2026\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "regexp-search",
+    "group": "regexp モジュール",
+    "title": "regexp.search",
+    "arguments": "text（string）, index=0",
+    "returns": "number",
+    "description": "一致位置を Unicode コードポイントで返します。不一致は -1。",
+    "source": "spoon;\nimport \"regexp\" * => [rx];\npattern = [rx regexp @ `[0-9]+`];\nprint [pattern.search @ \"Spoon 2026\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "regexp-exec",
+    "group": "regexp モジュール",
+    "title": "regexp.exec",
+    "arguments": "text（string）, index=null",
+    "returns": "object または null",
+    "description": "match・capture・index・groups を持つ object を返します。null の index では同じ text の前回位置から再開し、文字列が変われば先頭へ戻ります。",
+    "source": "spoon;\nimport \"regexp\" * => [rx];\npattern = [rx regexp @ `[0-9]+`];\nprint [pattern.exec @ \"Spoon 2026\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "regexp-last_index",
+    "group": "regexp モジュール",
+    "title": "regexp.last_index",
+    "arguments": "引数なし",
+    "returns": "number または null",
+    "description": "次に検索する位置を返します。不一致は null。ゼロ幅一致では１コードポイント進めます。",
+    "source": "spoon;\nimport \"regexp\" * => [rx];\npattern = [rx regexp @ `[0-9]+`];\npattern.test(\"Spoon 2026\");\nprint [pattern.last_index @];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "regexp-match_all",
+    "group": "regexp モジュール",
+    "title": "regexp.match_all",
+    "arguments": "text（string）, count=null",
+    "returns": "array",
+    "description": "一致文字列を上限 count 件まで集めます。null は全件、０は空配列。",
+    "source": "spoon;\nimport \"regexp\" * => [rx];\npattern = [rx regexp @ `[0-9]+`];\nprint [pattern.match_all @ \"12 and 34\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "regexp-replace",
+    "group": "regexp モジュール",
+    "title": "regexp.replace",
+    "arguments": "replacement（string または function）, text（string）, count=null",
+    "returns": "string",
+    "description": "一致箇所を置換します。callback は (match, capture, index, text, groups) の５引数で、capture/groups は Spoon array/object、返値は string。replace 自身は検索位置を変更しません。",
+    "source": "spoon;\nimport \"regexp\" * => [rx];\npattern = [rx regexp @ `[0-9]+`];\nprint [pattern.replace @ \"#\", \"Spoon 2026\"];\n",
+    "environment": "共通"
+  },
+  {
+    "key": "regexp-split",
+    "group": "regexp モジュール",
+    "title": "regexp.split",
+    "arguments": "text（string）, maxsplit=null",
+    "returns": "array",
+    "description": "一致位置で分割します。null は無制限、０は元の文字列１個。",
+    "source": "spoon;\nimport \"regexp\" * => [rx];\npattern = [rx regexp @ `[0-9]+`];\nprint [pattern.split @ \"a12b34c\"];\n",
+    "environment": "共通"
+  }
+]

@@ -1,0 +1,32 @@
+spoon;
+source = [array @ [1], [number]];
+
+transform = def (value) {
+    if ([value] is_a [number]) {
+        return [string @ [value]];
+    };
+    return [value.copy()];
+};
+
+try {
+    deepcopy [source], [transform];
+} catch {
+    print [<!>];
+};
+print [source];
+
+locked = [array @ [1], ["", [number], frozen]];
+copy = [deepcopy [locked]];
+print [copy];
+
+calls = 0;
+shallow = def (value) {
+    outer calls = [outer calls] + 1;
+    if ([value] is_a [array]) {
+        return [value.copy()];
+    };
+    return [value];
+};
+copy = [deepcopy [1, 1], [shallow]];
+print [calls];
+: null;

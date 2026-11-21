@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title> Spoon — A programming language based on JSON </title>
+    <meta name="author" content="Gensou Heboreal">
+    <meta name="description" content="Spoon is a programming language based on JSON. Live examples, language reference, and downloads.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/png" href="../assets/logos/spoon.png">
+</head>
+<body>
+    <header class="shell"><a class="brand" data-logo="official" href="#"><img src="../assets/logos/spoon-cream.svg" width="44" height="44" alt="">spoon</a><nav aria-label="Main navigation"><a href="#concept">Concept</a><a href="reference.html">Reference</a><a href="#download">Download <span>↗</span></a></nav><nav class="language-switch" aria-label="Language"><a href="../index.html" lang="ja" hreflang="ja" data-language="ja">日本語</a><a href="index.html" lang="en" hreflang="en" data-language="en" aria-current="page">English</a></nav></header>
+    <main>
+        <section class="hero shell">
+            <div class="eyebrow"><span class="live-dot"></span> A PROGRAMMING LANGUAGE BUILT ON JSON</div>
+            <h1> Spoon: a programming language <br><span> based on JSON </span></h1>
+            <div class="hero-bottom"><p> Spoon interprets JSON value structures as program code. <br> It supports conditionals, loops, functions, types, exceptions, and modules. </p><a class="text-link" href="#playground">Live examples <span>↓</span></a></div>
+        </section>
+        <section class="playground shell" id="playground" aria-label="Live demo">
+            <div class="demo-heading"><div><span class="section-number">01 / PLAY</span><h2 class="chapter-heading"><img src="../assets/logos/spoon-blue.svg" width="42" height="42" alt=""> Live examples </h2></div><div class="demo-options"><label for="sample-language"> Example language </label><select id="sample-language"><option value="ja" lang="ja"> Japanese </option><option value="en" lang="en">English</option></select><span class="demo-count">10 EXAMPLES · NO INSTALL</span></div></div>
+            <div class="workbench">
+                <aside><div class="aside-title"> Examples </div><div id="samples"></div><p> Choose an example in JSON, <br> JSON5, or extended Spoon notation. </p></aside>
+                <div class="editor"><div class="editor-bar"><span><span class="file-dot"></span> <span id="filename">01-if.json</span></span><div class="editor-actions"><span id="mode">JSON</span><button id="edit-code" type="button" aria-pressed="false" aria-controls="source-input"> Edit </button></div></div><p id="editor-shortcuts" hidden><span> Enter: keep indentation </span> <span> Tab: 4 spaces </span> <span> Shift+Tab: outdent </span> <span> Ctrl+Enter: run </span> <span> Esc: focus Edit button </span></p><div class="code-wrap"><div id="lines" aria-hidden="true"></div><pre id="source" tabindex="0" aria-label="Selected sample source"></pre><textarea id="source-input" hidden aria-label="Editable example code" aria-describedby="editor-help editor-shortcuts" aria-keyshortcuts="Tab Shift+Tab Control+Enter Escape" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div><div class="editor-footer"><span id="editor-help"> JSON updates about 250 ms after input </span><div class="editor-buttons"><button id="reset-code" type="button" disabled> Reset </button><button id="run">▶ <span> Run </span></button></div></div></div>
+                <div class="result"><div class="result-bar">OUTPUT <span id="status" role="status">READY</span></div><pre id="output" aria-live="polite" aria-label="Parsed JSON or execution output">Loading parsed JSON…</pre><div id="frame-slot"></div><div class="result-bottom"><span class="live-dot"></span> Runs in your browser</div></div>
+            </div>
+            <div class="demo-caption"><span id="sample-number">01 / 10</span><p id="note"></p><button id="next" aria-label="Next example"> Next example → </button></div>
+        </section>
+        <section class="concept shell" id="concept"><div><span class="section-number">02 / CONCEPT</span><h2 class="chapter-heading"><img src="../assets/logos/spoon-green.svg" width="42" height="42" alt=""> Language structure </h2><p> The reader converts source text into JSON value structures. <br> The evaluator executes those structures as code. </p></div><div class="principles"><article><span>01</span><div><h3> Code expressed as JSON </h3><p> Programs use arrays, strings, numbers, and other values. You can write code that is also valid JSON. </p><div class="concept-code"><span>JSON</span><pre tabindex="0" aria-label="concept-json"><code>["spoon",
+    ["if", [3, "&gt;", 2], [
+        ["print", "Hello, Spoon!"]
+    ]]
+]
+</code></pre></div></div></article><article><span>02</span><div><h3> JSON5 and extended Spoon notation </h3><p> The dedicated reader supports JSON5 and Spoon extensions that omit quotes and separators. The result has the same value structure as JSON. </p><div class="concept-code"><span>Spoon</span><pre tabindex="0" aria-label="concept-notation"><code>spoon;
+for (range 1, 4) =&gt; [i] {
+    print [i];
+};
+</code></pre></div></div></article><article><span>03</span><div><h3> Language features and specification </h3><p> Functions, scopes, types, exceptions, and modules are part of the language. The reference documents its syntax and evaluation rules. </p><div class="concept-code"><span>Spoon</span><pre tabindex="0" aria-label="concept-features"><code>spoon;
+import "regexp" * =&gt; [rx];
+square = def (value :number) :number {
+    return [value] ** 2;
+};
+pattern = [rx regexp @ `[0-9]+`];
+try {
+    print [square @ 4];
+    print [pattern.match @ "Spoon 2026"];
+} catch {
+    print [&lt;!&gt;];
+};
+</code></pre></div></div></article></div></section>
+        <section class="reference" id="reference"><div class="shell"><div class="section-head"><div><span class="section-number">03 / REFERENCE</span><h2 class="chapter-heading"><img src="../assets/logos/spoon-cyan.svg" width="42" height="42" alt=""> Reference </h2></div><p> Arguments, return values, behavior, and examples for syntax functions and type methods. </p></div><div class="reference-grid"><article><h3> JSON and code </h3><p><code>"spoon"</code> starts an executable array. The evaluator interprets ordinary JSON value structures as code. </p></article><article><h3> JSON5 and extended notation </h3><p> Standard JSON5 allows comments and single quotes. Spoon adds semicolons, unquoted names, and different bracket forms. </p></article><article><h3> Variables, functions, and scope </h3><p> Assign a variable with <code>name = value</code> and reference it with <code>[name]</code>. <code>def</code> defines a function. See examples 03, 04, and 06 above. </p></article><article><h3> Host integration </h3><p> File operations and native integration depend on the execution environment. A browser cannot freely access arbitrary files on your device. </p></article></div><p class="small-note"><a class="text-link" href="reference.html">Read the reference →</a> · Syntax functions, type methods, and examples for every entry </p></div></section>
+        <section class="download shell" id="download" aria-labelledby="download-title">
+            <div class="download-heading">
+                <div><span class="section-number">04 / DOWNLOAD</span><h2 class="chapter-heading" id="download-title"><img src="../assets/logos/spoon-yellow.svg" width="42" height="42" alt=""> Download </h2><p> Five public implementations · Version 0.0.0. Each interpreter is a single file. </p></div>
+                <div class="download-package"><a class="download-button" href="../downloads/spoon-0.0.0.zip" download="spoon-0.0.0.zip">Download all five implementations (ZIP) <span aria-hidden="true">↓</span></a><p> Includes READMEs, reference, examples, and regexp modules </p><a class="text-link" href="#runtime-guides">Usage guides</a> · <a class="text-link" href="reference.html">Reference</a></div>
+            </div>
+            <p class="download-guide"> Run the commands below from <code>spoon/</code> inside the extracted ZIP. For regular expressions, place the matching module in <code>modules/</code> next to the interpreter and load it with <code>import "regexp" * =&gt; [rx];</code>. The ZIP already includes this layout. </p>
+            <div class="releases" id="runtime-guides">
+                <article><span>PYTHON</span><h3>spoon.py</h3><p> Python 3.12+ · No external packages </p><pre><code>python python/spoon.py examples/standalone.spoon</code></pre><a class="text-link" href="../release/python/spoon.py" download>spoon.py</a> · <a class="text-link" href="usage-python.html">Usage guide</a><p> Regular expressions: <a href="../release/python/modules/regexp.py" download><code>python/modules/regexp.py</code></a></p></article>
+                <article><span> BROWSER JAVASCRIPT </span><h3>spoon.js</h3><p> ES2022 browser · Serve over HTTP </p><pre><code>python -m http.server 8000 --bind 127.0.0.1</code></pre><p> After starting the server, open <code>http://127.0.0.1:8000/javascript/examples/demo.html</code>. </p><a class="text-link" href="../release/javascript/spoon.js" download>spoon.js</a> · <a class="text-link" href="usage-javascript.html">Usage guide</a> · <a class="text-link" href="../release/javascript/examples/demo.html">Open the demo</a><p> Regular expressions: <a href="../release/javascript/modules/regexp.mjs" download><code>javascript/modules/regexp.mjs</code></a></p></article>
+                <article><span>NODE.JS</span><h3>spoon.mjs</h3><p> Node.js 22+ · No external packages </p><pre><code>node nodejs/spoon.mjs examples/standalone.spoon</code></pre><a class="text-link" href="../release/nodejs/spoon.mjs" download>spoon.mjs</a> · <a class="text-link" href="usage-nodejs.html">Usage guide</a><p> Regular expressions: <a href="../release/nodejs/modules/regexp.mjs" download><code>nodejs/modules/regexp.mjs</code></a></p></article>
+                <article><span>RUBY</span><h3>spoon.rb</h3><p> Ruby 4.0+ · No additional gems </p><pre><code>ruby ruby/spoon.rb examples/standalone.spoon</code></pre><a class="text-link" href="../release/ruby/spoon.rb" download>spoon.rb</a> · <a class="text-link" href="usage-ruby.html">Usage guide</a><p> Regular expressions: <a href="../release/ruby/modules/regexp.rb" download><code>ruby/modules/regexp.rb</code></a></p></article>
+                <article><span>PHP</span><h3>spoon.php</h3><p> PHP 8.4+ · mbstring / intl / iconv </p><pre><code>php php/spoon.php examples/standalone.spoon</code></pre><a class="text-link" href="../release/php/spoon.php" download>spoon.php</a> · <a class="text-link" href="usage-php.html">Usage guide</a><p> Regular expressions: <a href="../release/php/modules/regexp.php" download><code>php/modules/regexp.php</code></a></p></article>
+            </div>
+        </section>
+        <section class="author shell" id="author"><img class="author-logo" src="../assets/logos/spoon-magenta.svg" width="56" height="56" alt=""><div><span class="section-number">MADE WITH CODEX</span><h2><a href="about.html">About this project</a></h2><p> Spoon is a programming language created with Codex. </p><p class="author-byline">Gensou Heboreal</p><a class="text-link" href="about.html">Read the story →</a></div></section>
+        <section class="logos shell"><div><span class="section-number">LOGO</span><h2 class="chapter-heading"><img src="../assets/logos/spoon-red.svg" width="42" height="42" alt=""> Logo </h2><p> The official logo is a black outline joining a rounded square with a spoon. <br> The color variants use eight pastel colors within the black outline. </p><a class="text-link" href="../assets/logos/spoon.png" download="spoon-logo.png">Official logo PNG</a></div><div class="logo-palette"><figure><img src="../assets/logos/spoon-red.svg" width="96" height="96" alt="Red logo" loading="lazy"><figcaption> Red </figcaption></figure><figure><img src="../assets/logos/spoon-blue.svg" width="96" height="96" alt="Blue logo" loading="lazy"><figcaption> Blue </figcaption></figure><figure><img src="../assets/logos/spoon-cyan.svg" width="96" height="96" alt="Cyan logo" loading="lazy"><figcaption> Cyan </figcaption></figure><figure><img src="../assets/logos/spoon-magenta.svg" width="96" height="96" alt="Magenta logo" loading="lazy"><figcaption> Magenta </figcaption></figure><figure><img src="../assets/logos/spoon-green.svg" width="96" height="96" alt="Green logo" loading="lazy"><figcaption> Green </figcaption></figure><figure><img src="../assets/logos/spoon-yellow.svg" width="96" height="96" alt="Yellow logo" loading="lazy"><figcaption> Yellow </figcaption></figure><figure class="logo-white"><img src="../assets/logos/spoon-white.svg" width="96" height="96" alt="White logo" loading="lazy"><figcaption> White </figcaption></figure><figure><img src="../assets/logos/spoon-gray.svg" width="96" height="96" alt="Gray logo (in place of black)" loading="lazy"><figcaption> Gray (in place of black) </figcaption></figure></div></section>
+    </main>
+    <footer class="shell"><a class="brand" href="#"><img src="../assets/logos/spoon.png" width="32" height="32" alt="">spoon</a><span>Spoon / Python · JavaScript · Node.js · Ruby · PHP</span><span>© 2026 Gensou Heboreal</span><span> Version 0.0.0 </span></footer>
+    <script type="module" src="../app.mjs"></script>
+<script type="module" src="../language-switch.mjs"></script>
+</body>
+</html>

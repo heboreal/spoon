@@ -1,0 +1,20 @@
+spoon;
+value = 255;
+unsigned_bytes = [value.to_binary()];
+signed_bytes = [value.to_binary("signed")];
+print [unsigned_bytes.to_string("base16")];
+print [signed_bytes.to_string("base16")];
+
+value = -129;
+bytes = [binary @ [value], "signed", "big16"];
+print [bytes.to_string("base16")];
+print [bytes.to_number("signed", "big")];
+print [number @ [bytes], "signed", "big"];
+
+try {
+    binary @ 65536, "big16";
+} catch {
+    print [<!>];
+};
+
+: null;

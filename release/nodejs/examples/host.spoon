@@ -1,0 +1,9 @@
+spoon;
+environment = [environ];
+print "Spoon version:", [environment version];
+print "Host:", [environment platform];
+native_import "node:path" [basename];
+print [basename @ "/examples/host.spoon"];
+import "regexp" * => [rx];
+pattern = [rx regexp @ `[0-9]+`];
+print [pattern.match @ "Spoon 2026"];

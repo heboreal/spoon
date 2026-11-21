@@ -1,0 +1,16 @@
+spoon;
+raw = [binary @ "\\xff"];
+try {
+    raw.to_string("utf8");
+} catch {
+    print [<!>];
+};
+
+text = "匙";
+try {
+    text.to_binary("ascii");
+} catch {
+    print [<!>];
+};
+
+: null;

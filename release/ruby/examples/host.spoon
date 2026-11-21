@@ -1,0 +1,21 @@
+spoon;
+environment = [environ];
+print [environment system], [environment version];
+
+native_import "json" [JSON];
+print [JSON.generate @ [1, 2, 3]];
+
+add_one = def (value :number) :number {
+    return [value] + 1;
+};
+
+callback = [native_callback [add_one]];
+invoke = [native_eval "->(fn) { fn.call(3) }"];
+print [invoke @ [callback]];
+
+handle = [file_open null {mode: "w+"}];
+handle.write("Spoon");
+handle.seek(0);
+print [handle.read @];
+file_close [handle];
+: null;

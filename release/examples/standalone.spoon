@@ -1,0 +1,16 @@
+// 1ファイル版の本体と、外部 modules/regexp.* で動く共通サンプル。
+spoon;
+environment = [environ];
+print "Spoon version:", [environment version];
+
+square = def (value :number) :number {
+    return [value] ** 2;
+};
+
+for (range 1, 4) => [i] {
+    print [square @ [i]];
+};
+import "regexp" * => [rx];
+pattern = [rx regexp @ `[0-9]+`];
+print [pattern.match @ "Spoon 2026"];
+: null;

@@ -1,0 +1,17 @@
+spoon;
+// Base32 / Base64 の末尾の未使用ビットは０必須。違反は ValueError。
+cases = [
+    ["", "MY======", "base32"],
+    ["", "MZ======", "base32"],
+    ["", "Zg==", "base64"],
+    ["", "Zh==", "base64"]
+];
+for (cases) =>> [text, encoding] {
+    try {
+        value = [binary @ [text], [encoding]];
+        print [text], [value.to_string @ base16];
+    } catch {
+        print [text], [<!>];
+    };
+};
+: null;

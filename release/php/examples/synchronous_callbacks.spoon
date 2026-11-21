@@ -1,0 +1,21 @@
+spoon;
+environment = [environ];
+file_read [environment location name], {} success {
+    print "I/O completed.";
+} finally {
+    print "I/O cleanup completed.";
+};
+
+double_value = def (value) {
+    return [value] * 2;
+};
+
+callback = [native_callback sync [double_value]];
+invoke = [native_eval `static function ($callback) { return $callback(21); }`];
+print [invoke @ [callback]];
+try {
+    native_callback async [double_value];
+} catch {
+    print [<> 0];
+};
+: null;

@@ -1,0 +1,18 @@
+spoon;
+
+first = def (value) {
+    return [value];
+};
+
+second = def (value) {
+    return [value];
+};
+
+same = [first];
+print (: [first] == [second]);
+print (: [first] != [second]);
+print (: [first] == [same]);
+left = {callback: [first], values: [1, 2]};
+right = {callback: [first], values: [1, 2]};
+print (: [left] == [right]);
+: null;

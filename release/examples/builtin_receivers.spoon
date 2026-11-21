@@ -1,0 +1,24 @@
+spoon;
+
+length_method = [array length];
+items = [1, 2];
+print [length_method([items])];
+try {
+    length_method("abc");
+} catch {
+    print [<!>];
+};
+
+abs_method = [number abs];
+try {
+    abs_method(true);
+} catch {
+    print [<!>];
+};
+
+type tagged array [];
+copy = [tagged @ [1, 2, 3]];
+print [length_method([copy])];
+items.push(3);
+print [items];
+: null;

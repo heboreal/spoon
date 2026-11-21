@@ -1,0 +1,10 @@
+spoon;
+source = [object @ {a: 1}, ["", [number], frozen]];
+pairs = [array @ [source]];
+pairs.push(["", "b", 2]);
+print [pairs];
+
+record = [object @ [pairs]];
+record title = "Spoon";
+print [record];
+: null;

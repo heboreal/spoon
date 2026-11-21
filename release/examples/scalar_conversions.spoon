@@ -1,0 +1,20 @@
+spoon;
+value = -255;
+print [value.to_string("hex")];
+print [value.to_string {fmt: "oct"}];
+print [string @ [value], "bin"];
+
+digits = "+0Xff";
+print [digits.to_number {fmt: "hex"}];
+text = "匙";
+point = [text.to_number("unicode")];
+print [point];
+print [point.to_string("unicode")];
+
+try {
+    string @ true, "unicode";
+} catch {
+    print [<!>];
+};
+
+: null;

@@ -1,0 +1,22 @@
+spoon;
+
+text = "匙😀";
+print [text.starts_with("匙")];
+print [text.ends_with("😀", null)];
+try {
+    text.starts_with("匙", null);
+} catch {
+    print [<!>];
+};
+try {
+    text.split("😀", Infinity);
+} catch {
+    print [<!>];
+};
+try {
+    text.split("", true);
+} catch {
+    print [<!>];
+};
+print [text.length()];
+: null;

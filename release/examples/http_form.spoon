@@ -1,0 +1,8 @@
+spoon;
+// Use this form object as the data option of file_request.
+form = {message: "匙 Spoon", count: 2, enabled: true, optional: null};
+print [form];
+// Convert a nested structure to JSON explicitly before sending it.
+payload = [json_stringify {items: [1, 2]}];
+print [payload];
+: null;

@@ -1,0 +1,14 @@
+spoon;
+stopped = [range 3] each => [item] {
+    break 77;
+};
+print [stopped];
+
+collected = [range 5] map => [item] {
+    if ([item] == 2) {
+        [break];
+    };
+    : [item] * 10;
+};
+print [collected];
+: null;

@@ -1,0 +1,31 @@
+spoon;
+
+items = [1, 2, 3];
+hits = 0;
+result = "unchanged";
+transform = def (value) {
+    global hits = [global hits] + 1;
+    if ([value] == 2) {
+        throw "ExampleError";
+    };
+    return [value] * 2;
+};
+try {
+    result = [items.map([transform])];
+} catch {
+    print [<!>];
+};
+print [items], [hits], [result];
+
+empty = [];
+try {
+    empty.map(null);
+} catch {
+    print [<!>];
+};
+try {
+    empty.join(null);
+} catch {
+    print [<!>];
+};
+: null;

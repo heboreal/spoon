@@ -1,0 +1,14 @@
+spoon;
+print (: (: -2) ** 3);
+print (: (: -2) ** (: -3));
+try {
+    : (: -1) ** 0.5;
+} catch {
+    print [<!>];
+};
+try {
+    : 0 ** (: -1);
+} catch {
+    print [<!>];
+};
+: null;

@@ -1,0 +1,8 @@
+spoon;
+import "regexp" * => [rx];
+
+pattern = [rx regexp @ "(a)(b)?"];
+replacement = def (match :string, capture :array, index :number, text :string, groups :object) :string {
+    return [capture.get(0)];
+};
+print [pattern.replace([replacement], "a ab")];

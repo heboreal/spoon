@@ -1,0 +1,21 @@
+spoon;
+text = [native_eval `"Spoon"`];
+print [text...to_spoon @];
+values = [native_eval `[1, 2]`];
+print [values...to_spoon @];
+invalid_text = [native_eval `"\xff"`];
+try {
+    invalid_text...to_spoon @;
+} catch {
+    print [<!>];
+};
+references = [native_eval `(static function() {
+    $value = [];
+    return [&$value, &$value];
+})()`];
+try {
+    references...to_spoon @;
+} catch {
+    print [<!>];
+};
+: null;
