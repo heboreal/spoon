@@ -14,27 +14,27 @@
         <section class="hero shell">
             <div class="eyebrow"><span class="live-dot"></span> A PROGRAMMING LANGUAGE BUILT ON JSON</div>
             <h1>JSON をベースにした<br><span>プログラミング言語 Spoon</span></h1>
-            <div class="hero-bottom"><p>Spoon は JSON の値構造をコードとして解釈するプログラミング言語です。<br>条件分岐、繰り返し、関数、型、例外、モジュールを扱えます。</p><a class="text-link" href="#playground">実行サンプル <span>↓</span></a></div>
+            <div class="hero-bottom"><p>Spoon は JSON を構成するためのプログラミング言語です。<br>JSON の中に処理を埋め込み、その評価結果を JSON の一部にできます。<br>条件分岐、繰り返し、関数、型、例外、モジュールを扱えます。</p><a class="text-link" href="#playground">実行サンプル <span>↓</span></a></div>
         </section>
         <section class="playground shell" id="playground" aria-label="実行デモ">
             <div class="demo-heading"><div><span class="section-number">01 / PLAY</span><h2 class="chapter-heading"><img src="assets/logos/spoon-blue.svg" width="42" height="42" alt="">実行サンプル</h2></div><div class="demo-options"><label for="sample-language">サンプルの言語</label><select id="sample-language"><option value="ja" lang="ja">日本語</option><option value="en" lang="en">English</option></select><span class="demo-count">10 EXAMPLES · NO INSTALL</span></div></div>
             <div class="workbench">
-                <aside><div class="aside-title">サンプル一覧</div><div id="samples"></div><p>JSON・JSON5・拡張記法の<br>サンプルを選択できます。</p></aside>
+                <aside><div class="aside-title">サンプル一覧</div><div id="samples"></div><p>JSON・JSON5・Spoon 記法の<br>サンプルを選択できます。</p></aside>
                 <div class="editor"><div class="editor-bar"><span><span class="file-dot"></span> <span id="filename">01-if.json</span></span><div class="editor-actions"><span id="mode">JSON</span><button id="edit-code" type="button" aria-pressed="false" aria-controls="source-input">編集</button></div></div><p id="editor-shortcuts" hidden><span>Enter：インデント継続</span> <span>Tab：4スペース</span> <span>Shift+Tab：解除</span> <span>Ctrl+Enter：実行</span> <span>Esc：編集ボタンへ</span></p><div class="code-wrap"><div id="lines" aria-hidden="true"></div><pre id="source" tabindex="0" aria-label="選択したサンプルのコード"></pre><textarea id="source-input" hidden aria-label="サンプルの編集コード" aria-describedby="editor-help editor-shortcuts" aria-keyshortcuts="Tab Shift+Tab Control+Enter Escape" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div><div class="editor-footer"><span id="editor-help">編集後、約250msでJSONを更新</span><div class="editor-buttons"><button id="reset-code" type="button" disabled>元に戻す</button><button id="run">▶ <span>実行する</span></button></div></div></div>
                 <div class="result"><div class="result-bar">OUTPUT <span id="status" role="status">READY</span></div><pre id="output" aria-live="polite" aria-label="パース後の JSON または実行結果">パース後の JSON を読み込み中です。</pre><div id="frame-slot"></div><div class="result-bottom"><span class="live-dot"></span> Runs in your browser</div></div>
             </div>
             <div class="demo-caption"><span id="sample-number">01 / 10</span><p id="note"></p><button id="next" aria-label="次のサンプル">次の例へ →</button></div>
         </section>
-        <section class="concept shell" id="concept"><div><span class="section-number">02 / CONCEPT</span><h2 class="chapter-heading"><img src="assets/logos/spoon-green.svg" width="42" height="42" alt="">言語の構造</h2><p>ソースを読み取って JSON の値構造に変換し、<br>評価器がその構造をコードとして実行します。</p></div><div class="principles"><article><span>01</span><div><h3>JSON によるコード表現</h3><p>コードは配列・文字列・数値などの値構造で表します。JSON として読み取れる形でプログラムを書けます。</p><div class="concept-code"><span>JSON</span><pre tabindex="0" aria-label="concept-json"><code>[&quot;spoon&quot;,
+        <section class="concept shell" id="concept"><div><span class="section-number">02 / CONCEPT</span><h2 class="chapter-heading"><img src="assets/logos/spoon-green.svg" width="42" height="42" alt="">言語の構造</h2><p>基本アイデアは、先頭が文字列の配列をコードとして解釈することです。<br>その仕組みの上で、JSON の中から処理を呼び出し、評価結果を組み込めます。</p></div><div class="principles"><article><span>01</span><div><h3>先頭が文字列の配列をコードに</h3><p>コードの評価では、先頭の文字列を処理の名前として読みます。たとえば <code>["print", "Hello, Spoon!"]</code> は出力の処理です。コードも JSON と同じ配列・文字列・数値で表します。</p><div class="concept-code"><span>JSON</span><pre tabindex="0" aria-label="concept-json"><code>[&quot;spoon&quot;,
     [&quot;if&quot;, [3, &quot;&gt;&quot;, 2], [
         [&quot;print&quot;, &quot;Hello, Spoon!&quot;]
     ]]
 ]
-</code></pre></div></div></article><article><span>02</span><div><h3>JSON5 と Spoon の拡張記法</h3><p>JSON5 の記法に加え、Spoon 独自の引用符や区切りの省略を扱います。読み取り結果は JSON と同じ値構造です。</p><div class="concept-code"><span>Spoon</span><pre tabindex="0" aria-label="concept-notation"><code>spoon;
-for (range 1, 4) =&gt; [i] {
-    print [i];
+</code></pre></div></div></article><article><span>02</span><div><h3>同じ JSON を Spoon 記法で</h3><p>JSON5 を土台に、カンマや一部の引用符を省略して書けます。配列には ()・[]・{} を使え、{} の中身は配列か連想配列かを内容から読み分けます。</p><div class="concept-code"><span>Spoon</span><pre tabindex="0" aria-label="concept-notation"><code>spoon;
+if (3 &gt; 2) {
+    print &quot;Hello, Spoon!&quot;;
 };
-</code></pre></div></div></article><article><span>03</span><div><h3>言語機能と仕様</h3><p>関数、スコープ、型、例外、モジュールを備えています。構文と評価規則はリファレンスに記載します。</p><div class="concept-code"><span>Spoon</span><pre tabindex="0" aria-label="concept-features"><code>spoon;
+</code></pre></div><p>見た目はプログラムのようでも、読み取った結果は同じ JSON の値構造です。別のコード構造を持ち込むのではなく、JSON の表記を柔軟にしています。</p><p class="small-note">前の JSON の例と、読み取り結果も実行結果も同じです。</p></div></article><article><span>03</span><div><h3>言語機能と仕様</h3><p>関数、スコープ、型、例外、モジュールを備えています。構文と評価規則はリファレンスに記載します。</p><div class="concept-code"><span>Spoon</span><pre tabindex="0" aria-label="concept-features"><code>spoon;
 import &quot;regexp&quot; * =&gt; [rx];
 square = def (value :number) :number {
     return [value] ** 2;
@@ -46,8 +46,13 @@ try {
 } catch {
     print [&lt;!&gt;];
 };
-</code></pre></div></div></article></div></section>
-        <section class="reference" id="reference"><div class="shell"><div class="section-head"><div><span class="section-number">03 / REFERENCE</span><h2 class="chapter-heading"><img src="assets/logos/spoon-cyan.svg" width="42" height="42" alt="">リファレンス</h2></div><p>構文関数・型メソッドの引数、返値、機能、コード例。</p></div><div class="reference-grid"><article><h3>JSON とコードの関係</h3><p><code>"spoon"</code> で始まる配列が実行の入口。通常の JSON の値構造を、評価器がコードとして解釈します。</p></article><article><h3>JSON5 と拡張記法</h3><p>標準 JSON5 はコメントや一重引用符などを使えます。Spoon 独自の読み取り器は、さらにセミコロン、引用しない名前、括弧の書き分けなどを扱います。</p></article><article><h3>変数・関数・スコープ</h3><p>変数への代入は <code>name = value</code>、参照は <code>[name]</code>。<code>def</code> で関数を定義できます。実例は上の 03・04・06 をご覧ください。</p></article><article><h3>ホストとの連携</h3><p>ファイル操作や native 連携は実行環境に応じて提供されます。ブラウザで端末の任意のパスをそのまま読み書きすることはできません。</p></article></div><p class="small-note"><a class="text-link" href="reference.html">リファレンスを読む →</a> · 構文関数一覧・型メソッド一覧・各項目のコード例</p></div></section>
+</code></pre></div></div></article></div><div class="json-composition" id="json-composition"><h3>JSON の一部に処理を埋め込む</h3><p>外側の配列は JSON のデータです。中にある <code>"spoon"</code> から処理を実行し、その評価結果を配列の要素にします。この例では文字列を出力し、処理の結果の <code>null</code> を組み込みます。</p><div class="composition-examples"><div class="concept-code"><span>JSON</span><pre tabindex="0" aria-label="composition-source"><code>[0, [&quot;spoon&quot;,
+    [&quot;if&quot;, [3, &quot;&gt;&quot;, 2], [
+        [&quot;print&quot;, &quot;Hello, Spoon!&quot;]
+    ]]
+], 1]</code></pre></div><div class="concept-code"><span>OUTPUT</span><pre tabindex="0" aria-label="composition-output"><code>Hello, Spoon!
+→ [0,null,1]</code></pre></div></div><p>コードを実行サンプルの編集欄に貼り付けて試せます。</p><p>Spoon は JSON を構成する用途を基本にしながら、関数やモジュール、ホスト連携を使った一般的なプログラムにも利用できます。</p></div></section>
+        <section class="reference" id="reference"><div class="shell"><div class="section-head"><div><span class="section-number">03 / REFERENCE</span><h2 class="chapter-heading"><img src="assets/logos/spoon-cyan.svg" width="42" height="42" alt="">リファレンス</h2></div><p>構文関数・型メソッドの引数、返値、機能、コード例。</p></div><div class="reference-grid"><article><h3>JSON とコードの関係</h3><p>最初は、ほぼ制限のない JSON 表現をデータとして読み進めます。<code>["spoon", …]</code> または <code>[":", …]</code> が現れると、そこからコードとして解釈し、その評価結果を JSON に組み込みます。</p><p>コードの解釈中は、先頭が文字列の配列はすべてコードになります。JSON を読む段階と、コードを解釈する段階を分けた構造です。</p></article><article><h3>JSON5 と Spoon 記法</h3><p>JSON5 のコメントや一重引用符に加え、Spoon 記法では配列のカンマを省略し、()・[]・{} を使えます。{} の中身は配列か連想配列かを内容から読み分けます。</p><p>並びの末尾にセミコロン <code>;</code> を付けると、その並びが１つの配列になります。たとえば <code>print "Hello";</code> は <code>["print", "Hello"]</code> と同じです。</p><p>表記を緩めても、読み取り結果は同じ JSON の値構造です。</p></article><article><h3>変数・関数・スコープ</h3><p>コードの配列の先頭文字列は識別子です。構文関数などの名前なら対応する処理を、それ以外なら変数名として解釈します。</p><p>Spoon 記法の <code>[name = value]</code> は代入、<code>[name]</code> だけなら変数の参照です。<code>def</code> で関数を定義できます。実例は上の 03・04・06 をご覧ください。</p></article><article><h3>ホストとの連携</h3><p>ホスト言語は、Spoon を動かしている Python や JavaScript などの言語です。native はこのホスト言語を指し、その関数やモジュールを Spoon から利用できます。</p><p>ファイルを読み書きする共通のインターフェイスは、ブラウザー JavaScript 版にもあります。ただし、利用できる保存先や機能は環境によって異なり、ブラウザーで端末の任意のパスをそのまま読み書きすることはできません。</p></article></div><p class="small-note"><a class="text-link" href="reference.html">リファレンスを読む →</a> · 構文関数一覧・型メソッド一覧・各項目のコード例</p></div></section>
         <section class="download shell" id="download" aria-labelledby="download-title">
             <div class="download-heading">
                 <div><span class="section-number">04 / DOWNLOAD</span><h2 class="chapter-heading" id="download-title"><img src="assets/logos/spoon-yellow.svg" width="42" height="42" alt="">ダウンロード</h2><p>公開５版 · バージョン 0.0.0。各版の本体は１ファイルです。</p></div>

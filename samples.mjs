@@ -66,9 +66,9 @@ export const samples = [
     expected: "Greatest common divisor: 12\n→ 24",
   },
   {
-    title: "Spoon の拡張記法",
-    mode: "Spoon 拡張記法",
-    note: "05 と同じユークリッドの互除法。独自の JSON5 デコーダーが引用符や区切りの省略を読み取ります。標準 JSON5 とは異なります。",
+    title: "Spoon 記法",
+    mode: "Spoon 記法",
+    note: "05 と同じユークリッドの互除法。Spoon 記法では引用符や区切りを省略できます。見た目が変わっても、読み取り結果は同じ JSON の値構造です。",
     source: `spoon;
 gdc = def (a, b) {
     while (0 != [b]) {
@@ -83,7 +83,7 @@ print "Greatest common divisor:", [gdc([num1], [num2])];`,
   },
   {
     title: "JSON データの読み取り",
-    mode: "Spoon 拡張記法",
+    mode: "Spoon 記法",
     note: "JSON のデータを読み、値を取り出す。コードもデータも、同じ値構造を扱います。",
     source: `spoon;
 item = [json_parse '{"name":"Spoon","year":2026}'];
@@ -93,7 +93,7 @@ print [item year];`,
   },
   {
     title: "ファイルの読み書き",
-    mode: "Spoon 拡張記法",
+    mode: "Spoon 記法",
     note: "この例ではファイル API にメモリ内ストレージを接続します。端末のファイルは変更せず、実行ごとに初期化します。",
     source: `spoon;
 file_write "hello.txt", {}, "Hello from a file!";
@@ -103,7 +103,7 @@ print [text];`,
   },
   {
     title: "正規表現モジュール",
-    mode: "Spoon 拡張記法",
+    mode: "Spoon 記法",
     note: "正規表現モジュールを読み込み、文字列から数値の部分を取り出します。",
     source: `spoon;
 import "regexp" * => [rx];
@@ -113,7 +113,7 @@ print [pattern.match @ "Spoon 2026"];`,
   },
   {
     title: "jQuery との連携",
-    mode: "Spoon 拡張記法",
+    mode: "Spoon 記法",
     note: "Spoon から同梱の jQuery を呼び、下のプレビューの文字と色を変えます。",
     source: `spoon;
 $ = [native_eval "jQuery"];
@@ -146,8 +146,8 @@ const englishSamples = [
     "A loop and simultaneous assignment find the greatest common divisor of 60 and 24. This JSON5 example includes a trailing comma.",
   ],
   [
-    "Spoon’s extended notation",
-    "The same algorithm as example 05. Spoon’s custom JSON5 decoder allows omitted quotes and separators; this is different from standard JSON5.",
+    "Spoon notation",
+    "The same algorithm as example 05. Spoon notation allows omitted quotes and separators. The notation looks different, but it parses into the same JSON value structure.",
   ],
   [
     "Reading JSON data",
@@ -173,7 +173,7 @@ export function getSamples(language) {
     ...sample,
     title: englishSamples[index][0],
     note: englishSamples[index][1],
-    mode: sample.mode === "Spoon 拡張記法" ? "Spoon notation" : sample.mode,
+    mode: sample.mode === "Spoon 記法" ? "Spoon notation" : sample.mode,
     source: sample.source.replace(
       "画面を更新しました。",
       "The preview has been updated.",
